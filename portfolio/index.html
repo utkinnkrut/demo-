@@ -2470,6 +2470,7 @@
       var activeNiche = 'barber';
       var activeSwatchIndex = 0;
       var selectedServiceIndex = 0;
+      var phoneSwitchTimer = null;
 
       var swatchGroup = document.getElementById('swatchGroup');
       var phoneScreen = document.getElementById('phoneScreen');
@@ -2656,6 +2657,11 @@
         var data = NICHES[nicheKey] || NICHES.barber;
         phoneScreen.setAttribute('aria-labelledby', data.tabId);
 
+        if (phoneSwitchTimer) {
+          window.clearTimeout(phoneSwitchTimer);
+          phoneSwitchTimer = null;
+        }
+
         function buildContent() {
           phoneScreen.innerHTML = '';
 
@@ -2746,11 +2752,13 @@
 
         if (animate && !(tiltReducedMotion && tiltReducedMotion.matches)) {
           phoneScreen.classList.add('is-switching');
-          window.setTimeout(function () {
+          phoneSwitchTimer = window.setTimeout(function () {
+            phoneSwitchTimer = null;
             buildContent();
             phoneScreen.classList.remove('is-switching');
           }, 90);
         } else {
+          phoneScreen.classList.remove('is-switching');
           buildContent();
         }
       }
@@ -2994,6 +3002,7 @@
       };
 
       var currentCalcShortText = '';
+      var calcUpdateTimer = null;
 
       function formatRub(amount) {
         return String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
@@ -3003,9 +3012,15 @@
         return String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
       }
 
-      function pluralDays(count) {
+      function pluralDays(count, isRange) {
         var mod10 = count % 10;
         var mod100 = count % 100;
+        if (isRange) {
+          if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+            return 'дня';
+          }
+          return 'дней';
+        }
         if (mod10 === 1 && mod100 !== 11) return 'дня';
         return 'дней';
       }
@@ -3013,11 +3028,11 @@
       function formatTimeline(base, extraDays) {
         if (base.openEnded) {
           var start = base.minDays + extraDays;
-          return 'от ' + start + ' ' + pluralDays(start);
+          return 'от ' + start + ' ' + pluralDays(start, false);
         }
         var minD = base.minDays + extraDays;
         var maxD = base.maxDays + extraDays;
-        return minD + '–' + maxD + ' ' + pluralDays(maxD);
+        return minD + '–' + maxD + ' ' + pluralDays(maxD, true);
       }
 
       function buildScopeSentence(hasCalendar, hasPayment) {
@@ -3103,32 +3118,25 @@
         var regularText = 'Спеццена для первых 3–5 кейсов за отзыв (обычная цена: от ' + formatNum(regMin) + '–' + formatRub(regMax) + '). Срок: ' + timelineText + '.';
 
         if (calcTotalPriceEl) {
+          if (calcUpdateTimer) {
+            window.clearTimeout(calcUpdateTimer);
+            calcUpdateTimer = null;
+          }
           if (animate && !(tiltReducedMotion && tiltReducedMotion.matches)) {
             calcTotalPriceEl.classList.add('is-updated');
-            window.setTimeout(function () {
+            calcUpdateTimer = window.setTimeout(function () {
+              calcUpdateTimer = null;
               calcTotalPriceEl.textContent = totalDisplay;
               calcTotalPriceEl.classList.remove('is-updated');
             }, 90);
           } else {
+            calcTotalPriceEl.classList.remove('is-updated');
             calcTotalPriceEl.textContent = totalDisplay;
           }
         }
 
         if (calcRegularLineEl) {
           calcRegularLineEl.textContent = regularText;
-        }
-
-        if (calcScopeLineEl) {
-          calcScopeLineEl.textContent = '';
-          calcScopeLineEl.appendChild(document.createTextNode(buildScopeSentence(hasCalendar, hasPayment) + ' Точный расчёт подскажет менеджер '));
-          var mgrLink = document.createElement('a');
-          mgrLink.href = MANAGER_TG_BASE;
-          mgrLink.className = 'calc-inline-link';
-          mgrLink.target = '_blank';
-          mgrLink.rel = 'noopener noreferrer';
-          mgrLink.textContent = '@arkovbog';
-          calcScopeLineEl.appendChild(mgrLink);
-          calcScopeLineEl.appendChild(document.createTextNode('.'));
         }
 
         /* Короткое сообщение для URL Telegram (не обрезается на мобильных) и буфера обмена */
@@ -3141,8 +3149,23 @@
         msgParts.push('Ниша / задача:');
         currentCalcShortText = msgParts.join('\n');
 
+        var tgHref = MANAGER_TG_BASE + '?text=' + encodeURIComponent(currentCalcShortText);
+
+        if (calcScopeLineEl) {
+          calcScopeLineEl.textContent = '';
+          calcScopeLineEl.appendChild(document.createTextNode(buildScopeSentence(hasCalendar, hasPayment) + ' Точный расчёт подскажет менеджер '));
+          var mgrLink = document.createElement('a');
+          mgrLink.href = tgHref;
+          mgrLink.className = 'calc-inline-link';
+          mgrLink.target = '_blank';
+          mgrLink.rel = 'noopener noreferrer';
+          mgrLink.textContent = '@arkovbog';
+          calcScopeLineEl.appendChild(mgrLink);
+          calcScopeLineEl.appendChild(document.createTextNode('.'));
+        }
+
         if (calcTelegramBtn) {
-          calcTelegramBtn.setAttribute('href', MANAGER_TG_BASE + '?text=' + encodeURIComponent(currentCalcShortText));
+          calcTelegramBtn.setAttribute('href', tgHref);
         }
       }
 
