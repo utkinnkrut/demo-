@@ -1989,7 +1989,7 @@
       };
 
       function getKnownItemIds(nicheKey, entry) {
-        const valid = {};
+        const valid = Object.create(null);
         const base = NICHES[nicheKey];
         if (!base) return valid;
         base.items.forEach(function (it) { valid[it.id] = true; });
@@ -2250,6 +2250,182 @@
         return cleaned.replace(/\D/g, '').length >= 6 ? cleaned : '';
       }
 
+      // Безопасное UTF-8 кодирование массива позиций в URL-safe Base64 для параметра items
+      function encodeItemsToBase64Url(itemsArray) {
+        const json = JSON.stringify(itemsArray);
+        let binary = '';
+        if (typeof TextEncoder !== 'undefined') {
+          const bytes = new TextEncoder().encode(json);
+          for (let i = 0; i < bytes.length; i++) {
+            binary += String.fromCharCode(bytes[i]);
+          }
+        } else {
+          // Фолбэк для старых браузеров без TextEncoder
+          binary = encodeURIComponent(json).replace(/%([0-9A-F]{2})/g, function (_, hex) {
+            return String.fromCharCode(parseInt(hex, 16));
+          });
+        }
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      // Безопасное декодирование UTF-8 Base64URL (также поддерживает стандартный Base64 и восстановление '+')
+      function decodeItemsFromBase64Url(encoded) {
+        let b64 = String(encoded || '').trim().replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/');
+        if (!b64 || !/^[A-Za-z0-9+/=]+$/.test(b64)) return null;
+        const mod = b64.length % 4;
+        if (mod === 1) return null;
+        if (mod > 0) b64 += '===='.slice(mod);
+        const binary = atob(b64);
+        let json = '';
+        if (typeof TextDecoder !== 'undefined') {
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          json = new TextDecoder('utf-8').decode(bytes);
+        } else {
+          let pct = '';
+          for (let i = 0; i < binary.length; i++) {
+            pct += '%' + binary.charCodeAt(i).toString(16).padStart(2, '0');
+          }
+          json = decodeURIComponent(pct);
+        }
+        const parsed = JSON.parse(json);
+        return Array.isArray(parsed) ? parsed : null;
+      }
+
+      // Сборка компактного массива изменённых и добавленных позиций (только id, name, category, price — без base64-фото)
+      function buildPackedCatalogItems(nicheKey) {
+        const base = NICHES[nicheKey];
+        if (!base) return [];
+        const ov = state.overridesByNiche[base.key] || {};
+        const itemOverrides = ov.items || {};
+        const baseItems = getBaseItemsWithCatalog(base.key, Boolean(ov.useLargeCatalog));
+        const packed = [];
+
+        baseItems.forEach(function (baseItem) {
+          const io = itemOverrides[baseItem.id];
+          if (!io || typeof io !== 'object') return;
+          const effName = sanitizeText(io.name, 80) || baseItem.name;
+          const effCat = typeof io.category === 'string'
+            ? (sanitizeText(io.category, 40) || baseItem.category || '')
+            : (baseItem.category || '');
+          const effPrice = (typeof io.price === 'number' && isFinite(io.price) && io.price >= 0)
+            ? Math.min(9999999, Math.round(io.price))
+            : baseItem.price;
+
+          if (effName !== baseItem.name || effCat !== (baseItem.category || '') || effPrice !== baseItem.price) {
+            packed.push({
+              id: baseItem.id,
+              name: effName,
+              category: effCat,
+              price: effPrice
+            });
+          }
+        });
+
+        if (Array.isArray(ov.customItems)) {
+          ov.customItems.slice(0, 40).forEach(function (ci) {
+            const safeCi = sanitizeCustomItem(ci, base.items[0]);
+            if (!safeCi) return;
+            const io = itemOverrides[safeCi.id] || {};
+            const effName = sanitizeText(io.name, 80) || safeCi.name;
+            const effCat = typeof io.category === 'string'
+              ? (sanitizeText(io.category, 40) || safeCi.category || '')
+              : (safeCi.category || '');
+            const effPrice = (typeof io.price === 'number' && isFinite(io.price) && io.price >= 0)
+              ? Math.min(9999999, Math.round(io.price))
+              : safeCi.price;
+            packed.push({
+              id: safeCi.id,
+              name: effName,
+              category: effCat,
+              price: effPrice
+            });
+          });
+        }
+
+        return packed;
+      }
+
+      // Безопасный разбор и валидация URL-параметра items под выбранную нишу
+      function decodeItemsParam(rawEncoded, nicheKey) {
+        const base = NICHES[nicheKey];
+        if (!base || !rawEncoded) return null;
+        try {
+          if (String(rawEncoded).length > 32000) return null;
+          const parsed = decodeItemsFromBase64Url(rawEncoded);
+          if (!parsed || parsed.length === 0) return null;
+
+          const baseMap = Object.create(null);
+          getBaseItemsWithCatalog(nicheKey, false).forEach(function (it) {
+            baseMap[it.id] = it;
+          });
+          const large = LARGE_CATALOG_DATA[nicheKey];
+          const largeMap = Object.create(null);
+          if (large && Array.isArray(large.extraItems)) {
+            large.extraItems.forEach(function (it, idx) {
+              const ref = base.items[idx % base.items.length];
+              largeMap[it.id] = Object.assign({}, it, { gradient: ref.gradient, iconColor: ref.iconColor });
+            });
+          }
+
+          const itemsOut = {};
+          const customOut = [];
+          const seenCustom = Object.create(null);
+          let needsLargeCatalog = false;
+
+          parsed.slice(0, 60).forEach(function (entry) {
+            if (!entry || typeof entry !== 'object') return;
+            const rawId = typeof entry.id === 'string' ? entry.id.trim() : '';
+            if (!rawId || !CUSTOM_ITEM_ID_RE.test(rawId)) return;
+
+            const cleanName = typeof entry.name === 'string' ? sanitizeText(entry.name, 80) : '';
+            const cleanCat = typeof entry.category === 'string' ? sanitizeText(entry.category, 40) : '';
+            const hasPrice = (typeof entry.price === 'number' && isFinite(entry.price) && entry.price >= 0) ||
+              (typeof entry.price === 'string' && /^\d{1,7}$/.test(entry.price.trim()));
+            const cleanPrice = hasPrice
+              ? Math.min(9999999, Math.round(Number(entry.price)))
+              : null;
+
+            const isBase = Object.prototype.hasOwnProperty.call(baseMap, rawId);
+            const isLarge = Object.prototype.hasOwnProperty.call(largeMap, rawId);
+
+            if (isBase || isLarge) {
+              if (isLarge) needsLargeCatalog = true;
+              const cleanOverride = {};
+              if (cleanName) cleanOverride.name = cleanName;
+              if (cleanCat) cleanOverride.category = cleanCat;
+              if (cleanPrice !== null) cleanOverride.price = cleanPrice;
+              if (Object.keys(cleanOverride).length > 0) {
+                itemsOut[rawId] = cleanOverride;
+              }
+            } else if (!Object.prototype.hasOwnProperty.call(seenCustom, rawId) && customOut.length < 40 && cleanName) {
+              seenCustom[rawId] = true;
+              const fallbackRef = base.items[customOut.length % base.items.length];
+              const safeCi = sanitizeCustomItem({
+                id: rawId,
+                name: cleanName,
+                category: cleanCat,
+                price: cleanPrice !== null ? cleanPrice : 0
+              }, fallbackRef);
+              if (safeCi) customOut.push(safeCi);
+            }
+          });
+
+          if (Object.keys(itemsOut).length === 0 && customOut.length === 0 && !needsLargeCatalog) {
+            return null;
+          }
+          return {
+            items: itemsOut,
+            customItems: customOut,
+            needsLargeCatalog: needsLargeCatalog
+          };
+        } catch (err) {
+          return null;
+        }
+      }
+
       function loadTryOnDraft() {
         const clean = {};
         try {
@@ -2281,7 +2457,7 @@
               const itemsOut = {};
               const validIds = getKnownItemIds(nicheKey, out);
               Object.keys(entry.items).forEach(function (itemId) {
-                if (!validIds[itemId]) return;
+                if (!Object.prototype.hasOwnProperty.call(validIds, itemId)) return;
                 const io = entry.items[itemId];
                 if (!io || typeof io !== 'object') return;
                 const cleanItem = {};
@@ -2430,7 +2606,14 @@
       }
 
       function parseUrlConfig() {
-        const result = { nicheKey: 'barber', clientMode: false, openEditOnLoad: false, overrides: {} };
+        const result = {
+          nicheKey: 'barber',
+          clientMode: false,
+          openEditOnLoad: false,
+          overrides: {},
+          hasItemsParam: false,
+          itemsDecoded: null
+        };
         try {
           const search = window.location.search;
           const params = new URLSearchParams(search);
@@ -2469,10 +2652,68 @@
           }
           const accent = normalizeHexColor(rawAccent);
           if (accent) result.overrides.accent = accent;
+
+          const largeRaw = (params.get('large') || '').trim().toLowerCase();
+          if (largeRaw === '1' || largeRaw === 'true') {
+            result.overrides.useLargeCatalog = true;
+          }
+
+          const rawItemsParam = params.get('items');
+          if (rawItemsParam) {
+            result.hasItemsParam = true;
+            const decodedItems = decodeItemsParam(rawItemsParam, result.nicheKey);
+            if (decodedItems) {
+              result.itemsDecoded = decodedItems;
+              if (decodedItems.needsLargeCatalog) result.overrides.useLargeCatalog = true;
+            }
+          }
         } catch (err) {
-          // Игнорируем ограничения окружения
+          // Игнорируем ограничения окружения или повреждённые URL-параметры
         }
         return result;
+      }
+
+      // Применение параметров персональной ссылки (бренд, контакты, цвет, каталог и позиции из items) к состоянию
+      function hydrateFromUrl(urlConfig) {
+        if (!urlConfig || typeof urlConfig !== 'object') return;
+        if (NICHES[urlConfig.nicheKey]) state.nicheKey = urlConfig.nicheKey;
+        state.clientMode = Boolean(urlConfig.clientMode);
+        state.openEditOnLoad = !state.clientMode && Boolean(urlConfig.openEditOnLoad);
+
+        const base = NICHES[state.nicheKey];
+        if (!base) return;
+        const urlOverrides = urlConfig.overrides || {};
+        const hasScalarOverrides = ['name', 'tagline', 'address', 'phone', 'accent', 'useLargeCatalog'].some(function (k) {
+          return Object.prototype.hasOwnProperty.call(urlOverrides, k);
+        });
+        const hasDecodedItems = Boolean(urlConfig.hasItemsParam && urlConfig.itemsDecoded);
+
+        if (!hasScalarOverrides && !hasDecodedItems) return;
+
+        // В режиме клиента (?client=1) данные берутся строго из ссылки, без подмешивания черновика localStorage
+        const current = state.clientMode ? {} : Object.assign({}, state.overridesByNiche[state.nicheKey] || {});
+        if (typeof urlOverrides.name === 'string') current.name = urlOverrides.name;
+        if (typeof urlOverrides.tagline === 'string') current.tagline = urlOverrides.tagline;
+        if (typeof urlOverrides.address === 'string') current.address = urlOverrides.address;
+        if (typeof urlOverrides.phone === 'string') current.phone = urlOverrides.phone;
+        if (typeof urlOverrides.accent === 'string') current.accent = urlOverrides.accent;
+        if (urlOverrides.useLargeCatalog === true) current.useLargeCatalog = true;
+
+        if (hasDecodedItems) {
+          if (urlConfig.itemsDecoded.needsLargeCatalog) current.useLargeCatalog = true;
+          if (Object.keys(urlConfig.itemsDecoded.items).length > 0) {
+            current.items = Object.assign({}, urlConfig.itemsDecoded.items);
+          } else {
+            delete current.items;
+          }
+          if (urlConfig.itemsDecoded.customItems.length > 0) {
+            current.customItems = urlConfig.itemsDecoded.customItems.slice();
+          } else {
+            delete current.customItems;
+          }
+        }
+
+        state.overridesByNiche[state.nicheKey] = current;
       }
 
       function getLocalDateKey(refDate) {
@@ -2757,21 +2998,13 @@
       }
 
       const initialUrlConfig = parseUrlConfig();
-      const initialOverridesMap = initialUrlConfig.clientMode ? {} : loadTryOnDraft();
-      if (Object.keys(initialUrlConfig.overrides).length > 0) {
-        initialOverridesMap[initialUrlConfig.nicheKey] = Object.assign(
-          {},
-          initialOverridesMap[initialUrlConfig.nicheKey] || {},
-          initialUrlConfig.overrides
-        );
-      }
 
       const state = {
         nicheKey: initialUrlConfig.nicheKey,
         clientMode: initialUrlConfig.clientMode,
         openEditOnLoad: initialUrlConfig.openEditOnLoad,
         // Текстовый черновик и цены сохраняются в localStorage; сжатые фото живут в памяти сессии
-        overridesByNiche: initialOverridesMap,
+        overridesByNiche: initialUrlConfig.clientMode ? {} : loadTryOnDraft(),
         sessionPhotos: {},
         activeTab: 'catalog',
         selectedItemId: null,
@@ -2919,6 +3152,19 @@
         if (hasDiffFromBase(ov.phone, base.info.phone)) params.set('phone', sanitizeText(ov.phone, 32));
         const normAccent = normalizeHexColor(ov.accent);
         if (normAccent && normAccent !== normalizeHexColor(base.theme.accent)) params.set('accent', normAccent.replace(/^#/, ''));
+        if (ov.useLargeCatalog === true) params.set('large', '1');
+
+        // Упаковываем изменённые и добавленные позиции каталога в UTF-8 Base64URL параметр items
+        const packedItems = buildPackedCatalogItems(base.key);
+        if (packedItems.length > 0) {
+          try {
+            const encodedItems = encodeItemsToBase64Url(packedItems);
+            if (encodedItems) params.set('items', encodedItems);
+          } catch (err) {
+            // При ошибке кодирования сохраняем рабочую ссылку с остальными параметрами
+          }
+        }
+
         if (forceClient || state.clientMode) params.set('client', '1');
         return params;
       }
@@ -3270,7 +3516,7 @@
             '<button type="button" class="btn-primary" id="tryOnCopyLinkBtn">Скопировать ссылку для клиента</button>' +
             '<a class="btn-secondary" id="tryOnOpenClientBtn" href="' + escapeHtml(getClientOpenHref()) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Открыть как клиент</a>' +
             '<p class="tryon-proto-note" id="tryOnProtoNote"' + (isLocal ? '' : ' hidden') + '>Файл открыт локально (file://). Такая относительная ссылка не откроется у клиента в мессенджере — сначала загрузите файл на HTTPS-хостинг (например, GitHub Pages или Vercel).</p>' +
-            '<p class="tryon-hint">Изменённые названия услуг, цены, добавленные позиции и загруженные фото не попадают в ссылку и сохраняются только в этом браузере (фото — в текущей сессии).</p>' +
+            '<p class="tryon-hint">Названия, категории, цены и добавленные позиции передаются в ссылке для клиента (параметр items). Загруженные фото в ссылку не попадают и сохраняются только в текущей сессии браузера.</p>' +
             '<button type="button" class="btn-secondary" id="tryOnResetBtn">Сбросить примерку</button>' +
           '</div>';
 
@@ -3412,6 +3658,8 @@
             saveTryOnDraft();
             if (state.activeTab === 'catalog' || state.activeTab === 'form') syncLivePreview();
             else updateTryOnStatusNote();
+            updateTryOnOpenClientLink();
+            syncUrlWithCurrentNiche(false);
           });
         });
 
@@ -3427,6 +3675,8 @@
             saveTryOnDraft();
             if (state.activeTab === 'catalog' || state.activeTab === 'form') syncLivePreview();
             else updateTryOnStatusNote();
+            updateTryOnOpenClientLink();
+            syncUrlWithCurrentNiche(false);
           });
         });
 
@@ -3448,6 +3698,8 @@
             saveTryOnDraft();
             if (state.activeTab === 'catalog' || state.activeTab === 'form') syncLivePreview();
             else updateTryOnStatusNote();
+            updateTryOnOpenClientLink();
+            syncUrlWithCurrentNiche(false);
           });
         });
 
@@ -3497,6 +3749,8 @@
             saveTryOnDraft();
             renderOwnerTryOnSheet();
             syncLivePreview();
+            updateTryOnOpenClientLink();
+            syncUrlWithCurrentNiche(false);
             showToast('Позиция удалена');
           });
         });
@@ -3524,6 +3778,8 @@
             saveTryOnDraft();
             renderOwnerTryOnSheet();
             syncLivePreview();
+            updateTryOnOpenClientLink();
+            syncUrlWithCurrentNiche(false);
             const newInput = container.querySelector('[data-tryon-item-name="' + newId + '"]');
             if (newInput) {
               newInput.scrollIntoView({ block: 'nearest' });
@@ -3549,6 +3805,8 @@
             saveTryOnDraft();
             renderOwnerTryOnSheet();
             syncLivePreview();
+            updateTryOnOpenClientLink();
+            syncUrlWithCurrentNiche(false);
             showToast(nextState ? 'Загружен каталог из 12 позиций с категориями' : 'Возвращены 4 базовые позиции');
           });
         }
@@ -4955,6 +5213,7 @@
       }
 
       function init() {
+        hydrateFromUrl(initialUrlConfig);
         if (state.clientMode && state.activeTab === 'owner') state.activeTab = 'catalog';
         resetFormDefaults(getCurrentNiche(), false);
 
