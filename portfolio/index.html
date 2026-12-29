@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="notgleck: мини-приложения, веб-витрины и боты для Telegram, ВКонтакте и MAX для малого бизнеса.">
+  <meta name="description" content="notgleck: мини-приложения, веб-витрины и боты для Telegram и ВКонтакте для малого бизнеса.">
   <meta name="color-scheme" content="dark light">
   <title>notgleck: мини-приложения, витрины и боты</title>
 
@@ -40,39 +40,6 @@
       if (!reduceMotion && 'IntersectionObserver' in window) {
         document.documentElement.classList.add('js-reveal');
       }
-      
-    try {
-      var c = document.createElement('canvas');
-      c.width = 64;
-      c.height = 64;
-      var ctx = c.getContext('2d');
-      if (ctx) {
-        ctx.fillStyle = '#0C110F';
-        ctx.beginPath();
-        ctx.roundRect(0, 0, 64, 64, 16);
-        ctx.fill();
-        ctx.strokeStyle = '#38C78A';
-        ctx.lineWidth = 5;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        ctx.moveTo(23, 21);
-        ctx.lineTo(13, 32);
-        ctx.lineTo(23, 43);
-        ctx.moveTo(41, 21);
-        ctx.lineTo(51, 32);
-        ctx.lineTo(41, 43);
-        ctx.moveTo(35, 18);
-        ctx.lineTo(29, 46);
-        ctx.stroke();
-        var link = document.createElement('link');
-        link.rel = 'icon';
-        link.type = 'image/png';
-        link.href = c.toDataURL('image/png');
-        document.head.appendChild(link);
-      }
-    } catch (e) {}
-
     })();
   </script>
 
@@ -1700,7 +1667,7 @@
       <section class="hero" id="top">
         <div class="container hero-parallax-content" id="heroParallaxContent">
           <h1 class="hero-title">Мини-приложения, витрины и боты для малого бизнеса</h1>
-          <p class="hero-lead">Запускаю онлайн-запись, витрины услуг и умных ботов для Telegram, ВКонтакте и MAX без сложных систем и переплат.</p>
+          <p class="hero-lead">Запускаю онлайн-запись, витрины услуг и умных ботов для Telegram и ВКонтакте без сложных систем и переплат.</p>
           <div class="hero-cta-wrap">
             <a href="https://utkinnkrut.github.io/demo-/" class="btn btn-primary">
               <span>Открыть живое демо (13 ниш)</span>
@@ -1849,7 +1816,7 @@
           </li>
           <li class="pricing-row">
             <div class="pricing-name">Бот для приёма заявок и записи</div>
-            <div class="pricing-desc">Telegram, ВКонтакте или MAX: каталог с кнопками, запись на время и пересылка заказов вам</div>
+            <div class="pricing-desc">Telegram или ВКонтакте: каталог с кнопками, запись на время и пересылка заказов вам</div>
             <div class="pricing-price tabular">по запросу</div>
             <div class="pricing-time tabular">2–4 дня</div>
           </li>
@@ -1927,7 +1894,7 @@
                     </svg>
                   </span>
                   <span class="calc-check-text">
-                    <span class="calc-check-name">Подключение отправки заявок в Telegram / ВК / MAX</span>
+                    <span class="calc-check-name">Подключение отправки заявок в Telegram или ВКонтакте</span>
                   </span>
                 </span>
                 <span class="calc-check-status">Выбрано</span>
@@ -1994,7 +1961,7 @@
     <section class="section" id="contact" aria-labelledby="contact-heading">
       <div class="container">
         <h2 class="section-title" id="contact-heading" data-reveal>Связаться и обсудить задачу</h2>
-        <p class="contact-lead" data-reveal>По техническим вопросам, функциям и интеграциям пишите разработчику напрямую:.</p>
+        <p class="contact-lead" data-reveal>Напишите, чем занимается ваш бизнес и что нужно запустить. Подберу подходящий формат и назову точный срок.</p>
 
         <ul class="contact-list" data-reveal>
           <li class="contact-row">
@@ -2059,27 +2026,6 @@
                   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
                 </svg>
                 <span>Скопировать</span>
-              </button>
-            </div>
-          </li>
-
-          <li class="contact-row">
-            <div class="contact-info">
-              <span class="contact-channel">MAX</span>
-              <span class="contact-value tabular">+7 950 832 92 44</span>
-            </div>
-            <div class="contact-actions">
-              <button
-                type="button"
-                class="btn btn-ghost"
-                data-copy="+7 950 832 92 44"
-                data-toast="Номер для MAX скопирован"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-                </svg>
-                <span>Скопировать номер</span>
               </button>
             </div>
           </li>
@@ -2803,7 +2749,7 @@
 
       var CALC_OPTIONS = {
         content: { name: 'Заполнение вашего прайса и фото' },
-        leads: { name: 'Подключение отправки заявок в Telegram / ВК / MAX' },
+        leads: { name: 'Подключение отправки заявок в Telegram или ВКонтакте' },
         admin: { name: 'Админка смены цен через бота' },
         ai: { name: 'Подключение ИИ-консультанта 24/7' }
       };
