@@ -1309,6 +1309,18 @@
       flex-wrap: wrap;
     }
 
+    .contact-group {
+      margin-top: clamp(2rem, 4.5vw, 2.75rem);
+    }
+
+    .contact-subtitle {
+      font-size: var(--text-body);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
     /* ==========================================================================
        11. Подвал
        ========================================================================== */
@@ -1644,9 +1656,7 @@
           <h2 class="section-title" id="projects-heading" data-reveal>Реализованные проекты</h2>
 
           <article class="flagship" aria-labelledby="flagship-title" data-reveal>
-            <div class="flagship-content">
-              <h3 class="project-title" id="flagship-title">Мобильная витрина-конструктор для 13 ниш бизнеса</h3>
-              <p class="project-desc">Внутри: живая примерка под бренд и цвета клиента с автокоррекцией контраста, умный подбор слотов под длительность услуги, валидация телефона РФ и генерация персональной ссылки.</p>
+            <p class="project-desc">Внутри: живая примерка под бренд и цвета клиента с автокоррекцией контраста, умный подбор слотов под длительность услуги, валидация телефона РФ и генерация персональной ссылки.</p>
             <p class="project-stack">HTML5, CSS3, Vanilla JS, Canvas API</p>
             <div class="flagship-action">
               <a href="https://utkinnkrut.github.io/demo-/" class="text-link">
@@ -1990,6 +2000,78 @@
             </div>
           </li>
         </ul>
+
+        <div class="contact-group" data-reveal>
+          <h3 class="contact-subtitle" id="contact-manager-heading">По вопросам цены, оформления и покупки</h3>
+
+          <ul class="contact-list" aria-labelledby="contact-manager-heading">
+            <li class="contact-row">
+              <div class="contact-info">
+                <span class="contact-channel">Telegram</span>
+                <span class="contact-value">@arkovbog</span>
+              </div>
+              <div class="contact-actions">
+                <a
+                  href="https://t.me/arkovbog"
+                  class="text-link text-link-sm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Открыть</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  data-copy="@arkovbog"
+                  data-toast="Ник Telegram менеджера скопирован"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <span>Скопировать</span>
+                </button>
+              </div>
+            </li>
+
+            <li class="contact-row">
+              <div class="contact-info">
+                <span class="contact-channel">ВКонтакте</span>
+                <span class="contact-value">vk.com/arkovbog</span>
+              </div>
+              <div class="contact-actions">
+                <a
+                  href="https://vk.com/arkovbog"
+                  class="text-link text-link-sm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Открыть</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  data-copy="https://vk.com/arkovbog"
+                  data-toast="Ссылка ВКонтакте менеджера скопирована"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <span>Скопировать</span>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
     </div>
