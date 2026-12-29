@@ -40,6 +40,38 @@
       if (!reduceMotion && 'IntersectionObserver' in window) {
         document.documentElement.classList.add('js-reveal');
       }
+              try {
+          var c = document.createElement('canvas');
+          c.width = 64;
+          c.height = 64;
+          var ctx = c.getContext('2d');
+          if (ctx) {
+            ctx.fillStyle = '#0C110F';
+            ctx.beginPath();
+            ctx.roundRect(0, 0, 64, 64, 16);
+            ctx.fill();
+            ctx.strokeStyle = '#38C78A';
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(23, 21);
+            ctx.lineTo(13, 32);
+            ctx.lineTo(23, 43);
+            ctx.moveTo(41, 21);
+            ctx.lineTo(51, 32);
+            ctx.lineTo(41, 43);
+            ctx.moveTo(35, 18);
+            ctx.lineTo(29, 46);
+            ctx.stroke();
+            var link = document.createElement('link');
+            link.rel = 'icon';
+            link.type = 'image/png';
+            link.href = c.toDataURL('image/png');
+            document.head.appendChild(link);
+          }
+        } catch (e) {}
+
     })();
   </script>
 
