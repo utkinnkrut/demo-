@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="notgleck: мини-приложения, веб-витрины и боты для Telegram и ВКонтакте для малого бизнеса.">
+  <meta name="description" content="notgleck: мобильные онлайн-витрины с кнопкой на 2ГИС и Яндекс Карты и приёмом заявок в Telegram, ВКонтакте или MAX. Работает и по прямой ссылке без мессенджеров.">
   <meta name="color-scheme" content="dark light">
-  <title>notgleck: мини-приложения, витрины и боты</title>
+  <title>notgleck: мобильные онлайн-витрины с заявками для бизнеса</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,37 +40,6 @@
       if (!reduceMotion && 'IntersectionObserver' in window) {
         document.documentElement.classList.add('js-reveal');
       }
-              try {
-          var c = document.createElement('canvas');
-          c.width = 64;
-          c.height = 64;
-          var ctx = c.getContext('2d');
-          if (ctx) {
-            ctx.fillStyle = '#0C110F';
-            ctx.beginPath();
-            ctx.roundRect(0, 0, 64, 64, 16);
-            ctx.fill();
-            ctx.strokeStyle = '#38C78A';
-            ctx.lineWidth = 5;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.beginPath();
-            ctx.moveTo(23, 21);
-            ctx.lineTo(13, 32);
-            ctx.lineTo(23, 43);
-            ctx.moveTo(41, 21);
-            ctx.lineTo(51, 32);
-            ctx.lineTo(41, 43);
-            ctx.moveTo(35, 18);
-            ctx.lineTo(29, 46);
-            ctx.stroke();
-            var link = document.createElement('link');
-            link.rel = 'icon';
-            link.type = 'image/png';
-            link.href = c.toDataURL('image/png');
-            document.head.appendChild(link);
-          }
-        } catch (e) {}
     })();
   </script>
 
@@ -85,7 +54,7 @@
       --text-heading: clamp(1.35rem, 2.5vw, 1.75rem);
       --text-body: 1rem;
       --text-sm: 0.875rem;
-      --text-hero: clamp(2.25rem, 6vw, 4.5rem);
+      --text-hero: clamp(2.15rem, 6vw, 4.5rem);
       --text-logo: 1.25rem;
 
       /* Ритм и скругления */
@@ -215,7 +184,8 @@
     }
 
     button,
-    input {
+    input,
+    textarea {
       font-family: inherit;
       font-size: inherit;
       color: inherit;
@@ -257,18 +227,6 @@
 
     .skip-link:focus {
       transform: translateY(80px);
-    }
-
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
     }
 
     .container {
@@ -530,6 +488,15 @@
       margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
     }
 
+    .section-lead {
+      max-width: 65ch;
+      font-size: var(--text-body);
+      line-height: 1.55;
+      color: var(--muted);
+      margin-top: -1rem;
+      margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
+    }
+
     /* ==========================================================================
        7. Флагманский кейс и живой 3D-макет смартфона
        ========================================================================== */
@@ -566,6 +533,19 @@
       color: var(--muted);
     }
 
+    .scope-note {
+      max-width: 65ch;
+      padding-left: 14px;
+      border-left: 2px solid var(--accent);
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .scope-note-section {
+      margin-top: 24px;
+    }
+
     .project-stack {
       font-size: var(--text-sm);
       color: var(--muted);
@@ -575,7 +555,7 @@
     }
 
     .flagship-action {
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     /* Правая колонка с панелью управления и макетом смартфона */
@@ -610,7 +590,7 @@
 
     .seg-btn {
       min-height: 38px;
-      padding: 6px 6px;
+      padding: 6px 4px;
       border: 0;
       border-radius: 6px;
       background-color: transparent;
@@ -735,7 +715,7 @@
       z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
       padding: 12px 16px 18px;
       border-radius: 28px;
       background-color: var(--bg);
@@ -751,7 +731,7 @@
     .phone-speaker-wrap {
       display: flex;
       justify-content: center;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
     }
 
     .phone-speaker {
@@ -780,6 +760,26 @@
       color: var(--muted);
     }
 
+    .pv-map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--pv-accent-text);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: left;
+      transition: opacity var(--dur) var(--ease-out);
+    }
+
+    .pv-map-btn:hover {
+      opacity: 0.8;
+    }
+
     .pv-services {
       display: flex;
       flex-direction: column;
@@ -792,7 +792,7 @@
       justify-content: space-between;
       gap: 10px;
       width: 100%;
-      padding: 10px 10px;
+      padding: 10px;
       border: 0;
       border-radius: var(--radius-sm);
       background-color: var(--surface);
@@ -817,6 +817,7 @@
     }
 
     .pv-service-name {
+      display: block;
       font-size: var(--text-sm);
       font-weight: 600;
       line-height: 1.3;
@@ -824,6 +825,7 @@
     }
 
     .pv-service-sub {
+      display: block;
       font-size: var(--text-sm);
       color: var(--muted);
       line-height: 1.3;
@@ -863,7 +865,7 @@
       transform: translateY(1px);
     }
 
-    /* Блок «Пример заявки в Telegram» внутри экрана телефона (без вложенных рамок) */
+    /* Блок «Пример заявки в чат» внутри экрана телефона (без вложенных рамок) */
     .pv-tg-section {
       padding-top: 12px;
       border-top: 1px solid var(--line);
@@ -904,6 +906,14 @@
       color: var(--muted);
       line-height: 1.38;
       overflow-wrap: break-word;
+    }
+
+    .pv-tg-flow {
+      margin-top: 2px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--pv-accent-text);
+      line-height: 1.35;
     }
 
     .pv-contrast-note {
@@ -1003,7 +1013,7 @@
     }
 
     /* ==========================================================================
-       9. Форматы и стоимость + интерактивный калькулятор
+       9. Форматы и стоимость + интерактивный калькулятор-конфигуратор
        ========================================================================== */
     .pricing-list {
       border-top: 1px solid var(--line);
@@ -1011,7 +1021,7 @@
 
     .pricing-row {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.65fr) 128px 104px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.6fr) 152px 104px;
       gap: 16px 24px;
       align-items: baseline;
       padding-block: clamp(20px, 3vw, 28px);
@@ -1022,6 +1032,7 @@
       font-size: var(--text-body);
       font-weight: 600;
       color: var(--text);
+      overflow-wrap: break-word;
     }
 
     .pricing-desc {
@@ -1029,6 +1040,14 @@
       font-size: var(--text-body);
       line-height: 1.55;
       color: var(--muted);
+    }
+
+    .pricing-note {
+      display: block;
+      margin-top: 6px;
+      font-size: var(--text-sm);
+      line-height: 1.45;
+      color: var(--accent-text);
     }
 
     .pricing-price {
@@ -1046,7 +1065,7 @@
       white-space: nowrap;
     }
 
-    /* Калькулятор стоимости и сроков (чистый поверхностный блок без вложенных рамок) */
+    /* Калькулятор-конфигуратор (чистый поверхностный блок без вложенных рамок) */
     .calculator {
       margin-top: clamp(2.75rem, 6vw, 4rem);
       padding: clamp(20px, 3.8vw, 36px);
@@ -1103,7 +1122,7 @@
       justify-content: space-between;
       gap: 8px;
       height: 100%;
-      min-height: 76px;
+      min-height: 80px;
       padding: 12px 14px;
       border-radius: var(--radius-sm);
       background-color: transparent;
@@ -1140,7 +1159,7 @@
 
     .calc-base-input:checked + .calc-base-face .calc-base-meta {
       color: var(--accent-text);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     /* Переключаемые чекбоксы (чистые строки с разделителем 1px) */
@@ -1158,6 +1177,10 @@
       border-bottom: 1px solid var(--line);
       cursor: pointer;
       transition: opacity var(--dur) var(--ease-out);
+    }
+
+    .calc-check-row.is-included {
+      cursor: default;
     }
 
     .calc-check-left {
@@ -1211,13 +1234,6 @@
       outline-offset: 3px;
     }
 
-    .calc-check-text {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
     .calc-check-name {
       font-size: var(--text-body);
       font-weight: 500;
@@ -1225,27 +1241,26 @@
       color: var(--text);
     }
 
-    .calc-check-status {
-      display: none;
+    .calc-check-price {
       font-size: var(--text-sm);
       font-weight: 600;
-      color: var(--accent-text);
+      color: var(--muted);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .calc-check-row.is-checked .calc-check-status,
-    .calc-check-row:has(.calc-check-input:checked) .calc-check-status {
-      display: inline;
+    .calc-check-row.is-checked .calc-check-price,
+    .calc-check-row.is-included .calc-check-price {
+      color: var(--accent-text);
     }
 
-    /* Итоги конфигурации и переход к менеджеру */
+    /* Итоги расчёта и действия */
     .calc-summary {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 20px 28px;
-      padding-top: 4px;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 310px);
+      align-items: start;
+      gap: 24px 32px;
+      padding-top: 6px;
     }
 
     .calc-totals {
@@ -1255,33 +1270,32 @@
       min-width: 0;
     }
 
-    .calc-selection-line {
-      font-size: var(--text-sm);
-      font-weight: 500;
-      line-height: 1.4;
-      color: var(--accent-text);
+    .calc-total-price {
+      font-size: var(--text-heading);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text);
       transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
     }
 
-    .calc-selection-line.is-updated {
+    .calc-total-price.is-updated {
       opacity: 0.45;
       transform: translateY(-2px);
     }
 
-    .calc-special-title {
-      font-size: var(--text-heading);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      line-height: 1.25;
-      max-width: 40ch;
+    .calc-regular-line {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--accent-text);
     }
 
-    .calc-special-desc {
-      font-size: var(--text-body);
-      line-height: 1.55;
+    .calc-scope-line {
+      font-size: var(--text-sm);
+      line-height: 1.5;
       color: var(--muted);
-      max-width: 62ch;
+      max-width: 60ch;
     }
 
     .calc-inline-link {
@@ -1297,15 +1311,35 @@
       opacity: 0.8;
     }
 
-    .calc-copy-btn {
+    .calc-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .calc-action-btn {
+      width: 100%;
       white-space: normal;
       text-align: center;
       min-height: 48px;
-      padding: 10px 22px;
+      padding: 10px 18px;
+    }
+
+    .calc-backup-btn {
+      min-height: 44px;
+      font-size: var(--text-sm);
+    }
+
+    .calc-action-hint {
+      font-size: var(--text-sm);
+      line-height: 1.45;
+      color: var(--muted);
+      text-align: left;
     }
 
     /* ==========================================================================
-       10. Контакты (строго 3 канала)
+       10. Контакты
        ========================================================================== */
     .contact-lead {
       max-width: 65ch;
@@ -1528,10 +1562,6 @@
         grid-template-columns: minmax(0, 1fr);
         align-items: stretch;
       }
-
-      .calc-copy-btn {
-        width: 100%;
-      }
     }
 
     @media (max-width: 560px) {
@@ -1561,13 +1591,13 @@
         gap: 4px;
       }
 
-      .calc-summary {
-        flex-direction: column;
-        align-items: stretch;
+      .calc-check-row {
+        flex-wrap: wrap;
+        gap: 8px 12px;
       }
 
-      .calc-copy-btn {
-        width: 100%;
+      .calc-check-price {
+        margin-left: 36px;
       }
 
       .contact-info {
@@ -1586,13 +1616,25 @@
       }
     }
 
+    @media (max-width: 420px) {
+      .pricing-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pricing-price {
+        grid-column: 1;
+        grid-row: 2;
+        text-align: left;
+      }
+    }
+
     @media (max-width: 400px) {
       .flagship {
         padding: 14px;
       }
 
       .seg-btn {
-        padding: 6px 3px;
+        padding: 6px 2px;
       }
 
       .phone-device {
@@ -1697,8 +1739,8 @@
     <div class="hero-sticky" id="heroSticky">
       <section class="hero" id="top">
         <div class="container hero-parallax-content" id="heroParallaxContent">
-          <h1 class="hero-title">Мини-приложения, витрины и боты для малого бизнеса</h1>
-          <p class="hero-lead">Запускаю онлайн-запись, витрины услуг и умных ботов для Telegram и ВКонтакте без сложных систем и переплат.</p>
+          <h1 class="hero-title">Мобильные онлайн-витрины с заявками для малого бизнеса</h1>
+          <p class="hero-lead">Онлайн-витрина с кнопкой на карты (2ГИС и Яндекс Карты) и заявками в Telegram, ВКонтакте или MAX. Работает и по прямой ссылке без мессенджеров.</p>
           <div class="hero-cta-wrap">
             <a href="https://utkinnkrut.github.io/demo-/" class="btn btn-primary">
               <span>Открыть живое демо (13 ниш)</span>
@@ -1712,7 +1754,7 @@
       </section>
     </div>
 
-    <!-- Перекрывающий слой с проектами, ценами и контактами -->
+    <!-- Перекрывающий слой с проектами, тарифами и контактами -->
     <div class="content-layer">
       <!-- Реализованные проекты -->
       <section class="section" id="projects" aria-labelledby="projects-heading">
@@ -1721,8 +1763,9 @@
 
           <article class="flagship" aria-labelledby="flagship-title" data-reveal>
             <div class="flagship-content">
-              <h3 class="project-title" id="flagship-title">Мобильная витрина-конструктор для 13 ниш бизнеса</h3>
-              <p class="project-desc">Готовое веб-мини-приложение без скачивания для записи на время (8 ниш) и заказов с доставкой (5 ниш). Внутри: живая примерка под бренд и цвета клиента с автокоррекцией контраста, умный подбор слотов под длительность услуги, валидация телефона РФ и генерация персональной ссылки.</p>
+              <h3 class="project-title" id="flagship-title">Мобильная онлайн-витрина с заявками для 13 ниш бизнеса</h3>
+              <p class="project-desc">Готовая мобильная онлайн-витрина без скачивания для записи (8 ниш) и локальной доставки (5 ниш: цветы, кондитерская, подарки, ремонт, клининг). Для цветочных магазинов и доставки это прямые заказы от постоянных клиентов с комиссией 0%, без потери около 30% на маркетплейсах. Внутри: кнопка на 2ГИС и Яндекс Карты, отправка заявок в Telegram, ВКонтакте или MAX (работает и по прямой ссылке), живая примерка цветов с автокоррекцией контраста и проверка телефона РФ.</p>
+              <p class="scope-note">В базовой версии для записи клиент выбирает желаемое время, заявка падает администратору в чат, и он подтверждает запись одним сообщением. Сложный автокалендарь и онлайн-эквайринг в базу не входят и подключаются опционально.</p>
               <p class="project-stack">HTML5, CSS3, Vanilla JS, Canvas API</p>
               <div class="flagship-action">
                 <a href="https://utkinnkrut.github.io/demo-/" class="text-link">
@@ -1735,345 +1778,307 @@
               </div>
             </div>
 
-          <!-- Живой интерактивный макет смартфона -->
-          <div class="phone-showcase" aria-label="Интерактивный макет мобильной витрины">
-            <div class="phone-controls">
-              <div class="segmented" role="tablist" aria-label="Выбор ниши для макета">
-                <button
-                  type="button"
-                  class="seg-btn"
-                  role="tab"
-                  id="tab-barber"
-                  aria-selected="true"
-                  aria-controls="phoneScreen"
-                  data-niche="barber"
-                >Барбершоп</button>
-                <button
-                  type="button"
-                  class="seg-btn"
-                  role="tab"
-                  id="tab-flowers"
-                  aria-selected="false"
-                  aria-controls="phoneScreen"
-                  tabindex="-1"
-                  data-niche="flowers"
-                >Цветочный</button>
-                <button
-                  type="button"
-                  class="seg-btn"
-                  role="tab"
-                  id="tab-detailing"
-                  aria-selected="false"
-                  aria-controls="phoneScreen"
-                  tabindex="-1"
-                  data-niche="detailing"
-                >Детейлинг</button>
-              </div>
+            <!-- Живой интерактивный макет смартфона -->
+            <div class="phone-showcase" aria-label="Интерактивный макет мобильной онлайн-витрины">
+              <div class="phone-controls">
+                <div class="segmented" role="tablist" aria-label="Выбор ниши для макета">
+                  <button
+                    type="button"
+                    class="seg-btn"
+                    role="tab"
+                    id="tab-barber"
+                    aria-selected="true"
+                    aria-controls="phoneScreen"
+                    data-niche="barber"
+                  >Барбершоп</button>
+                  <button
+                    type="button"
+                    class="seg-btn"
+                    role="tab"
+                    id="tab-flowers"
+                    aria-selected="false"
+                    aria-controls="phoneScreen"
+                    tabindex="-1"
+                    data-niche="flowers"
+                  >Цветочный</button>
+                  <button
+                    type="button"
+                    class="seg-btn"
+                    role="tab"
+                    id="tab-detailing"
+                    aria-selected="false"
+                    aria-controls="phoneScreen"
+                    tabindex="-1"
+                    data-niche="detailing"
+                  >Детейлинг</button>
+                </div>
 
-              <div class="swatch-bar">
-                <span class="swatch-label">Фирменный цвет</span>
-                <div class="swatch-group" id="swatchGroup" role="group" aria-label="Выбор фирменного цвета">
-                  <!-- 4 кружка смены цвета заполняются скриптом -->
+                <div class="swatch-bar">
+                  <span class="swatch-label">Фирменный цвет</span>
+                  <div class="swatch-group" id="swatchGroup" role="group" aria-label="Выбор фирменного цвета">
+                    <!-- 4 кружка смены цвета заполняются скриптом -->
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="phone-stage" id="phoneStage">
-              <div class="phone-device" id="phoneDevice">
-                <div class="phone-sheen" aria-hidden="true">
-                  <div class="phone-sheen-layer" id="phoneSheenLayer"></div>
+              <div class="phone-stage" id="phoneStage">
+                <div class="phone-device" id="phoneDevice">
+                  <div class="phone-sheen" aria-hidden="true">
+                    <div class="phone-sheen-layer" id="phoneSheenLayer"></div>
+                  </div>
+                  <div class="phone-screen" id="phoneScreen" role="tabpanel" aria-labelledby="tab-barber">
+                    <!-- Заполняется скриптом -->
+                  </div>
                 </div>
-                <div class="phone-screen" id="phoneScreen" role="tabpanel" aria-labelledby="tab-barber">
-                  <!-- Заполняется скриптом -->
+              </div>
+
+              <p class="pv-contrast-note tabular" id="contrastNote" aria-live="polite"></p>
+            </div>
+          </article>
+
+          <!-- Асимметричная сетка остальных 3 проектов -->
+          <div class="projects-grid">
+            <article class="project-item project-item-wide" data-reveal>
+              <h3 class="project-title">ИИ-наставник в Telegram</h3>
+              <p class="project-desc">Умный бот для подготовки к экзаменам с проверкой рукописных и текстовых решений, пошаговыми подсказками и поддержкой формул без вылетов при сбоях сети.</p>
+              <p class="project-stack">Python, pyTelegramBotAPI, Google Gemini API</p>
+            </article>
+
+            <article class="project-item project-item-narrow" data-reveal>
+              <h3 class="project-title">Конструктор системных инструкций</h3>
+              <p class="project-desc">Локальный мультиагентный веб-инструмент для проектирования, критики и тестирования сложных промптов.</p>
+              <p class="project-stack">React, TypeScript, Vite, @google/genai</p>
+            </article>
+
+            <article class="project-item project-item-full" data-reveal>
+              <div class="project-item-text">
+                <h3 class="project-title">Автономный трекер прогресса и таймер</h3>
+                <p class="project-desc">Однофайловое веб-приложение с локальной базой данных, фильтрацией задач и аналитикой в браузере.</p>
+                <p class="project-stack">HTML5, CSS3, JavaScript, LocalStorage</p>
+              </div>
+
+              <div class="tracker-visual" aria-hidden="true">
+                <div class="tv-row">
+                  <span class="tv-label">Фокус</span>
+                  <div class="tv-track"><div class="tv-fill" style="width: 82%;"></div></div>
+                </div>
+                <div class="tv-row">
+                  <span class="tv-label">Задачи</span>
+                  <div class="tv-track"><div class="tv-fill" style="width: 64%;"></div></div>
+                </div>
+                <div class="tv-row">
+                  <span class="tv-label">Паузы</span>
+                  <div class="tv-track"><div class="tv-fill tv-fill-muted" style="width: 32%;"></div></div>
                 </div>
               </div>
-            </div>
-
-            <p class="pv-contrast-note tabular" id="contrastNote" aria-live="polite"></p>
-          </div>
-        </article>
-
-        <!-- Асимметричная сетка остальных 3 проектов -->
-        <div class="projects-grid">
-          <article class="project-item project-item-wide" data-reveal>
-            <h3 class="project-title">ИИ-наставник в Telegram</h3>
-            <p class="project-desc">Умный бот для подготовки к экзаменам с проверкой рукописных и текстовых решений, пошаговыми подсказками и поддержкой формул без вылетов при сбоях сети.</p>
-            <p class="project-stack">Python, pyTelegramBotAPI, Google Gemini API</p>
-          </article>
-
-          <article class="project-item project-item-narrow" data-reveal>
-            <h3 class="project-title">Конструктор системных инструкций</h3>
-            <p class="project-desc">Локальный мультиагентный веб-инструмент для проектирования, критики и тестирования сложных промптов.</p>
-            <p class="project-stack">React, TypeScript, Vite, @google/genai</p>
-          </article>
-
-          <article class="project-item project-item-full" data-reveal>
-            <div class="project-item-text">
-              <h3 class="project-title">Автономный трекер прогресса и таймер</h3>
-              <p class="project-desc">Однофайловое веб-приложение с локальной базой данных, фильтрацией задач и аналитикой в браузере.</p>
-              <p class="project-stack">HTML5, CSS3, JavaScript, LocalStorage</p>
-            </div>
-
-            <div class="tracker-visual" aria-hidden="true">
-              <div class="tv-row">
-                <span class="tv-label">Фокус</span>
-                <div class="tv-track"><div class="tv-fill" style="width: 82%;"></div></div>
-              </div>
-              <div class="tv-row">
-                <span class="tv-label">Задачи</span>
-                <div class="tv-track"><div class="tv-fill" style="width: 64%;"></div></div>
-              </div>
-              <div class="tv-row">
-                <span class="tv-label">Паузы</span>
-                <div class="tv-track"><div class="tv-fill tv-fill-muted" style="width: 32%;"></div></div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Форматы и стоимость -->
-    <section class="section" id="pricing" aria-labelledby="pricing-heading">
-      <div class="container">
-        <h2 class="section-title" id="pricing-heading" data-reveal>Форматы и стоимость</h2>
-
-        <ul class="pricing-list" data-reveal>
-          <li class="pricing-row">
-            <div class="pricing-name">Мини-приложение или веб-витрина</div>
-            <div class="pricing-desc">Базовая сборка по готовому шаблону без интеграций: ваш прайс, цвета, контакты и форма заявки</div>
-            <div class="pricing-price tabular">по запросу</div>
-            <div class="pricing-time tabular">1–2 дня</div>
-          </li>
-          <li class="pricing-row">
-            <div class="pricing-name">Бот для приёма заявок и записи</div>
-            <div class="pricing-desc">Telegram или ВКонтакте: каталог с кнопками, запись на время и пересылка заказов вам</div>
-            <div class="pricing-price tabular">по запросу</div>
-            <div class="pricing-time tabular">2–4 дня</div>
-          </li>
-          <li class="pricing-row">
-            <div class="pricing-name">Бот с ИИ-консультантом</div>
-            <div class="pricing-desc">Отвечает клиентам 24/7 по вашему прайсу и графику, помогает выбрать услугу и собирает контакты</div>
-            <div class="pricing-price tabular">по запросу</div>
-            <div class="pricing-time tabular">3–5 дней</div>
-          </li>
-          <li class="pricing-row">
-            <div class="pricing-name">Индивидуальная разработка</div>
-            <div class="pricing-desc">Связка с Google Таблицами, CRM, приём оплат или нативные Android-приложения под задачу</div>
-            <div class="pricing-price tabular">по запросу</div>
-            <div class="pricing-time tabular">от 5 дней</div>
-          </li>
-        </ul>
-
-        <!-- Интерактивный конфигуратор проекта (без привязки к жёсткому прайсу) -->
-        <div class="calculator" id="calculator" aria-labelledby="calc-heading" data-reveal>
-          <h3 class="calc-heading" id="calc-heading">Собрать конфигурацию под вашу задачу</h3>
-
-          <fieldset>
-            <legend class="calc-group-label">Выберите тип проекта</legend>
-            <div class="calc-segmented">
-              <label class="calc-base-option">
-                <input type="radio" class="calc-base-input" name="calcBase" value="showcase" checked>
-                <span class="calc-base-face">
-                  <span class="calc-base-name">Мини-приложение / витрина</span>
-                  <span class="calc-base-meta tabular">1–2 дня</span>
-                </span>
-              </label>
-
-              <label class="calc-base-option">
-                <input type="radio" class="calc-base-input" name="calcBase" value="bot">
-                <span class="calc-base-face">
-                  <span class="calc-base-name">Бот с приёмом заявок</span>
-                  <span class="calc-base-meta tabular">2–4 дня</span>
-                </span>
-              </label>
-
-              <label class="calc-base-option">
-                <input type="radio" class="calc-base-input" name="calcBase" value="turnkey">
-                <span class="calc-base-face">
-                  <span class="calc-base-name">Под ключ</span>
-                  <span class="calc-base-meta tabular">от 5 дней</span>
-                </span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div>
-            <span class="calc-group-label">Дополнительные опции</span>
-            <div class="calc-options">
-              <label class="calc-check-row">
-                <span class="calc-check-left">
-                  <input type="checkbox" class="calc-check-input" data-option="content">
-                  <span class="calc-checkbox-ui" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                  </span>
-                  <span class="calc-check-text">
-                    <span class="calc-check-name">Заполнение вашего прайса и фото</span>
-                  </span>
-                </span>
-                <span class="calc-check-status">Выбрано</span>
-              </label>
-
-              <label class="calc-check-row">
-                <span class="calc-check-left">
-                  <input type="checkbox" class="calc-check-input" data-option="leads">
-                  <span class="calc-checkbox-ui" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                  </span>
-                  <span class="calc-check-text">
-                    <span class="calc-check-name">Подключение отправки заявок в Telegram или ВКонтакте</span>
-                  </span>
-                </span>
-                <span class="calc-check-status">Выбрано</span>
-              </label>
-
-              <label class="calc-check-row">
-                <span class="calc-check-left">
-                  <input type="checkbox" class="calc-check-input" data-option="admin">
-                  <span class="calc-checkbox-ui" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                  </span>
-                  <span class="calc-check-text">
-                    <span class="calc-check-name">Админка смены цен через бота</span>
-                  </span>
-                </span>
-                <span class="calc-check-status">Выбрано</span>
-              </label>
-
-              <label class="calc-check-row">
-                <span class="calc-check-left">
-                  <input type="checkbox" class="calc-check-input" data-option="ai">
-                  <span class="calc-checkbox-ui" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                  </span>
-                  <span class="calc-check-text">
-                    <span class="calc-check-name">Подключение ИИ-консультанта 24/7</span>
-                  </span>
-                </span>
-                <span class="calc-check-status">Выбрано</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="calc-summary">
-            <div class="calc-totals">
-              <p class="calc-selection-line tabular" id="calcSelectionLine" aria-live="polite" aria-atomic="true">Выбрано: Мини-приложение / витрина (1–2 дня), без доп. опций</p>
-              <p class="calc-special-title">Спец-условия: набиваем портфолио свежими кейсами</p>
-              <p class="calc-special-desc">Сейчас запускаем проекты на индивидуальных лояльных условиях за отзыв — напишите менеджеру <a href="https://t.me/arkovbog" class="calc-inline-link" target="_blank" rel="noopener noreferrer">@arkovbog</a>, чтобы узнать точную стоимость под вашу задачу.</p>
-            </div>
-
-            <a
-              href="https://t.me/arkovbog"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary calc-copy-btn"
-              id="calcCopyBtn"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-              </svg>
-              <span>Обсудить с менеджером в Telegram</span>
-            </a>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Контакты -->
-    <section class="section" id="contact" aria-labelledby="contact-heading">
-      <div class="container">
-        <h2 class="section-title" id="contact-heading" data-reveal>Связаться и обсудить задачу</h2>
-        <p class="contact-lead" data-reveal>Напишите, чем занимается ваш бизнес и что нужно запустить. Подберу подходящий формат и назову точный срок.</p>
+      <!-- Форматы и стоимость -->
+      <section class="section" id="pricing" aria-labelledby="pricing-heading">
+        <div class="container">
+          <h2 class="section-title" id="pricing-heading" data-reveal>Форматы и стоимость</h2>
+          <p class="section-lead tabular" data-reveal>Стартовые цены действуют для первых 3–5 кейсов за отзыв. Для цветочных магазинов и доставки это прямые заказы без комиссии около 30% на маркетплейсах.</p>
 
-        <ul class="contact-list" data-reveal>
-          <li class="contact-row">
-            <div class="contact-info">
-              <span class="contact-channel">Telegram</span>
-              <span class="contact-value">@notgleck</span>
+          <ul class="pricing-list" data-reveal>
+            <li class="pricing-row">
+              <div class="pricing-name">Мобильная онлайн-витрина / мини-приложение с заявками</div>
+              <div class="pricing-desc">
+                Витрина с прайсом, кнопкой на 2ГИС и Яндекс Карты и заявками в Telegram, ВКонтакте или MAX. Работает и без мессенджеров по прямой ссылке.
+                <span class="pricing-note tabular">Спеццена для первых 3–5 кейсов за отзыв (обычная цена: от 4 000–7 500 ₽).</span>
+              </div>
+              <div class="pricing-price tabular">от 2 000 ₽</div>
+              <div class="pricing-time tabular">2–4 дня</div>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-name">Связка «витрина + бот приёма заявок + простая смена прайса»</div>
+              <div class="pricing-desc">
+                Онлайн-витрина, приём и пересылка заявок в удобный чат и простое обновление цен и позиций без обращения к разработчику.
+                <span class="pricing-note tabular">Спеццена для первых 3–5 кейсов за отзыв (обычная цена: от 7 500–15 000 ₽).</span>
+              </div>
+              <div class="pricing-price tabular">от 4 000 ₽</div>
+              <div class="pricing-time tabular">4–7 дней</div>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-name">Расширенный запуск под ключ</div>
+              <div class="pricing-desc">
+                Автокалендарь свободных слотов, онлайн-оплата (эквайринг), связка с Google Таблицами или CRM, при необходимости ИИ-консультант.
+                <span class="pricing-note tabular">Точная вилка зависит от интеграций (обычная цена: от 12 500–22 500 ₽).</span>
+              </div>
+              <div class="pricing-price tabular">от 7 000 ₽</div>
+              <div class="pricing-time tabular">от 7 дней</div>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-name">Поддержка и размещение на сервере</div>
+              <div class="pricing-desc">По желанию: хостинг, слежение за стабильностью работы витрины и мелкие обновления прайса после запуска.</div>
+              <div class="pricing-price tabular">250–500 ₽/мес</div>
+              <div class="pricing-time tabular">помесячно</div>
+            </li>
+          </ul>
+
+          <p class="scope-note scope-note-section" data-reveal>Честно о рамках базовой версии: клиент выбирает желаемое время, заявка падает администратору в чат, и он подтверждает запись одним сообщением. Сложный автокалендарь и онлайн-эквайринг в базу не входят и добавляются опционально за доплату.</p>
+
+          <!-- Интерактивный калькулятор-конфигуратор с понятной вилкой цен -->
+          <div class="calculator" id="calculator" aria-labelledby="calc-heading" data-reveal>
+            <h3 class="calc-heading" id="calc-heading">Прикинуть стоимость под вашу задачу</h3>
+
+            <fieldset>
+              <legend class="calc-group-label">Выберите основу проекта (спеццена для первых 3–5 кейсов за отзыв)</legend>
+              <div class="calc-segmented">
+                <label class="calc-base-option">
+                  <input type="radio" class="calc-base-input" name="calcBase" value="showcase" checked>
+                  <span class="calc-base-face">
+                    <span class="calc-base-name">Онлайн-витрина с заявками</span>
+                    <span class="calc-base-meta tabular">от 2 000 ₽ · 2–4 дня</span>
+                  </span>
+                </label>
+
+                <label class="calc-base-option">
+                  <input type="radio" class="calc-base-input" name="calcBase" value="bundle">
+                  <span class="calc-base-face">
+                    <span class="calc-base-name">Витрина + бот + смена прайса</span>
+                    <span class="calc-base-meta tabular">от 4 000 ₽ · 4–7 дней</span>
+                  </span>
+                </label>
+
+                <label class="calc-base-option">
+                  <input type="radio" class="calc-base-input" name="calcBase" value="turnkey">
+                  <span class="calc-base-face">
+                    <span class="calc-base-name">Под ключ с календарём и оплатой</span>
+                    <span class="calc-base-meta tabular">от 7 000 ₽ · от 7 дней</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div>
+              <span class="calc-group-label">Дополнительные опции (по желанию)</span>
+              <div class="calc-options">
+                <label class="calc-check-row">
+                  <span class="calc-check-left">
+                    <input type="checkbox" class="calc-check-input" data-option="content">
+                    <span class="calc-checkbox-ui" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                    <span class="calc-check-name">Заполнение вашего прайса, фото и ссылок на карты</span>
+                  </span>
+                  <span class="calc-check-price tabular">+500 ₽</span>
+                </label>
+
+                <label class="calc-check-row" data-option-row="calendar">
+                  <span class="calc-check-left">
+                    <input type="checkbox" class="calc-check-input" data-option="calendar">
+                    <span class="calc-checkbox-ui" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                    <span class="calc-check-name">Автокалендарь занятых слотов (вместо подтверждения в чате)</span>
+                  </span>
+                  <span class="calc-check-price tabular" data-price-label="calendar">+1 500 ₽</span>
+                </label>
+
+                <label class="calc-check-row" data-option-row="payment">
+                  <span class="calc-check-left">
+                    <input type="checkbox" class="calc-check-input" data-option="payment">
+                    <span class="calc-checkbox-ui" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                    <span class="calc-check-name">Подключение онлайн-оплаты (эквайринг)</span>
+                  </span>
+                  <span class="calc-check-price tabular" data-price-label="payment">+1 500 ₽</span>
+                </label>
+
+                <label class="calc-check-row">
+                  <span class="calc-check-left">
+                    <input type="checkbox" class="calc-check-input" data-option="ai">
+                    <span class="calc-checkbox-ui" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                    <span class="calc-check-name">ИИ-консультант 24/7 по вашему прайсу</span>
+                  </span>
+                  <span class="calc-check-price tabular">+2 000 ₽</span>
+                </label>
+
+                <label class="calc-check-row">
+                  <span class="calc-check-left">
+                    <input type="checkbox" class="calc-check-input" data-option="hosting">
+                    <span class="calc-checkbox-ui" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                    <span class="calc-check-name">Поддержка и размещение на сервере</span>
+                  </span>
+                  <span class="calc-check-price tabular">250–500 ₽/мес</span>
+                </label>
+              </div>
             </div>
-            <div class="contact-actions">
-              <a
-                href="https://t.me/notgleck"
-                class="text-link text-link-sm"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Открыть</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7"></path>
-                  <path d="M7 7h10v10"></path>
-                </svg>
-              </a>
-              <button
-                type="button"
-                class="btn btn-ghost"
-                data-copy="@notgleck"
-                data-toast="Ник Telegram скопирован"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-                </svg>
-                <span>Скопировать</span>
-              </button>
-            </div>
-          </li>
 
-          <li class="contact-row">
-            <div class="contact-info">
-              <span class="contact-channel">ВКонтакте</span>
-              <span class="contact-value">vk.com/id605033630</span>
-            </div>
-            <div class="contact-actions">
-              <a
-                href="https://vk.com/id605033630"
-                class="text-link text-link-sm"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Открыть</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7"></path>
-                  <path d="M7 7h10v10"></path>
-                </svg>
-              </a>
-              <button
-                type="button"
-                class="btn btn-ghost"
-                data-copy="https://vk.com/id605033630"
-                data-toast="Ссылка ВКонтакте скопирована"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-                </svg>
-                <span>Скопировать</span>
-              </button>
-            </div>
-          </li>
-        </ul>
+            <div class="calc-summary">
+              <div class="calc-totals">
+                <p class="calc-total-price tabular" id="calcTotalPrice" aria-live="polite" aria-atomic="true">от 2 000 ₽</p>
+                <p class="calc-regular-line tabular" id="calcRegularLine">Спеццена для первых 3–5 кейсов за отзыв (обычная цена: от 4 000–7 500 ₽). Срок: 2–4 дня.</p>
+                <p class="calc-scope-line" id="calcScopeLine">В базовой версии клиент выбирает желаемое время, администратор подтверждает запись одним сообщением в чате (без автокалендаря и онлайн-оплаты). Точный расчёт подскажет менеджер <a href="https://t.me/arkovbog" class="calc-inline-link" target="_blank" rel="noopener noreferrer">@arkovbog</a>.</p>
+              </div>
 
-        <div class="contact-group" data-reveal>
-          <h3 class="contact-subtitle" id="contact-manager-heading">По вопросам цены, оформления и покупки</h3>
+              <div class="calc-actions">
+                <a
+                  href="https://t.me/arkovbog"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary calc-action-btn"
+                  id="calcTelegramBtn"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m22 2-7 20-4-9-9-4Z"></path>
+                    <path d="M22 2 11 13"></path>
+                  </svg>
+                  <span>Обсудить с менеджером в Telegram</span>
+                </a>
 
-          <ul class="contact-list" aria-labelledby="contact-manager-heading">
+                <button
+                  type="button"
+                  class="btn btn-quiet calc-action-btn calc-backup-btn"
+                  id="calcCopyBtn"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <span>Скопировать заявку для ВК</span>
+                </button>
+
+                <p class="calc-action-hint">Telegram откроется с готовым текстом. Копия также попадёт в буфер, если нужен другой чат.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Контакты -->
+      <section class="section" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <h2 class="section-title" id="contact-heading" data-reveal>Связаться и обсудить задачу</h2>
+          <p class="contact-lead" data-reveal>Напишите, чем занимается ваш бизнес и куда удобнее получать заявки: Telegram, ВКонтакте или MAX. Подберу формат и назову точный срок.</p>
+
+          <ul class="contact-list" data-reveal>
             <li class="contact-row">
               <div class="contact-info">
                 <span class="contact-channel">Telegram</span>
-                <span class="contact-value">@arkovbog</span>
+                <span class="contact-value">@notgleck</span>
               </div>
               <div class="contact-actions">
                 <a
-                  href="https://t.me/arkovbog"
+                  href="https://t.me/notgleck"
                   class="text-link text-link-sm"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -2087,8 +2092,8 @@
                 <button
                   type="button"
                   class="btn btn-ghost"
-                  data-copy="@arkovbog"
-                  data-toast="Ник Telegram менеджера скопирован"
+                  data-copy="@notgleck"
+                  data-toast="Ник Telegram скопирован"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
@@ -2102,11 +2107,11 @@
             <li class="contact-row">
               <div class="contact-info">
                 <span class="contact-channel">ВКонтакте</span>
-                <span class="contact-value">vk.com/arkovbog</span>
+                <span class="contact-value">vk.com/id605033630</span>
               </div>
               <div class="contact-actions">
                 <a
-                  href="https://vk.com/arkovbog"
+                  href="https://vk.com/id605033630"
                   class="text-link text-link-sm"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -2120,8 +2125,8 @@
                 <button
                   type="button"
                   class="btn btn-ghost"
-                  data-copy="https://vk.com/arkovbog"
-                  data-toast="Ссылка ВКонтакте менеджера скопирована"
+                  data-copy="https://vk.com/id605033630"
+                  data-toast="Ссылка ВКонтакте скопирована"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
@@ -2132,16 +2137,87 @@
               </div>
             </li>
           </ul>
+
+          <div class="contact-group" data-reveal>
+            <h3 class="contact-subtitle" id="contact-manager-heading">По вопросам цены, оформления и покупки</h3>
+
+            <ul class="contact-list" aria-labelledby="contact-manager-heading">
+              <li class="contact-row">
+                <div class="contact-info">
+                  <span class="contact-channel">Telegram</span>
+                  <span class="contact-value">@arkovbog</span>
+                </div>
+                <div class="contact-actions">
+                  <a
+                    href="https://t.me/arkovbog"
+                    class="text-link text-link-sm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Открыть</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7"></path>
+                      <path d="M7 7h10v10"></path>
+                    </svg>
+                  </a>
+                  <button
+                    type="button"
+                    class="btn btn-ghost"
+                    data-copy="@arkovbog"
+                    data-toast="Ник Telegram менеджера скопирован"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    <span>Скопировать</span>
+                  </button>
+                </div>
+              </li>
+
+              <li class="contact-row">
+                <div class="contact-info">
+                  <span class="contact-channel">ВКонтакте</span>
+                  <span class="contact-value">vk.com/arkovbog</span>
+                </div>
+                <div class="contact-actions">
+                  <a
+                    href="https://vk.com/arkovbog"
+                    class="text-link text-link-sm"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Открыть</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7"></path>
+                      <path d="M7 7h10v10"></path>
+                    </svg>
+                  </a>
+                  <button
+                    type="button"
+                    class="btn btn-ghost"
+                    data-copy="https://vk.com/arkovbog"
+                    data-toast="Ссылка ВКонтакте менеджера скопирована"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    <span>Скопировать</span>
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <span class="footer-brand">notgleck</span>
-      <span>Веб-витрины, мини-приложения и боты для малого бизнеса</span>
+      <span>Мобильные онлайн-витрины с заявками для малого бизнеса</span>
     </div>
   </footer>
 
@@ -2351,21 +2427,25 @@
           tabId: 'tab-barber',
           brand: 'Север',
           meta: 'Барбершоп · ул. Пушкина, 14',
-          tgHeader: 'Новая запись · Север',
+          mapsLabel: '2ГИС и Яндекс Карты',
+          tgHeader: 'Новая заявка на время · Север',
           clientNote: 'Клиент: Артём, +7 950 *** ** 12',
-          ctaLabel: 'Записаться на время',
+          flowNote: 'Подтверждение одним сообщением в чате',
+          ctaLabel: 'Отправить заявку на время',
           services: [
-            { name: 'Мужская стрижка', meta: '60 мин · мастер Илья', price: '1 200 ₽', slot: 'Сегодня, 16:00' },
-            { name: 'Стрижка и борода', meta: '90 мин · мастер Илья', price: '1 900 ₽', slot: 'Сегодня, 18:00' }
+            { name: 'Мужская стрижка', meta: '60 мин · мастер Илья', price: '1 200 ₽', slot: 'Желаемое время: сегодня, 16:00' },
+            { name: 'Стрижка и борода', meta: '90 мин · мастер Илья', price: '1 900 ₽', slot: 'Желаемое время: сегодня, 18:00' }
           ]
         },
         flowers: {
           tabId: 'tab-flowers',
           brand: 'Поле',
-          meta: 'Цветочный · доставка от 45 мин',
-          tgHeader: 'Новый заказ · Поле',
+          meta: 'Цветочный · прямые заказы · 0% комиссии',
+          mapsLabel: '2ГИС и Яндекс Карты',
+          tgHeader: 'Прямой заказ (0% комиссии) · Поле',
           clientNote: 'Адрес: пр-т Мира, 28 · +7 912 *** ** 40',
-          ctaLabel: 'Оформить доставку',
+          flowNote: 'Без потерь около 30% на маркетплейсах',
+          ctaLabel: 'Оформить прямой заказ',
           services: [
             { name: 'Сезонный букет', meta: 'Сборка 20 мин · открытка', price: '2 900 ₽', slot: 'Доставка к 18:30' },
             { name: 'Монобукет из роз', meta: 'Сборка 25 мин · лента', price: '3 800 ₽', slot: 'Доставка к 20:00' }
@@ -2375,12 +2455,14 @@
           tabId: 'tab-detailing',
           brand: 'Грань',
           meta: 'Детейлинг · пр-т Ленина, 82',
-          tgHeader: 'Новая заявка · Грань',
+          mapsLabel: '2ГИС и Яндекс Карты',
+          tgHeader: 'Новая заявка на бокс · Грань',
           clientNote: 'Авто: седан · +7 922 *** ** 78',
-          ctaLabel: 'Забронировать бокс',
+          flowNote: 'Подтверждение одним сообщением в чате',
+          ctaLabel: 'Отправить заявку на бокс',
           services: [
-            { name: 'Химчистка салона', meta: '4 часа · сушка и защита', price: '7 500 ₽', slot: 'Завтра, 11:00' },
-            { name: 'Полировка кузова', meta: '1 день · осмотр при сдаче', price: '14 000 ₽', slot: 'Пятница, 10:00' }
+            { name: 'Химчистка салона', meta: '4 часа · сушка и защита', price: '7 500 ₽', slot: 'Желаемое время: завтра, 11:00' },
+            { name: 'Полировка кузова', meta: '1 день · осмотр при сдаче', price: '14 000 ₽', slot: 'Желаемое время: пятница, 10:00' }
           ]
         }
       };
@@ -2449,7 +2531,7 @@
         var currentRgb = baseRgb;
         var step = 0;
 
-        while (contrastRatio(currentRgb, textRgb) < 4.6 && step < 18) {
+        while (contrastRatio(currentRgb, textRgb) < 4.7 && step < 18) {
           step += 1;
           currentRgb = mixRgb(baseRgb, useDark ? lightText : darkText, step * 0.05);
         }
@@ -2470,7 +2552,7 @@
         var currentRgb = baseRgb;
         var step = 0;
 
-        while (contrastRatio(currentRgb, surfaceRgb) < 4.7 && step < 18) {
+        while (contrastRatio(currentRgb, surfaceRgb) < 4.8 && step < 18) {
           step += 1;
           currentRgb = mixRgb(baseRgb, targetRgb, step * 0.06);
         }
@@ -2485,7 +2567,8 @@
         if (!phoneScreen) return;
         var swatch = SWATCHES[activeSwatchIndex] || SWATCHES[0];
         var isLight = getCurrentTheme() === 'light';
-        var surfaceHex = isLight ? '#FFFFFF' : '#131B18';
+        /* Проверяем контраст текста против более плотной подложки, чтобы держать запас выше WCAG AA */
+        var surfaceHex = isLight ? '#EAF1ED' : '#1B2622';
         var buttonContrast = ensureButtonContrast(swatch.hex);
         var textContrast = ensureTextContrast(swatch.hex, surfaceHex);
         var softAlpha = isLight ? 0.12 : 0.15;
@@ -2535,6 +2618,31 @@
         return el;
       }
 
+      function createPinIcon() {
+        var ns = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('width', '14');
+        svg.setAttribute('height', '14');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+
+        var path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z');
+        var circle = document.createElementNS(ns, 'circle');
+        circle.setAttribute('cx', '12');
+        circle.setAttribute('cy', '10');
+        circle.setAttribute('r', '3');
+
+        svg.appendChild(path);
+        svg.appendChild(circle);
+        return svg;
+      }
+
       function pulseTelegramCard(tgMsgEl) {
         if (!tgMsgEl) return;
         tgMsgEl.classList.add('is-pulse');
@@ -2559,20 +2667,34 @@
           var header = makeEl('div', 'pv-header');
           header.appendChild(makeEl('div', 'pv-brand-name', data.brand));
           header.appendChild(makeEl('div', 'pv-brand-meta', data.meta));
+
+          var mapBtn = makeEl('button', 'pv-map-btn');
+          mapBtn.type = 'button';
+          mapBtn.appendChild(createPinIcon());
+          mapBtn.appendChild(makeEl('span', '', data.mapsLabel));
+          mapBtn.addEventListener('click', function () {
+            showToast('В готовой витрине откроется точка в 2ГИС и Яндекс Картах');
+          });
+          header.appendChild(mapBtn);
+
           phoneScreen.appendChild(header);
 
           var servicesList = makeEl('div', 'pv-services');
           var tgSection = makeEl('div', 'pv-tg-section');
-          tgSection.appendChild(makeEl('div', 'pv-tg-heading', 'Пример заявки в Telegram'));
+          tgSection.appendChild(makeEl('div', 'pv-tg-heading', 'Пример заявки в чат (TG / ВК / MAX)'));
+
           var tgCard = makeEl('div', 'pv-tg-message');
           var tgTitle = makeEl('div', 'pv-tg-title', data.tgHeader);
           var tgService = makeEl('div', 'pv-tg-line tabular');
           var tgSlot = makeEl('div', 'pv-tg-line tabular');
           var tgNote = makeEl('div', 'pv-tg-line tabular', data.clientNote);
+          var tgFlow = makeEl('div', 'pv-tg-flow', data.flowNote);
+
           tgCard.appendChild(tgTitle);
           tgCard.appendChild(tgService);
           tgCard.appendChild(tgSlot);
           tgCard.appendChild(tgNote);
+          tgCard.appendChild(tgFlow);
           tgSection.appendChild(tgCard);
 
           function syncSelectedService(shouldPulse) {
@@ -2594,7 +2716,6 @@
 
             var info = makeEl('span', 'pv-service-info');
             info.appendChild(makeEl('span', 'pv-service-name', service.name));
-            info.appendChild(document.createElement('br'));
             info.appendChild(makeEl('span', 'pv-service-sub', service.meta));
 
             row.appendChild(info);
@@ -2614,9 +2735,7 @@
           ctaBtn.type = 'button';
           ctaBtn.addEventListener('click', function () {
             pulseTelegramCard(tgCard);
-            if (typeof showToast === 'function') {
-              showToast('Пример заявки обновлён в Telegram');
-            }
+            showToast('Пример заявки обновлён для чата (TG / ВК / MAX)');
           });
           phoneScreen.appendChild(ctaBtn);
 
@@ -2770,38 +2889,148 @@
       }
 
       /* ======================================================================
-         6. Конфигуратор проекта (без привязки к жёсткому прайсу)
+         6. Калькулятор-конфигуратор (вилка цен, честный скоуп, ссылка в TG)
          ====================================================================== */
       var CALC_BASES = {
-        showcase: { name: 'Мини-приложение / витрина', timeline: '1–2 дня' },
-        bot: { name: 'Бот с приёмом заявок', timeline: '2–4 дня' },
-        turnkey: { name: 'Под ключ', timeline: 'от 5 дней' }
+        showcase: {
+          name: 'Онлайн-витрина с заявками',
+          shortName: 'онлайн-витрину с заявками',
+          price: 2000,
+          regularMin: 4000,
+          regularMax: 7500,
+          minDays: 2,
+          maxDays: 4,
+          openEnded: false,
+          included: []
+        },
+        bundle: {
+          name: 'Витрина + бот + смена прайса',
+          shortName: '«витрину + бот + смену прайса»',
+          price: 4000,
+          regularMin: 7500,
+          regularMax: 15000,
+          minDays: 4,
+          maxDays: 7,
+          openEnded: false,
+          included: []
+        },
+        turnkey: {
+          name: 'Под ключ с календарём и оплатой',
+          shortName: 'запуск под ключ с календарём и оплатой',
+          price: 7000,
+          regularMin: 12500,
+          regularMax: 22500,
+          minDays: 7,
+          maxDays: 0,
+          openEnded: true,
+          included: ['calendar', 'payment']
+        }
       };
 
       var CALC_OPTIONS = {
-        content: { name: 'Заполнение вашего прайса и фото' },
-        leads: { name: 'Подключение отправки заявок в Telegram или ВКонтакте' },
-        admin: { name: 'Админка смены цен через бота' },
-        ai: { name: 'Подключение ИИ-консультанта 24/7' }
+        content: {
+          shortName: 'прайс и фото',
+          price: 500,
+          priceLabel: '+500 ₽',
+          regularMin: 750,
+          regularMax: 1250,
+          days: 0,
+          monthly: false
+        },
+        calendar: {
+          shortName: 'автокалендарь',
+          price: 1500,
+          priceLabel: '+1 500 ₽',
+          regularMin: 2500,
+          regularMax: 4000,
+          days: 2,
+          monthly: false
+        },
+        payment: {
+          shortName: 'онлайн-оплата',
+          price: 1500,
+          priceLabel: '+1 500 ₽',
+          regularMin: 2500,
+          regularMax: 4000,
+          days: 2,
+          monthly: false
+        },
+        ai: {
+          shortName: 'ИИ-консультант',
+          price: 2000,
+          priceLabel: '+2 000 ₽',
+          regularMin: 3500,
+          regularMax: 6000,
+          days: 2,
+          monthly: false
+        },
+        hosting: {
+          shortName: 'поддержка и сервер',
+          price: 0,
+          priceLabel: '250–500 ₽/мес',
+          regularMin: 0,
+          regularMax: 0,
+          days: 0,
+          monthly: true
+        }
       };
 
+      var MANAGER_TG_BASE = 'https://t.me/arkovbog';
       var baseInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="calcBase"]'));
       var optionInputs = Array.prototype.slice.call(document.querySelectorAll('.calc-check-input[data-option]'));
-      var calcSelectionLineEl = document.getElementById('calcSelectionLine');
+      var calcTotalPriceEl = document.getElementById('calcTotalPrice');
+      var calcRegularLineEl = document.getElementById('calcRegularLine');
+      var calcScopeLineEl = document.getElementById('calcScopeLine');
+      var calcTelegramBtn = document.getElementById('calcTelegramBtn');
       var calcCopyBtn = document.getElementById('calcCopyBtn');
 
-      var currentCalcSummaryText = '';
+      /* Сохраняем ручной выбор чекбоксов, чтобы при смене пакета он не терялся */
+      var userCheckedState = {
+        content: false,
+        calendar: false,
+        payment: false,
+        ai: false,
+        hosting: false
+      };
 
-      function pluralOptions(count) {
+      var currentCalcShortText = '';
+
+      function formatRub(amount) {
+        return String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
+      }
+
+      function formatNum(amount) {
+        return String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+      }
+
+      function pluralDays(count) {
         var mod10 = count % 10;
         var mod100 = count % 100;
-        if (mod10 === 1 && mod100 !== 11) {
-          return count + ' доп. опция';
+        if (mod10 === 1 && mod100 !== 11) return 'дня';
+        return 'дней';
+      }
+
+      function formatTimeline(base, extraDays) {
+        if (base.openEnded) {
+          var start = base.minDays + extraDays;
+          return 'от ' + start + ' ' + pluralDays(start);
         }
-        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
-          return count + ' доп. опции';
+        var minD = base.minDays + extraDays;
+        var maxD = base.maxDays + extraDays;
+        return minD + '–' + maxD + ' ' + pluralDays(maxD);
+      }
+
+      function buildScopeSentence(hasCalendar, hasPayment) {
+        if (hasCalendar && hasPayment) {
+          return 'Включает автокалендарь занятых слотов и онлайн-оплату.';
         }
-        return count + ' доп. опций';
+        if (hasCalendar) {
+          return 'Включает автокалендарь занятых слотов. Онлайн-эквайринг не подключён и добавляется отдельно.';
+        }
+        if (hasPayment) {
+          return 'Включает онлайн-оплату. Для записи действует подтверждение одним сообщением в чате.';
+        }
+        return 'В базовой версии клиент выбирает желаемое время, администратор подтверждает запись одним сообщением в чате (без автокалендаря и онлайн-оплаты).';
       }
 
       function computeCalculator(animate) {
@@ -2813,53 +3042,108 @@
         });
 
         var base = CALC_BASES[selectedBaseKey];
-        var pickedOptions = [];
+        var totalMin = base.price;
+        var regMin = base.regularMin;
+        var regMax = base.regularMax;
+        var extraDays = 0;
+        var hasHosting = false;
+        var hasCalendar = base.included.indexOf('calendar') !== -1;
+        var hasPayment = base.included.indexOf('payment') !== -1;
+        var pickedNames = [];
 
         optionInputs.forEach(function (input) {
           var key = input.getAttribute('data-option');
+          var opt = CALC_OPTIONS[key];
+          if (!opt) return;
+
           var row = input.closest('.calc-check-row');
+          var priceLabel = document.querySelector('[data-price-label="' + key + '"]');
+          var isIncluded = base.included.indexOf(key) !== -1;
+
+          if (isIncluded) {
+            input.checked = true;
+            input.disabled = true;
+            if (row) {
+              row.classList.add('is-included');
+              row.classList.add('is-checked');
+            }
+            if (priceLabel) {
+              priceLabel.textContent = 'Включено';
+            }
+            return;
+          }
+
+          input.disabled = false;
+          input.checked = Boolean(userCheckedState[key]);
           if (row) {
+            row.classList.remove('is-included');
             row.classList.toggle('is-checked', input.checked);
           }
-          if (input.checked && CALC_OPTIONS[key]) {
-            pickedOptions.push(CALC_OPTIONS[key]);
+          if (priceLabel) {
+            priceLabel.textContent = opt.priceLabel;
+          }
+
+          if (input.checked) {
+            pickedNames.push(opt.shortName);
+            if (opt.monthly) {
+              hasHosting = true;
+            } else {
+              totalMin += opt.price;
+              regMin += opt.regularMin;
+              regMax += opt.regularMax;
+              extraDays += opt.days;
+              if (key === 'calendar') hasCalendar = true;
+              if (key === 'payment') hasPayment = true;
+            }
           }
         });
 
-        var optionsNote = pickedOptions.length > 0
-          ? pluralOptions(pickedOptions.length)
-          : 'без доп. опций';
-        var selectionText = 'Выбрано: ' + base.name + ' (' + base.timeline + '), ' + optionsNote;
+        var totalDisplay = 'от ' + formatRub(totalMin) + (hasHosting ? ' + 250–500\u00A0₽/мес' : '');
+        var timelineText = formatTimeline(base, extraDays);
+        var regularText = 'Спеццена для первых 3–5 кейсов за отзыв (обычная цена: от ' + formatNum(regMin) + '–' + formatRub(regMax) + '). Срок: ' + timelineText + '.';
 
-        if (calcSelectionLineEl) {
-          if (animate) {
-            calcSelectionLineEl.classList.add('is-updated');
+        if (calcTotalPriceEl) {
+          if (animate && !(tiltReducedMotion && tiltReducedMotion.matches)) {
+            calcTotalPriceEl.classList.add('is-updated');
             window.setTimeout(function () {
-              calcSelectionLineEl.textContent = selectionText;
-              calcSelectionLineEl.classList.remove('is-updated');
+              calcTotalPriceEl.textContent = totalDisplay;
+              calcTotalPriceEl.classList.remove('is-updated');
             }, 90);
           } else {
-            calcSelectionLineEl.textContent = selectionText;
+            calcTotalPriceEl.textContent = totalDisplay;
           }
         }
 
-        var lines = [
-          'Конфигурация проекта для notgleck:',
-          'Тип проекта: ' + base.name,
-          'Ориентировочный срок: ' + base.timeline
-        ];
-
-        if (pickedOptions.length > 0) {
-          lines.push('Дополнительные опции:');
-          pickedOptions.forEach(function (opt) {
-            lines.push('- ' + opt.name);
-          });
-        } else {
-          lines.push('Дополнительные опции: не выбраны');
+        if (calcRegularLineEl) {
+          calcRegularLineEl.textContent = regularText;
         }
 
-        lines.push('Хочу обсудить спец-условия за отзыв и точную стоимость под задачу.');
-        currentCalcSummaryText = lines.join('\n');
+        if (calcScopeLineEl) {
+          calcScopeLineEl.textContent = '';
+          calcScopeLineEl.appendChild(document.createTextNode(buildScopeSentence(hasCalendar, hasPayment) + ' Точный расчёт подскажет менеджер '));
+          var mgrLink = document.createElement('a');
+          mgrLink.href = MANAGER_TG_BASE;
+          mgrLink.className = 'calc-inline-link';
+          mgrLink.target = '_blank';
+          mgrLink.rel = 'noopener noreferrer';
+          mgrLink.textContent = '@arkovbog';
+          calcScopeLineEl.appendChild(mgrLink);
+          calcScopeLineEl.appendChild(document.createTextNode('.'));
+        }
+
+        /* Короткое сообщение для URL Telegram (не обрезается на мобильных) и буфера обмена */
+        var msgParts = [
+          'Здравствуйте! Интересует ' + base.shortName + ' (' + totalDisplay.replace(/\u00A0/g, ' ') + ', ' + timelineText + ').'
+        ];
+        if (pickedNames.length > 0) {
+          msgParts.push('Опции: ' + pickedNames.join(', ') + '.');
+        }
+        msgParts.push('Ниша / задача:');
+        currentCalcShortText = msgParts.join('\n');
+
+        if (calcTelegramBtn) {
+          calcTelegramBtn.setAttribute('href', MANAGER_TG_BASE + '?text=' + encodeURIComponent(currentCalcShortText));
+        }
       }
 
       baseInputs.forEach(function (input) {
@@ -2870,6 +3154,10 @@
 
       optionInputs.forEach(function (input) {
         input.addEventListener('change', function () {
+          var key = input.getAttribute('data-option');
+          if (key && !input.disabled) {
+            userCheckedState[key] = input.checked;
+          }
           computeCalculator(true);
         });
       });
@@ -2939,7 +3227,7 @@
         toastEl.classList.add('is-visible');
         toastTimer = window.setTimeout(function () {
           toastEl.classList.remove('is-visible');
-        }, 2800);
+        }, 3200);
       }
 
       function legacyExecCopy(text) {
@@ -3021,6 +3309,19 @@
         }
       }
 
+      function copyTextNonBlocking(text, copiedMessage, fallbackMessage) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(copiedMessage);
+          }).catch(function () {
+            showToast(legacyExecCopy(text) ? copiedMessage : fallbackMessage);
+          });
+          return;
+        }
+
+        showToast(legacyExecCopy(text) ? copiedMessage : fallbackMessage);
+      }
+
       var copyButtons = Array.prototype.slice.call(document.querySelectorAll('[data-copy]'));
       copyButtons.forEach(function (button) {
         button.addEventListener('click', function () {
@@ -3030,14 +3331,22 @@
         });
       });
 
+      if (calcTelegramBtn) {
+        calcTelegramBtn.addEventListener('click', function () {
+          computeCalculator(false);
+          calcTelegramBtn.setAttribute('href', MANAGER_TG_BASE + '?text=' + encodeURIComponent(currentCalcShortText));
+          copyTextNonBlocking(
+            currentCalcShortText,
+            'Открываю Telegram с готовой заявкой. Копия также сохранена в буфер.',
+            'Открываю Telegram с готовой заявкой.'
+          );
+        });
+      }
+
       if (calcCopyBtn) {
         calcCopyBtn.addEventListener('click', function () {
-          var toastMsg = 'Конфигурация скопирована — отправьте её менеджеру';
-          if (legacyExecCopy(currentCalcSummaryText)) {
-            showToast(toastMsg);
-            return;
-          }
-          copyText(currentCalcSummaryText, toastMsg);
+          computeCalculator(false);
+          copyText(currentCalcShortText, 'Заявка скопирована. Вставьте её в ВК.');
         });
       }
     })();
