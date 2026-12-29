@@ -31,6 +31,7 @@
       --scroll-thumb-hover: rgba(243, 239, 232, 0.36);
       --status: #5AD190;
       --status-closed: #B4AFA6;
+      --warning: #F0B44A;
       --error: #FF8585;
       --shadow-shell: 0 24px 64px rgba(0, 0, 0, 0.5);
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -49,6 +50,9 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    /* Гарантируем приоритет атрибута hidden над flex/inline-flex/grid */
+    [hidden] { display: none !important; }
 
     html, body {
       height: 100%;
@@ -70,7 +74,7 @@
     .tabular { font-variant-numeric: tabular-nums; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-    .viewport { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; height: 100dvh; padding: 16px; }
+    .viewport { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; height: 100vh; height: 100dvh; padding: 16px; }
 
     .app-shell {
       position: relative;
@@ -99,7 +103,7 @@
     .app-shell.is-client-mode .nav-btn[data-tab="owner"] { display: none; }
 
     /* Верхняя панель переключения 13 ниш */
-    .demo-bar {
+    .demo-bar:not([hidden]) {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -226,7 +230,6 @@
     }
     .item-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .item-icon { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; }
-    .item-icon[hidden] { display: none; }
     .item-icon svg { width: 100%; height: 100%; stroke-width: 1.8; }
     .item-body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
     .item-name { font-size: var(--text-body); font-weight: 700; line-height: 1.28; color: var(--text); }
@@ -274,7 +277,6 @@
       color: var(--muted);
       border-radius: var(--radius-md);
     }
-    .catalog-search-clear[hidden] { display: none; }
     .catalog-search-clear svg { width: 16px; height: 16px; }
     .category-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .category-chips::-webkit-scrollbar { display: none; }
@@ -323,7 +325,6 @@
     .field-stack { display: flex; flex-direction: column; gap: 12px; }
     .conditional-block { margin-top: 14px; }
     .conditional-block.is-first { margin-top: 0; }
-    .conditional-block[hidden] { display: none; }
 
     .control-input, .control-textarea, .control-select {
       width: 100%;
@@ -433,7 +434,6 @@
     .slot-btn:disabled { opacity: 0.58; text-decoration: line-through; }
     .slot-btn:not(:disabled):active { transform: scale(0.96); }
     .slots-hint { margin-top: 8px; font-size: var(--text-sm); color: var(--muted); line-height: 1.4; }
-    .slots-hint[hidden] { display: none; }
     .booking-wish-note {
       margin-top: 10px;
       padding: 9px 12px;
@@ -526,13 +526,19 @@
       color: var(--accent-contrast);
       font-size: var(--text-body);
       font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
       transition: transform var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease);
     }
     .btn-primary:active { transform: scale(0.985); opacity: 0.9; }
+    .btn-primary.is-link { text-decoration: none; gap: 8px; }
+    .btn-primary.is-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .btn-primary:disabled { opacity: 0.56; cursor: not-allowed; }
     .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       width: 100%;
       min-height: 46px;
       padding: 0 16px;
@@ -542,10 +548,37 @@
       color: var(--text);
       font-size: var(--text-sm);
       font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
       transition: transform var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease);
     }
+    .btn-secondary svg { width: 15px; height: 15px; flex-shrink: 0; }
     .btn-secondary:active { transform: scale(0.985); opacity: 0.88; }
-    .demo-disclaimer { margin-top: 10px; font-size: 0.75rem; line-height: 1.45; color: var(--muted); text-align: center; }
+    .btn-secondary.is-disabled,
+    .btn-secondary:disabled { opacity: 0.56; cursor: not-allowed; }
+
+    /* Ряд кнопок «Отправить» и «Скопировать заявку» */
+    .submit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .submit-actions .btn-primary {
+      flex: 1 1 148px;
+      width: auto;
+      margin-top: 0;
+      padding: 8px 12px;
+      font-size: 0.9375rem;
+    }
+    .submit-actions .btn-copy-inline {
+      flex: 1 1 156px;
+      width: auto;
+      min-height: 48px;
+      padding: 8px 12px;
+      font-size: var(--text-sm);
+    }
+    .demo-disclaimer { margin-top: 9px; font-size: 0.75rem; line-height: 1.45; color: var(--muted); text-align: center; }
 
     /* Инфо и FAQ */
     .info-list {
@@ -708,7 +741,7 @@
       border-top: 1px solid var(--line);
       flex-shrink: 0;
     }
-    .nav-btn {
+    .nav-btn:not([hidden]) {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -752,6 +785,7 @@
     }
     .modal-sheet {
       width: 100%;
+      max-height: 88vh;
       max-height: 88dvh;
       overflow-y: auto;
       overscroll-behavior: contain;
@@ -833,7 +867,7 @@
     .item-option-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.75rem; line-height: 1.35; color: var(--muted); }
     .item-option-meta { font-size: 0.75rem; color: var(--muted); }
 
-    /* Модалка подтверждения и предпросмотр сообщения */
+    /* Модалка готовой заявки (отправка в API / Telegram / демо-режим) */
     .confirm-status-banner {
       margin-bottom: 10px;
       padding: 10px 12px;
@@ -847,8 +881,8 @@
       color: var(--text);
     }
     .confirm-status-banner.is-sent { border-left-color: var(--status); }
+    .confirm-status-banner.is-warn { border-left-color: var(--warning); }
     .confirm-status-banner.is-fallback { border-left-color: var(--error); }
-    .confirm-status-banner[hidden] { display: none; }
 
     .modal-subtitle { margin-bottom: 12px; font-size: var(--text-sm); color: var(--muted); line-height: 1.45; }
     .channel-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
@@ -869,7 +903,7 @@
     .channel-btn[aria-selected="true"] { background-color: var(--accent-soft); color: var(--accent-text); border-color: var(--accent-text); }
 
     .messenger-preview {
-      --ch-color: #229ED9;
+      --ch-color: var(--accent);
       padding: 14px;
       border-radius: var(--radius-lg);
       background-color: var(--surface);
@@ -911,12 +945,12 @@
     .modal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
     .modal-actions .btn-primary { margin-top: 0; }
 
-    .copy-fallback-textarea { margin-bottom: 12px; min-height: 112px; }
+    .copy-fallback-textarea { margin-bottom: 12px; min-height: 132px; }
     .privacy-modal-text { margin-bottom: 16px; font-size: var(--text-body); line-height: 1.5; color: var(--muted); }
 
     /* Панель / шторка «Примерка владельца» */
     .tryon-backdrop { z-index: 50; position: fixed; }
-    .tryon-backdrop .modal-sheet { max-height: 76dvh; }
+    .tryon-backdrop .modal-sheet { max-height: 76vh; max-height: 76dvh; }
     .tryon-intro { font-size: var(--text-sm); line-height: 1.45; color: var(--muted); margin-bottom: 10px; }
     .tryon-direct-note {
       margin-bottom: 10px;
@@ -930,7 +964,6 @@
       color: var(--text);
     }
     .tryon-direct-note strong { font-weight: 700; }
-    .tryon-direct-note[hidden] { display: none; }
     .tryon-status-note {
       margin-bottom: 12px;
       padding: 8px 12px;
@@ -940,7 +973,6 @@
       font-size: 0.75rem;
       font-weight: 600;
     }
-    .tryon-status-note[hidden] { display: none; }
     .tryon-section { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
     .tryon-section-title { margin-bottom: 10px; font-size: var(--text-sm); font-weight: 700; color: var(--text); }
     .tryon-swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -964,7 +996,22 @@
     .tryon-color-input::-webkit-color-swatch { border: 1px solid var(--line); border-radius: 8px; }
     .tryon-color-input::-moz-color-swatch { border: 1px solid var(--line); border-radius: 8px; }
     .tryon-contrast-note { margin-top: 8px; font-size: 0.75rem; color: var(--muted); }
-    .tryon-contrast-note[hidden] { display: none; }
+    .tryon-field-hint { margin-top: 5px; font-size: 0.75rem; line-height: 1.4; color: var(--muted); }
+    .tryon-url-status { margin-top: 6px; font-size: 0.75rem; line-height: 1.42; color: var(--muted); }
+    .tryon-url-status.is-warn {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      border: 1px solid var(--warning);
+      color: var(--warning);
+    }
+    .tryon-url-status.is-danger {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      border: 1px solid var(--error);
+      color: var(--error);
+    }
 
     .tryon-items { display: flex; flex-direction: column; gap: 10px; }
     .tryon-item-row { display: flex; gap: 10px; padding: 10px; border-radius: var(--radius-md); background-color: var(--surface-alt); border: 1px solid var(--line); }
@@ -1019,7 +1066,6 @@
       color: var(--muted);
       flex-shrink: 0;
     }
-    .tryon-clear-photo[hidden] { display: none; }
     .tryon-clear-photo svg { width: 16px; height: 16px; }
     .tryon-photo-note { margin-bottom: 10px; font-size: 0.75rem; line-height: 1.45; color: var(--muted); }
     .tryon-list-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
@@ -1028,7 +1074,6 @@
     .tryon-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
     .tryon-actions .btn-primary { margin-top: 0; }
     .tryon-proto-note { padding: 10px 12px; border-radius: var(--radius-md); background-color: var(--surface); border: 1px solid var(--error); font-size: 0.75rem; line-height: 1.45; color: var(--error); }
-    .tryon-proto-note[hidden] { display: none; }
     .tryon-hint { font-size: 0.75rem; line-height: 1.45; color: var(--muted); }
 
     /* Окно ручного копирования — всегда поверх всех шторок и панелей */
@@ -1192,27 +1237,31 @@
         </div>
       </div>
 
-      <!-- Модальное окно подтверждения / демо-режима заявки -->
+      <!-- Модальное окно готовой заявки (отправка в API / Telegram / демо-режим) -->
       <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-hidden="true" inert>
         <div class="modal-sheet">
           <div class="sheet-handle" aria-hidden="true"></div>
           <div class="sheet-head">
-            <h2 class="sheet-head-title" id="confirmModalTitle">Демо-режим: заявка сформирована</h2>
-            <button type="button" class="sheet-close" id="confirmModalCloseBtn" aria-label="Закрыть окно подтверждения">
+            <h2 class="sheet-head-title" id="confirmModalTitle">Готовая заявка</h2>
+            <button type="button" class="sheet-close" id="confirmModalCloseBtn" aria-label="Закрыть окно заявки">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
           </div>
           <div class="confirm-status-banner" id="confirmStatusBanner" role="status"></div>
-          <p class="modal-subtitle" id="confirmModalSubtitle">Вот так заявка может прилетать владельцу в Telegram или ВКонтакте:</p>
-          <div class="channel-tabs" role="tablist" aria-label="Формат предпросмотра заявки">
-            <button type="button" class="channel-btn" role="tab" data-channel="telegram" aria-selected="true">Telegram</button>
+          <p class="modal-subtitle" id="confirmModalSubtitle">Готовый текст заявки:</p>
+          <div class="channel-tabs" id="confirmChannelTabs" role="tablist" aria-label="Формат предпросмотра заявки">
+            <button type="button" class="channel-btn" role="tab" data-channel="text" aria-selected="true">Текст</button>
+            <button type="button" class="channel-btn" role="tab" data-channel="telegram" aria-selected="false">Telegram</button>
             <button type="button" class="channel-btn" role="tab" data-channel="vk" aria-selected="false">ВКонтакте</button>
-            <button type="button" class="channel-btn" role="tab" data-channel="text" aria-selected="false">Текст</button>
           </div>
-          <div class="messenger-preview" id="messengerPreview" data-channel="telegram"></div>
+          <div class="messenger-preview" id="messengerPreview" data-channel="text"></div>
           <div class="modal-actions">
-            <button type="button" class="btn-secondary" id="modalCopyOrderBtn">Скопировать текст заявки</button>
-            <button type="button" class="btn-primary" id="modalDoneBtn">Понятно</button>
+            <a class="btn-primary is-link" id="modalOpenTgBtn" target="_blank" rel="noopener noreferrer" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6.5 2.5L18 7l-6.5 8.5L16.5 20 21 4z"/></svg>
+              <span>Открыть чат в Telegram</span>
+            </a>
+            <button type="button" class="btn-primary" id="modalCopyOrderBtn">Скопировать заявку</button>
+            <button type="button" class="btn-secondary" id="modalDoneBtn">Понятно</button>
             <button type="button" class="btn-secondary" id="modalResetBtn">Оформить ещё</button>
           </div>
         </div>
@@ -1228,7 +1277,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
           </div>
-          <p class="privacy-modal-text" id="privacyModalText">Это демонстрационный макет: введённые здесь имя, телефон и комментарии никуда не отправляются и не сохраняются на сервере. В рабочей версии сюда подключается ваша политика конфиденциальности и согласие на обработку персональных данных (152-ФЗ) под ваши реквизиты (ИП, ООО или самозанятость).</p>
+          <p class="privacy-modal-text" id="privacyModalText">Это демонстрационный макет: введённые здесь имя, телефон и комментарии никуда не отправляются и не сохраняются на сервере.</p>
           <button type="button" class="btn-primary" id="privacyModalDoneBtn">Понятно</button>
         </div>
       </div>
@@ -1258,7 +1307,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
-        <p class="modal-subtitle">Автоматическое копирование недоступно в этом браузере. Выделите текст и нажмите «Копировать» (или Ctrl+C).</p>
+        <p class="modal-subtitle" id="copyFallbackSubtitle">Автоматическое копирование недоступно в этом браузере. Выделите текст и нажмите «Копировать» (или Ctrl+C).</p>
         <textarea id="copyFallbackInput" class="control-textarea copy-fallback-textarea" readonly aria-label="Текст для копирования"></textarea>
         <button type="button" class="btn-primary" id="copyFallbackDoneBtn">Закрыть</button>
       </div>
@@ -1271,29 +1320,53 @@
     (function () {
       'use strict';
 
-      // Контакты продавца и метаданные предпросмотра каналов связи
+      // Telegram-ник владельца по умолчанию (без @) — режим «Вариант А» (прямой переход в t.me).
+      // Можно также задать для конкретной ниши (NICHES.<key>.ownerTg), в URL (?ownerTg=...) или в «Примерке владельца».
+      const DEFAULT_OWNER_TG = '';
+      const COPY_ORDER_TOAST = 'Скопировано — можно вставить в ВК или любой чат';
+
+      // Для подключения боевого бэкенда server.py укажите URL эндпоинта, например: 'https://ваш-сервер.ru/api/order'
+      const ORDER_API_URL = '';
+      const ORDER_API_TIMEOUT_MS = 8000;
+
+      // Пороги длины ИТОГОВОЙ закодированной ссылки (t.me?text=... и ?items=...)
+      const URL_WARN_LIMIT = 1800;
+      const URL_SAFE_LIMIT = 2000;
+
+      // Единая конфигурация контактов разработчика и менеджера + метаданные предпросмотра каналов
       const OWNER_CONTACT = {
+        portfolioUrl: 'https://utkinnkrut.github.io/demo-/portfolio',
         channels: [
           {
             key: 'telegram', name: 'Telegram', buttonLabel: 'Написать в Telegram',
-            senderTitle: 'Бот заявок', senderSub: 'Telegram · мгновенно',
+            senderTitle: 'Чат Telegram', senderSub: 'Telegram · готовый текст',
             handle: '@notgleck', url: 'https://t.me/notgleck',
             copyValue: '@notgleck', copyLabel: 'Копировать', copyToast: 'Telegram скопирован',
             icon: 'channelTelegram'
           },
           {
             key: 'vk', name: 'ВКонтакте', buttonLabel: 'Написать во ВКонтакте',
-            senderTitle: 'Сообщения сообщества', senderSub: 'ВКонтакте · уведомление',
+            senderTitle: 'Сообщения сообщества', senderSub: 'ВКонтакте · вставка из буфера',
             handle: 'vk.com/id605033630', url: 'https://vk.com/id605033630',
-            copyValue: 'vk.com/id605033630', copyLabel: 'Копировать', copyToast: 'Контакт ВКонтакте скопирован',
+            copyValue: 'https://vk.com/id605033630', copyLabel: 'Копировать', copyToast: 'Контакт ВКонтакте скопирован',
+            icon: 'channelVk'
+          }
+        ],
+        managerChannels: [
+          {
+            key: 'telegram', shortName: 'Telegram', buttonLabel: 'Написать в Telegram',
+            handle: '@arkovbog', url: 'https://t.me/arkovbog',
+            copyValue: '@arkovbog', copyLabel: 'Копировать', copyToast: 'Ник Telegram менеджера скопирован',
+            icon: 'channelTelegram'
+          },
+          {
+            key: 'vk', shortName: 'VK', buttonLabel: 'Написать во ВКонтакте',
+            handle: 'vk.com/arkovbog', url: 'https://vk.com/arkovbog',
+            copyValue: 'https://vk.com/arkovbog', copyLabel: 'Копировать', copyToast: 'Ссылка ВКонтакте менеджера скопирована',
             icon: 'channelVk'
           }
         ]
       };
-
-      // Для подключения боевого бэкенда server.py укажите URL эндпоинта, например: 'https://ваш-сервер.ru/api/order'
-      const ORDER_API_URL = '';
-      const ORDER_API_TIMEOUT_MS = 8000;
 
       const ICONS = {
         logoBarber: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>',
@@ -1304,7 +1377,7 @@
         logoTutor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 10v6"/></svg>',
         logoPhoto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3.5"/></svg>',
         logoGrooming: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 12c-3 0-5 2.5-5 5 0 1.7 1.3 3 3 3 .8 0 1.4-.3 2-.3s1.2.3 2 .3c1.7 0 3-1.3 3-3 0-2.5-2-5-5-5z"/></svg>',
-        logoFlowers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V11"/><path d="M12 14c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6z"/><path d="M12 14c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z"/><path d="M12 11c-2.2-1.8-3-4.6-1-7 2 2.4 2 5.2 1 7z"/></svg>',
+        logoFlowers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V11"/><path d="M12 14c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6z"/><path d="M12 14c3.5 0 6-2.5 6-6-3.5 0 6 2.5 6 6z"/><path d="M12 11c-2.2-1.8-3-4.6-1-7 2 2.4 2 5.2 1 7z"/></svg>',
         logoRepair: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',
         logoCleaning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4H9zM7 11a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8z"/><path d="M17 5h3M18 3l.8 1.6"/></svg>',
         logoBakery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6z"/><path d="M4 13c0-2 2-3.5 4-3.5s2 1.5 4 1.5 2-1.5 4-1.5 4 1.5 4 3.5"/><path d="M12 6V4M9 8V7M15 8V7"/></svg>',
@@ -1344,6 +1417,7 @@
         cupcake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12l-1.5 8h-9L6 12zM6 12a3 3 0 0 1 2.5-3 3.5 3.5 0 0 1 7 0A3 3 0 0 1 18 12"/></svg>',
         balloon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9" rx="5" ry="6"/><path d="M12 15v6M10 15h4"/></svg>',
         gem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l4 5-10 11L2 9l4-5zM2 9h20M12 20L8 9l4-5 4 5-4 11z"/></svg>',
+        copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
         channelTelegram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l6.5 2.5L18 7l-6.5 8.5L16.5 20 21 4z"/></svg>',
         channelVk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8c.6 5.4 3.8 8.5 8.5 8.5h.5v-3.2c2 .2 3.4 1.6 4 3.2H20c-.8-2.6-2.7-4.1-4.3-4.7 1.6-.9 3.1-2.3 3.7-3.8h-3.1c-.6 1.4-1.9 2.9-3.8 3.1V8H9.4v5.3C7.7 12.9 6.8 11 6.6 8H3.5z"/></svg>',
         channelText: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'
@@ -1357,7 +1431,7 @@
 
       const NICHES = {
         barber: {
-          key: 'barber', group: 'booking', mode: 'booking',
+          key: 'barber', group: 'booking', mode: 'booking', ownerTg: '',
           chipLabel: 'Барбершоп', shortDesc: 'Стрижки и уход за бородой',
           name: 'Барбершоп «Север»', tagline: 'Мужские стрижки и уход за бородой',
           hoursRange: { open: 10, close: 21 }, leadTimeMinutes: 30, logoIcon: 'logoBarber',
@@ -1394,7 +1468,7 @@
           }
         },
         manicure: {
-          key: 'manicure', group: 'booking', mode: 'booking',
+          key: 'manicure', group: 'booking', mode: 'booking', ownerTg: '',
           chipLabel: 'Маникюр', shortDesc: 'Маникюр, брови и ресницы',
           name: 'Студия «Нежно»', tagline: 'Маникюр, брови и бережный уход',
           hoursRange: { open: 9.5, close: 21 }, leadTimeMinutes: 30, logoIcon: 'logoManicure',
@@ -1431,7 +1505,7 @@
           }
         },
         detailing: {
-          key: 'detailing', group: 'booking', mode: 'booking',
+          key: 'detailing', group: 'booking', mode: 'booking', ownerTg: '',
           chipLabel: 'Детейлинг', shortDesc: 'Мойка, химчистка, полировка',
           name: 'Детейлинг «Грань»', tagline: 'Химчистка, полировка и сезонный уход',
           hoursRange: { open: 9, close: 21 }, leadTimeMinutes: 30, logoIcon: 'logoDetailing',
@@ -1468,7 +1542,7 @@
           }
         },
         autoservice: {
-          key: 'autoservice', group: 'booking', mode: 'booking',
+          key: 'autoservice', group: 'booking', mode: 'booking', ownerTg: '',
           chipLabel: 'Автосервис', shortDesc: 'ТО, замена масла, диагностика',
           name: 'Автосервис «Моторный»', tagline: 'Честное ТО и ремонт без навязывания',
           hoursRange: { open: 9, close: 20 }, leadTimeMinutes: 30, logoIcon: 'logoAutoservice',
@@ -1505,7 +1579,7 @@
           }
         },
         massage: {
-          key: 'massage', group: 'booking', mode: 'booking',
+          key: 'massage', group: 'booking', mode: 'booking', ownerTg: '',
           chipLabel: 'Массаж', shortDesc: 'Спина, релакс и SPA-уход',
           name: 'Кабинет «Выдох»', tagline: 'Классический массаж и восстановление',
           hoursRange: { open: 10, close: 21 }, leadTimeMinutes: 30, logoIcon: 'logoMassage',
@@ -1542,7 +1616,7 @@
           }
         },
         tutor: {
-          key: 'tutor', group: 'booking', mode: 'booking',
+          key: 'tutor', group: 'booking', mode: 'booking', ownerTg: '',
           chipLabel: 'Репетитор', shortDesc: 'Английский, ЕГЭ, логопед',
           name: 'Студия «Вектор»', tagline: 'Занятия с детьми и взрослыми',
           hoursRange: { open: 10, close: 21 }, leadTimeMinutes: 30, logoIcon: 'logoTutor',
@@ -1579,7 +1653,7 @@
           }
         },
         photo: {
-          key: 'photo', group: 'booking', mode: 'booking',
+          key: 'photo', group: 'booking', mode: 'booking', ownerTg: '',
           chipLabel: 'Фотостудия', shortDesc: 'Портреты, семья, контент',
           name: 'Фотостудия «Кадр»', tagline: 'Естественный свет и живые портреты',
           hoursRange: { open: 10, close: 22 }, leadTimeMinutes: 30, logoIcon: 'logoPhoto',
@@ -1616,7 +1690,7 @@
           }
         },
         grooming: {
-          key: 'grooming', group: 'booking', mode: 'booking',
+          key: 'grooming', group: 'booking', mode: 'booking', ownerTg: '',
           chipLabel: 'Груминг', shortDesc: 'Стрижка собак и кошек',
           name: 'Груминг «Лапа»', tagline: 'Заботливый уход для собак и кошек',
           hoursRange: { open: 10, close: 20 }, leadTimeMinutes: 30, logoIcon: 'logoGrooming',
@@ -1653,7 +1727,7 @@
           }
         },
         flowers: {
-          key: 'flowers', group: 'order', mode: 'order',
+          key: 'flowers', group: 'order', mode: 'order', ownerTg: '',
           chipLabel: 'Цветочный', shortDesc: 'Букеты с доставкой и открыткой',
           name: 'Цветочный «Букетная»', tagline: 'Свежие букеты с доставкой по городу',
           hoursRange: { open: 9, close: 22 }, leadTimeMinutes: 60, logoIcon: 'logoFlowers',
@@ -1698,7 +1772,7 @@
           }
         },
         repair: {
-          key: 'repair', group: 'order', mode: 'order',
+          key: 'repair', group: 'order', mode: 'order', ownerTg: '',
           chipLabel: 'Ремонт', shortDesc: 'Телефоны, ноутбуки, техника',
           name: 'Сервис «Чип»', tagline: 'Ремонт телефонов, ноутбуков и техники',
           hoursRange: { open: 10, close: 20 }, leadTimeMinutes: 60, logoIcon: 'logoRepair',
@@ -1743,7 +1817,7 @@
           }
         },
         cleaning: {
-          key: 'cleaning', group: 'order', mode: 'order',
+          key: 'cleaning', group: 'order', mode: 'order', ownerTg: '',
           chipLabel: 'Клининг', shortDesc: 'Уборка квартир, диваны, ковры',
           name: 'Клининг «Чистодом»', tagline: 'Уборка квартир и химчистка на дому',
           hoursRange: { open: 8, close: 21 }, leadTimeMinutes: 60, logoIcon: 'logoCleaning',
@@ -1788,7 +1862,7 @@
           }
         },
         bakery: {
-          key: 'bakery', group: 'order', mode: 'order',
+          key: 'bakery', group: 'order', mode: 'order', ownerTg: '',
           chipLabel: 'Кондитерская', shortDesc: 'Бенто-торты и десерты на заказ',
           name: 'Кондитерская «Крем»', tagline: 'Торты, бенто и десерты ручной работы',
           hoursRange: { open: 9, close: 20 }, leadTimeMinutes: 60, logoIcon: 'logoBakery',
@@ -1833,7 +1907,7 @@
           }
         },
         gifts: {
-          key: 'gifts', group: 'order', mode: 'order',
+          key: 'gifts', group: 'order', mode: 'order', ownerTg: '',
           chipLabel: 'Подарки', shortDesc: 'Шары, боксы и украшения',
           name: 'Лавка «Подарочная»', tagline: 'Подарочные наборы, шары и упаковка',
           hoursRange: { open: 10, close: 21 }, leadTimeMinutes: 60, logoIcon: 'logoGifts',
@@ -1881,7 +1955,7 @@
 
       const RU_MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
       const HAS_LETTER_RE = /[А-Яа-яЁёA-Za-z]/;
-      const HEX_COLOR_RE = /^#[0-9a-fA-F]{3,8}$/;
+      const HEX_COLOR_RE = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
       const GRADIENT_RE = /^linear-gradient\(\s*\d{1,3}deg\s*,\s*#[0-9a-fA-F]{3,8}\s+\d{1,3}%\s*,\s*#[0-9a-fA-F]{3,8}\s+\d{1,3}%\s*\)$/;
       const DATA_IMAGE_RE = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
       const ACCENT_PRESETS_DARK = ['#E0964A', '#4CC3E8', '#57D697', '#F29979', '#B9A7FF'];
@@ -2071,6 +2145,123 @@
         }
       };
 
+      // Удаление одиночных UTF-16 суррогатов, чтобы encodeURIComponent не падал с URIError на эмодзи
+      function stripLoneSurrogates(value) {
+        const str = String(value || '');
+        let out = '';
+        for (let i = 0; i < str.length; i++) {
+          const code = str.charCodeAt(i);
+          if (code >= 0xD800 && code <= 0xDBFF) {
+            const next = i + 1 < str.length ? str.charCodeAt(i + 1) : 0;
+            if (next >= 0xDC00 && next <= 0xDFFF) {
+              out += str.charAt(i) + str.charAt(i + 1);
+              i += 1;
+            }
+          } else if (code >= 0xDC00 && code <= 0xDFFF) {
+            // Пропускаем одиночный младший суррогат
+          } else {
+            out += str.charAt(i);
+          }
+        }
+        return out;
+      }
+
+      function safeSlice(value, maxLen) {
+        const clean = stripLoneSurrogates(value);
+        if (clean.length <= maxLen) return clean;
+        let cut = clean.slice(0, maxLen);
+        const last = cut.charCodeAt(cut.length - 1);
+        if (last >= 0xD800 && last <= 0xDBFF) cut = cut.slice(0, -1);
+        return cut;
+      }
+
+      // Нормализация Telegram-ника владельца (без @ и префикса t.me/)
+      function sanitizeOwnerTg(value) {
+        let raw = stripLoneSurrogates(value).trim();
+        if (!raw) return '';
+        raw = raw.replace(/^https?:\/\/(?:t\.me|telegram\.me)\//i, '');
+        raw = raw.replace(/^(?:t\.me|telegram\.me)\//i, '');
+        raw = raw.split(/[?#\/]/)[0];
+        raw = raw.replace(/^@+/, '');
+        return raw.replace(/[^a-zA-Z0-9_]/g, '').slice(0, 32);
+      }
+
+      // Санитизация URL бэкенда для отправки заявки
+      function sanitizeApiUrl(value) {
+        const raw = stripLoneSurrogates(value).trim();
+        if (!raw || /[\u0000-\u001F\u007F\\]/.test(raw)) return '';
+        if (/^https?:\/\//i.test(raw)) {
+          try {
+            const parsed = new URL(raw);
+            return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+          } catch (err) {
+            return '';
+          }
+        }
+        if (raw.startsWith('./') || (raw.startsWith('/') && !raw.startsWith('//'))) return raw;
+        return '';
+      }
+
+      // Проверка и сборка итоговой закодированной ссылки https://t.me/<ownerTg>?text=<encoded>
+      function inspectTelegramOrderUrl(ownerTg, text) {
+        const safeTg = sanitizeOwnerTg(ownerTg);
+        if (!safeTg) {
+          return { url: '', length: 0, isWarn: false, isTooLong: false, error: false };
+        }
+        const safeText = stripLoneSurrogates(text).replace(/\r\n?/g, '\n');
+        try {
+          const url = 'https://t.me/' + safeTg + '?text=' + encodeURIComponent(safeText);
+          const length = url.length;
+          return {
+            url: url,
+            length: length,
+            isWarn: length >= URL_WARN_LIMIT && length <= URL_SAFE_LIMIT,
+            isTooLong: length > URL_SAFE_LIMIT,
+            error: false
+          };
+        } catch (err) {
+          return { url: '', length: 0, isWarn: false, isTooLong: false, error: true };
+        }
+      }
+
+      function buildTelegramOrderUrl(ownerTg, text) {
+        const info = inspectTelegramOrderUrl(ownerTg, text);
+        return (!info.error && !info.isTooLong) ? info.url : '';
+      }
+
+      // Оценка длины t.me-ссылки для самой длинной позиции (предупреждение в панели владельца)
+      function estimateSampleTelegramUrl(niche) {
+        if (!niche || !sanitizeOwnerTg(niche.ownerTg) || !Array.isArray(niche.items) || niche.items.length === 0) {
+          return null;
+        }
+        let longestItem = niche.items[0];
+        niche.items.forEach(function (it) {
+          if (String(it.name || '').length > String(longestItem.name || '').length) longestItem = it;
+        });
+        const sampleSub = {
+          nicheName: niche.name,
+          mode: niche.mode,
+          orderTypeTitle: niche.labels.orderTypeTitle,
+          itemSummaryLabel: niche.labels.itemSummaryLabel || 'Позиция',
+          itemName: longestItem.name,
+          itemMeta: longestItem.meta,
+          selectorLabel: niche.mode === 'booking' ? niche.booking.selectorPreviewLabel : '',
+          selectorValue: niche.mode === 'booking' ? (niche.booking.selectorOptions[0] || '') : '',
+          receiveMethod: niche.mode === 'order' ? 'delivery' : '',
+          receiveSummaryText: niche.mode === 'order' ? 'Доставка' : '',
+          addressLabel: niche.mode === 'order' ? (niche.order.addressLabel || 'Адрес') : '',
+          address: niche.mode === 'order' ? 'ул. Примерная, 10, кв. 25' : '',
+          extraLabel: niche.extraField ? niche.extraField.previewLabel : '',
+          extraValue: '',
+          dateLabel: 'Завтра',
+          timeSlot: '12:00',
+          name: 'Александр',
+          phone: '+7 (999) 000-00-00',
+          total: longestItem.price
+        };
+        return inspectTelegramOrderUrl(niche.ownerTg, buildOrderShareText(sampleSub));
+      }
+
       function getKnownItemIds(nicheKey, entry) {
         const valid = Object.create(null);
         const base = NICHES[nicheKey];
@@ -2111,17 +2302,50 @@
       }
 
       function sanitizeText(value, maxLen) {
-        return String(value || '')
+        const cleaned = stripLoneSurrogates(value)
           .replace(/[\u0000-\u001F\u007F]/g, '')
-          .trim()
-          .slice(0, maxLen || 120);
+          .trim();
+        return safeSlice(cleaned, maxLen || 120).trim();
       }
 
       function sanitizePhoneDraft(value, maxLen) {
-        return String(value || '')
-          .replace(/[\u0000-\u001F\u007F]/g, '')
-          .replace(/[^\d+\s()\-]/g, '')
-          .slice(0, maxLen || 32);
+        return safeSlice(
+          stripLoneSurrogates(value)
+            .replace(/[\u0000-\u001F\u007F]/g, '')
+            .replace(/[^\d+\s()\-]/g, ''),
+          maxLen || 32
+        );
+      }
+
+      // Очистка ввода с сохранением позиции курсора (без скачка в конец строки)
+      function cleanDigitsKeepCursor(input, maxDigits) {
+        const raw = String(input.value || '');
+        const selStart = typeof input.selectionStart === 'number' ? input.selectionStart : raw.length;
+        const digitsBefore = raw.slice(0, selStart).replace(/\D/g, '').length;
+        const cleaned = raw.replace(/\D/g, '').slice(0, maxDigits);
+        if (raw !== cleaned) {
+          input.value = cleaned;
+          const nextPos = Math.min(digitsBefore, cleaned.length);
+          try { input.setSelectionRange(nextPos, nextPos); } catch (err) {}
+        }
+        return cleaned;
+      }
+
+      function cleanCharsKeepCursor(input, disallowedRe, maxLen) {
+        const raw = String(input.value || '');
+        const selStart = typeof input.selectionStart === 'number' ? input.selectionStart : raw.length;
+        const keptBefore = raw.slice(0, selStart).replace(disallowedRe, '').length;
+        const cleaned = raw.replace(disallowedRe, '').slice(0, maxLen);
+        if (raw !== cleaned) {
+          input.value = cleaned;
+          const nextPos = Math.min(keptBefore, cleaned.length);
+          try { input.setSelectionRange(nextPos, nextPos); } catch (err) {}
+        }
+        return cleaned;
+      }
+
+      function formatCount(value) {
+        return Number(value || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
       }
 
       function normalizeHexColor(value) {
@@ -2335,7 +2559,7 @@
 
       // Безопасное UTF-8 кодирование массива позиций в URL-safe Base64 для параметра items
       function encodeItemsToBase64Url(itemsArray) {
-        const json = JSON.stringify(itemsArray);
+        const json = stripLoneSurrogates(JSON.stringify(itemsArray));
         let binary = '';
         if (typeof TextEncoder !== 'undefined') {
           const bytes = new TextEncoder().encode(json);
@@ -2350,7 +2574,7 @@
         return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       }
 
-      // Безопасное декодирование UTF-8 Base64URL (также поддерживает стандартный Base64 и восстановление '+')
+      // Безопасное декодирование UTF-8 Base64URL
       function decodeItemsFromBase64Url(encoded) {
         let b64 = String(encoded || '').trim().replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/');
         if (!b64 || !/^[A-Za-z0-9+/=]+$/.test(b64)) return null;
@@ -2390,7 +2614,7 @@
           if (!io || typeof io !== 'object') return;
           const effName = sanitizeText(io.name, 80) || baseItem.name;
           const effCat = typeof io.category === 'string'
-            ? (sanitizeText(io.category, 40) || baseItem.category || '')
+            ? sanitizeText(io.category, 40)
             : (baseItem.category || '');
           const effPrice = (typeof io.price === 'number' && isFinite(io.price) && io.price >= 0)
             ? Math.min(9999999, Math.round(io.price))
@@ -2413,7 +2637,7 @@
             const io = itemOverrides[safeCi.id] || {};
             const effName = sanitizeText(io.name, 80) || safeCi.name;
             const effCat = typeof io.category === 'string'
-              ? (sanitizeText(io.category, 40) || safeCi.category || '')
+              ? sanitizeText(io.category, 40)
               : (safeCi.category || '');
             const effPrice = (typeof io.price === 'number' && isFinite(io.price) && io.price >= 0)
               ? Math.min(9999999, Math.round(io.price))
@@ -2463,7 +2687,8 @@
             if (!rawId || !CUSTOM_ITEM_ID_RE.test(rawId)) return;
 
             const cleanName = typeof entry.name === 'string' ? sanitizeText(entry.name, 80) : '';
-            const cleanCat = typeof entry.category === 'string' ? sanitizeText(entry.category, 40) : '';
+            const hasCat = typeof entry.category === 'string';
+            const cleanCat = hasCat ? sanitizeText(entry.category, 40) : '';
             const hasPrice = (typeof entry.price === 'number' && isFinite(entry.price) && entry.price >= 0) ||
               (typeof entry.price === 'string' && /^\d{1,7}$/.test(entry.price.trim()));
             const cleanPrice = hasPrice
@@ -2477,7 +2702,7 @@
               if (isLarge) needsLargeCatalog = true;
               const cleanOverride = {};
               if (cleanName) cleanOverride.name = cleanName;
-              if (cleanCat) cleanOverride.category = cleanCat;
+              if (hasCat) cleanOverride.category = cleanCat;
               if (cleanPrice !== null) cleanOverride.price = cleanPrice;
               if (Object.keys(cleanOverride).length > 0) {
                 itemsOut[rawId] = cleanOverride;
@@ -2524,6 +2749,7 @@
             if (typeof entry.tagline === 'string') out.tagline = sanitizeText(entry.tagline, 120);
             if (typeof entry.address === 'string') out.address = sanitizeText(entry.address, 160);
             if (typeof entry.phone === 'string') out.phone = sanitizePhoneDraft(entry.phone, 32);
+            if (typeof entry.ownerTg === 'string') out.ownerTg = sanitizeOwnerTg(entry.ownerTg);
             if (entry.useLargeCatalog === true) out.useLargeCatalog = true;
             const normAccent = normalizeHexColor(entry.accent);
             if (normAccent) out.accent = normAccent;
@@ -2569,10 +2795,15 @@
             const ov = state.overridesByNiche[nicheKey];
             if (!base || !ov || typeof ov !== 'object') return;
             const out = {};
+            const defaultOwnerTg = sanitizeOwnerTg(base.ownerTg || DEFAULT_OWNER_TG);
             if (typeof ov.name === 'string' && ov.name.trim() !== '') out.name = sanitizeText(ov.name, 80);
             if (typeof ov.tagline === 'string' && ov.tagline.trim() !== '') out.tagline = sanitizeText(ov.tagline, 120);
             if (typeof ov.address === 'string' && ov.address.trim() !== '') out.address = sanitizeText(ov.address, 160);
             if (typeof ov.phone === 'string' && ov.phone.trim() !== '') out.phone = sanitizePhoneDraft(ov.phone, 32);
+            if (typeof ov.ownerTg === 'string') {
+              const safeTg = sanitizeOwnerTg(ov.ownerTg);
+              if (safeTg || defaultOwnerTg) out.ownerTg = safeTg;
+            }
             if (ov.useLargeCatalog === true) out.useLargeCatalog = true;
             const normAccent = normalizeHexColor(ov.accent);
             if (normAccent && normAccent !== normalizeHexColor(base.theme.accent)) out.accent = normAccent;
@@ -2591,7 +2822,7 @@
                 if (!io || typeof io !== 'object') return;
                 const cleanItem = {};
                 if (typeof io.name === 'string' && io.name.trim() !== '') cleanItem.name = sanitizeText(io.name, 80);
-                if (typeof io.category === 'string' && io.category.trim() !== '') cleanItem.category = sanitizeText(io.category, 40);
+                if (typeof io.category === 'string') cleanItem.category = sanitizeText(io.category, 40);
                 if (typeof io.price === 'number' && isFinite(io.price) && io.price >= 0) {
                   cleanItem.price = Math.min(9999999, Math.round(io.price));
                 }
@@ -2728,6 +2959,15 @@
             if (phone) result.overrides.phone = phone;
           }
 
+          // Telegram-ник владельца из URL (?ownerTg=username или ?ownertg=username)
+          const rawOwnerTgParam = params.has('ownerTg')
+            ? params.get('ownerTg')
+            : params.get('ownertg');
+          if (rawOwnerTgParam !== null) {
+            const safeTg = sanitizeOwnerTg(rawOwnerTgParam);
+            if (safeTg) result.overrides.ownerTg = safeTg;
+          }
+
           let rawAccent = params.get('accent');
           if (!rawAccent && window.location.hash && /[?&]accent=\s*$/i.test(search)) {
             const hashMatch = window.location.hash.match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})(?:&|$)/);
@@ -2756,7 +2996,7 @@
         return result;
       }
 
-      // Применение параметров персональной ссылки (бренд, контакты, цвет, каталог и позиции из items) к состоянию
+      // Применение параметров персональной ссылки к состоянию
       function hydrateFromUrl(urlConfig) {
         if (!urlConfig || typeof urlConfig !== 'object') return;
         if (NICHES[urlConfig.nicheKey]) state.nicheKey = urlConfig.nicheKey;
@@ -2766,7 +3006,7 @@
         const base = NICHES[state.nicheKey];
         if (!base) return;
         const urlOverrides = urlConfig.overrides || {};
-        const hasScalarOverrides = ['name', 'tagline', 'address', 'phone', 'accent', 'useLargeCatalog'].some(function (k) {
+        const hasScalarOverrides = ['name', 'tagline', 'address', 'phone', 'ownerTg', 'accent', 'useLargeCatalog'].some(function (k) {
           return Object.prototype.hasOwnProperty.call(urlOverrides, k);
         });
         const hasDecodedItems = Boolean(urlConfig.hasItemsParam && urlConfig.itemsDecoded);
@@ -2779,6 +3019,7 @@
         if (typeof urlOverrides.tagline === 'string') current.tagline = urlOverrides.tagline;
         if (typeof urlOverrides.address === 'string') current.address = urlOverrides.address;
         if (typeof urlOverrides.phone === 'string') current.phone = urlOverrides.phone;
+        if (typeof urlOverrides.ownerTg === 'string') current.ownerTg = urlOverrides.ownerTg;
         if (typeof urlOverrides.accent === 'string') current.accent = urlOverrides.accent;
         if (urlOverrides.useLargeCatalog === true) current.useLargeCatalog = true;
 
@@ -2884,19 +3125,22 @@
         const now = refDate || new Date();
         const selected = getSelectedItem(niche);
         const durationMinutes = selected ? parseItemDurationMinutes(selected.meta) : 0;
+        // Для детейлинга длительные комплексы (3–6 ч) доступны в вечерние слоты с выдачей на следующий день
+        const allowOvernight = niche.key === 'detailing';
         return rawSlots.map(function (slot) {
           const past = dateIndex === 0 ? isSlotPastForToday(slot, niche.leadTimeMinutes, now) : false;
-          const exceedsClosing = doesSlotExceedClosing(slot, durationMinutes, niche.hoursRange);
+          const wouldExceedClosing = doesSlotExceedClosing(slot, durationMinutes, niche.hoursRange);
+          const exceedsClosing = !allowOvernight && wouldExceedClosing;
           return {
             value: slot,
             disabled: past || exceedsClosing,
-            reason: exceedsClosing ? 'closing' : (past ? 'past' : '')
+            reason: past ? 'past' : (exceedsClosing ? 'closing' : (allowOvernight && wouldExceedClosing ? 'overnight' : ''))
           };
         });
       }
 
       function formatPrice(value) {
-        return Number(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+        return formatCount(value) + ' ₽';
       }
 
       function escapeHtml(text) {
@@ -3008,14 +3252,21 @@
         return '';
       }
 
-      function openCopyFallbackModal(text, triggerEl) {
+      const DEFAULT_COPY_FALLBACK_TITLE = 'Скопируйте вручную';
+      const DEFAULT_COPY_FALLBACK_SUBTITLE = 'Автоматическое копирование недоступно в этом браузере. Выделите текст и нажмите «Копировать» (или Ctrl+C).';
+
+      function openCopyFallbackModal(text, triggerEl, opts) {
+        const titleEl = document.getElementById('copyFallbackTitle');
+        const subtitleEl = document.getElementById('copyFallbackSubtitle');
         const input = document.getElementById('copyFallbackInput');
-        if (input) input.value = text;
+        if (titleEl) titleEl.textContent = (opts && opts.title) ? opts.title : DEFAULT_COPY_FALLBACK_TITLE;
+        if (subtitleEl) subtitleEl.textContent = (opts && opts.subtitle) ? opts.subtitle : DEFAULT_COPY_FALLBACK_SUBTITLE;
+        if (input) input.value = String(text || '');
         openModal('copyFallbackModal', triggerEl || document.activeElement, 'copyFallbackInput');
       }
 
-      // Копирование с надёжным fallback для мобильных браузеров и WebView
-      function fallbackCopyText(text, successMsg, triggerEl) {
+      // Резервное копирование через document.execCommand('copy') для старых браузеров, file:// и WebView
+      function legacyExecCopy(text, successMsg, triggerEl, fallbackOpts) {
         let ok = false;
         let ta = null;
         try {
@@ -3038,19 +3289,33 @@
           if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
         }
         if (ok) showToast(successMsg || 'Скопировано');
-        else openCopyFallbackModal(text, triggerEl);
+        else openCopyFallbackModal(text, triggerEl, fallbackOpts);
       }
 
-      function copyToClipboard(text, successMsg, triggerEl) {
-        if (window.isSecureContext && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast(successMsg || 'Скопировано');
-          }).catch(function () {
-            fallbackCopyText(text, successMsg, triggerEl);
-          });
+      // Надёжное копирование в буфер: проверка пустого текста + try/catch для синхронных и асинхронных отказов
+      function copyToClipboard(text, successMsg, triggerEl, fallbackOpts) {
+        const value = String(text || '');
+        if (!value.trim()) {
+          showToast('Нечего копировать — сначала заполните данные');
           return;
         }
-        fallbackCopyText(text, successMsg, triggerEl);
+        if (window.isSecureContext && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            const p = navigator.clipboard.writeText(value);
+            if (p && typeof p.then === 'function') {
+              p.then(function () {
+                showToast(successMsg || 'Скопировано');
+              }).catch(function () {
+                legacyExecCopy(value, successMsg, triggerEl, fallbackOpts);
+              });
+              return;
+            }
+          } catch (err) {
+            legacyExecCopy(value, successMsg, triggerEl, fallbackOpts);
+            return;
+          }
+        }
+        legacyExecCopy(value, successMsg, triggerEl, fallbackOpts);
       }
 
       let toastTimer = null;
@@ -3060,7 +3325,7 @@
         el.textContent = message;
         el.classList.add('is-visible');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { el.classList.remove('is-visible'); }, 2800);
+        toastTimer = setTimeout(function () { el.classList.remove('is-visible'); }, 3000);
       }
 
       function scrollTop() {
@@ -3090,7 +3355,7 @@
         nicheKey: initialUrlConfig.nicheKey,
         clientMode: initialUrlConfig.clientMode,
         openEditOnLoad: initialUrlConfig.openEditOnLoad,
-        // Текстовый черновик и цены сохраняются в localStorage; сжатые фото живут в памяти сессии
+        // Текстовый черновик, ownerTg и цены сохраняются в localStorage; сжатые фото живут в памяти сессии
         overridesByNiche: initialUrlConfig.clientMode ? {} : loadTryOnDraft(),
         sessionPhotos: {},
         activeTab: 'catalog',
@@ -3104,12 +3369,17 @@
         extraValue: '',
         clientName: '',
         clientPhone: '',
+        honeypot: '',
         consentAccepted: false,
-        errors: {},
         isSubmitting: false,
-        previewChannel: 'telegram',
+        errors: {},
+        previewChannel: 'text',
         lastSubmission: null,
-        lastDeliveryStatus: 'demo', // 'demo' | 'sent' | 'fallback'
+        lastTelegramUrl: '',
+        lastTelegramUrlLength: 0,
+        lastTelegramUrlWarn: false,
+        lastApiFallback: false,
+        lastDeliveryStatus: 'demo', // 'api' | 'telegram' | 'telegram-too-long' | 'demo'
         activeModalId: null,
         modalStack: [],
         modalReturnFocusEl: null,
@@ -3172,19 +3442,26 @@
         const items = baseAndLarge.concat(customList).map(function (item) {
           const io = itemOverrides[item.id] || {};
           const itemName = sanitizeText(io.name, 80);
-          const itemCat = typeof io.category === 'string' ? sanitizeText(io.category, 40) : '';
+          const hasItemCat = typeof io.category === 'string';
+          const itemCat = hasItemCat ? sanitizeText(io.category, 40) : '';
           const hasPrice = typeof io.price === 'number' && isFinite(io.price) && io.price >= 0;
           return Object.assign({}, item, {
             name: itemName || item.name,
-            category: itemCat || item.category || '',
+            category: hasItemCat ? itemCat : (item.category || ''),
             price: hasPrice ? io.price : item.price,
             previewDataUrl: sanitizePreviewDataUrl(photos[item.id])
           });
         });
 
+        const baseDefaultOwnerTg = sanitizeOwnerTg(base.ownerTg || DEFAULT_OWNER_TG);
+        const effectiveOwnerTg = typeof ov.ownerTg === 'string'
+          ? sanitizeOwnerTg(ov.ownerTg)
+          : baseDefaultOwnerTg;
+
         return Object.assign({}, base, {
           name: sanitizeText(ov.name, 80) || base.name,
           tagline: sanitizeText(ov.tagline, 120) || base.tagline,
+          ownerTg: effectiveOwnerTg,
           theme: theme,
           info: Object.assign({}, base.info, {
             address: sanitizeText(ov.address, 160) || base.info.address,
@@ -3216,14 +3493,18 @@
         if (hasDiffFromBase(ov.tagline, base.tagline)) return true;
         if (hasDiffFromBase(ov.address, base.info.address)) return true;
         if (hasDiffFromBase(ov.phone, base.info.phone)) return true;
+        const baseOwnerTg = sanitizeOwnerTg(base.ownerTg || DEFAULT_OWNER_TG);
+        if (typeof ov.ownerTg === 'string' && sanitizeOwnerTg(ov.ownerTg) !== baseOwnerTg) return true;
         const normAccent = normalizeHexColor(ov.accent);
         if (normAccent && normAccent !== normalizeHexColor(base.theme.accent)) return true;
         if (ov.items) {
           return getBaseItemsWithCatalog(nicheKey, Boolean(ov.useLargeCatalog)).some(function (item) {
             const io = ov.items[item.id];
             if (!io) return false;
+            const hasCatDiff = typeof io.category === 'string' &&
+              sanitizeText(io.category, 40) !== sanitizeText(item.category, 40);
             return hasDiffFromBase(io.name, item.name) ||
-              hasDiffFromBase(io.category, item.category) ||
+              hasCatDiff ||
               (typeof io.price === 'number' && io.price !== item.price);
           });
         }
@@ -3239,6 +3520,9 @@
         if (hasDiffFromBase(ov.tagline, base.tagline)) params.set('tagline', sanitizeText(ov.tagline, 120));
         if (hasDiffFromBase(ov.address, base.info.address)) params.set('addr', sanitizeText(ov.address, 160));
         if (hasDiffFromBase(ov.phone, base.info.phone)) params.set('phone', sanitizeText(ov.phone, 32));
+        const baseOwnerTg = sanitizeOwnerTg(base.ownerTg || DEFAULT_OWNER_TG);
+        const effOwnerTg = typeof ov.ownerTg === 'string' ? sanitizeOwnerTg(ov.ownerTg) : baseOwnerTg;
+        if (effOwnerTg && effOwnerTg !== baseOwnerTg) params.set('ownerTg', effOwnerTg);
         const normAccent = normalizeHexColor(ov.accent);
         if (normAccent && normAccent !== normalizeHexColor(base.theme.accent)) params.set('accent', normAccent.replace(/^#/, ''));
         if (ov.useLargeCatalog === true) params.set('large', '1');
@@ -3274,6 +3558,26 @@
         else urlSyncTimer = setTimeout(apply, 250);
       }
 
+      function clearPendingUrlSyncTimer() {
+        if (state.pendingUrlSyncTimer) {
+          clearTimeout(state.pendingUrlSyncTimer);
+          state.pendingUrlSyncTimer = null;
+        }
+      }
+
+      function scheduleUrlSyncAfterPop() {
+        if (urlSyncTimer) { clearTimeout(urlSyncTimer); urlSyncTimer = null; }
+        state.pendingUrlSyncAfterPop = true;
+        clearPendingUrlSyncTimer();
+        state.pendingUrlSyncTimer = setTimeout(function () {
+          if (state.pendingUrlSyncAfterPop) {
+            state.pendingUrlSyncAfterPop = false;
+            state.pendingUrlSyncTimer = null;
+            syncUrlWithCurrentNiche(true);
+          }
+        }, 180);
+      }
+
       function isHttpProtocol() {
         try { return window.location.protocol === 'http:' || window.location.protocol === 'https:'; }
         catch (err) { return false; }
@@ -3285,7 +3589,7 @@
           const name = parts[parts.length - 1] || '';
           if (/\.html?$/i.test(name)) return decodeParamSafe(name);
         } catch (err) {}
-        return 'index.html';
+        return '13_7.html';
       }
 
       function buildClientSharePayload() {
@@ -3318,11 +3622,46 @@
         return '?' + query;
       }
 
+      // Обновление превью ссылки и индикаторов лимита длины (итоговый закодированный URL)
       function updateTryOnSharePreview() {
+        const sharePayload = buildClientSharePayload();
         const link = document.getElementById('tryOnOpenClientBtn');
         if (link) link.setAttribute('href', getClientOpenHref());
         const previewInput = document.getElementById('tryOnShareUrlPreview');
-        if (previewInput) previewInput.value = buildClientSharePayload().text;
+        if (previewInput) previewInput.value = sharePayload.text;
+
+        const statusEl = document.getElementById('tryOnUrlStatus');
+        if (statusEl) {
+          const len = sharePayload.text.length;
+          statusEl.classList.remove('is-warn', 'is-danger');
+          if (len > URL_SAFE_LIMIT) {
+            statusEl.classList.add('is-danger');
+            statusEl.textContent = 'Длина итогового URL: ' + formatCount(len) + ' / ' + formatCount(URL_SAFE_LIMIT) + ' симв. — превышен безопасный лимит! Ссылка не обрезана, но мессенджеры и браузеры могут её урезать или не открыть. Сократите название, адрес, описания или число изменённых позиций.';
+          } else if (len >= URL_WARN_LIMIT) {
+            statusEl.classList.add('is-warn');
+            statusEl.textContent = 'Длина итогового URL: ' + formatCount(len) + ' / ' + formatCount(URL_SAFE_LIMIT) + ' симв. — близко к лимиту. Кириллица сильно увеличивает размер закодированной ссылки — лучше сократить текст или число правок.';
+          } else {
+            statusEl.textContent = 'Длина итогового URL: ' + formatCount(len) + ' / ' + formatCount(URL_SAFE_LIMIT) + ' симв.';
+          }
+        }
+
+        const tgStatusEl = document.getElementById('tryOnTgUrlStatus');
+        if (tgStatusEl) {
+          const est = estimateSampleTelegramUrl(getCurrentNiche());
+          tgStatusEl.classList.remove('is-warn', 'is-danger');
+          if (!est || est.error || est.length < URL_WARN_LIMIT) {
+            tgStatusEl.hidden = true;
+            tgStatusEl.textContent = '';
+          } else if (est.isTooLong) {
+            tgStatusEl.hidden = false;
+            tgStatusEl.classList.add('is-danger');
+            tgStatusEl.textContent = 'Внимание: итоговая ссылка t.me для самой длинной позиции может достигать ~' + formatCount(est.length) + ' симв. (лимит ' + formatCount(URL_SAFE_LIMIT) + '). Клиенту предложим скопировать текст заявки вручную.';
+          } else {
+            tgStatusEl.hidden = false;
+            tgStatusEl.classList.add('is-warn');
+            tgStatusEl.textContent = 'Внимание: итоговая ссылка t.me для самой длинной позиции близка к лимиту (~' + formatCount(est.length) + ' / ' + formatCount(URL_SAFE_LIMIT) + ' симв.).';
+          }
+        }
       }
 
       function getDefaultReceiveMethod(niche) {
@@ -3340,6 +3679,7 @@
         const selectedStillValid = slotStates.some(function (s) { return s.value === state.timeSlot && !s.disabled; });
         const nextTimeSlot = selectedStillValid ? state.timeSlot : ((slotStates.find(function (s) { return !s.disabled; }) || {}).value || '');
         const hasClosingBlock = slotStates.some(function (s) { return s.reason === 'closing'; });
+        const hasOvernightSlots = slotStates.some(function (s) { return s.reason === 'overnight'; });
         const signature = [
           getLocalDateKey(now),
           state.selectedItemId || '',
@@ -3348,17 +3688,30 @@
           nextTimeSlot,
           slotStates.map(function (s) { return s.value + ':' + (s.disabled ? '0' : '1') + ':' + (s.reason || ''); }).join(',')
         ].join('|');
-        return { todayHasAvailable: todayHasAvailable, nextDateIndex: nextDateIndex, slotStates: slotStates, nextTimeSlot: nextTimeSlot, hasClosingBlock: hasClosingBlock, signature: signature };
+        return {
+          todayHasAvailable: todayHasAvailable,
+          nextDateIndex: nextDateIndex,
+          slotStates: slotStates,
+          nextTimeSlot: nextTimeSlot,
+          hasClosingBlock: hasClosingBlock,
+          hasOvernightSlots: hasOvernightSlots,
+          signature: signature
+        };
       }
 
       function getSlotsHintText(niche, availability) {
-        if (!availability.todayHasAvailable) return 'На сегодня подходящих интервалов не осталось, выбрали ближайший день.';
+        const parts = [];
+        if (!availability.todayHasAvailable) {
+          parts.push('На сегодня подходящих интервалов не осталось, выбрали ближайший день.');
+        }
         if (availability.hasClosingBlock) {
           const item = getSelectedItem(niche);
           const closeStr = formatHour((niche.hoursRange && niche.hoursRange.close) || 21);
-          return 'Вечерние слоты недоступны: услуга (' + item.meta + ') должна завершиться до ' + closeStr + '.';
+          parts.push('Вечерние слоты недоступны: услуга (' + item.meta + ') должна завершиться до ' + closeStr + '.');
+        } else if (availability.hasOvernightSlots) {
+          parts.push('Вечерние слоты на комплексы 3–6 ч — с выдачей на следующий день.');
         }
-        return '';
+        return parts.join(' ');
       }
 
       function syncDateAndSlotAvailability(niche, refDate) {
@@ -3377,11 +3730,15 @@
         state.selectorValue = niche.mode === 'booking' ? niche.booking.selectorOptions[0] : '';
         state.address = '';
         state.extraValue = '';
+        state.honeypot = '';
+        state.isSubmitting = false;
+        state.lastApiFallback = false;
+        state.lastTelegramUrlLength = 0;
+        state.lastTelegramUrlWarn = false;
         if (!keepContact) { state.clientName = ''; state.clientPhone = ''; }
         // Чекбокс 152-ФЗ всегда сброшен (unchecked по умолчанию)
         state.consentAccepted = false;
         state.errors = {};
-        state.isSubmitting = false;
         state.timeSlot = '';
         syncDateAndSlotAvailability(niche);
       }
@@ -3419,6 +3776,7 @@
         root.style.setProperty('--scroll-thumb-hover', 'rgba(' + textRgb.r + ', ' + textRgb.g + ', ' + textRgb.b + ', 0.36)');
         root.style.setProperty('--status', t.status);
         root.style.setProperty('--status-closed', t.statusClosed);
+        root.style.setProperty('--warning', dark ? '#F0B44A' : '#8A5200');
         root.style.setProperty('--error', t.error);
         root.style.setProperty('--shadow-shell', t.shadowShell);
         for (let i = 0; i < 4; i++) {
@@ -3450,11 +3808,15 @@
       function updatePrivacyModalCopy() {
         const textEl = document.getElementById('privacyModalText');
         if (!textEl) return;
-        const hasApi = Boolean(String(ORDER_API_URL || '').trim());
-        if (state.clientMode && hasApi) {
-          textEl.textContent = 'Нажимая галочку согласия, вы разрешаете обработку введённых имени, телефона, адреса и комментария исключительно для обработки и подтверждения вашей заявки в соответствии с 152-ФЗ. Данные не передаются третьим лицам.';
+        const niche = getCurrentNiche();
+        const apiUrl = sanitizeApiUrl(ORDER_API_URL);
+        const safeTg = sanitizeOwnerTg(niche.ownerTg);
+        if (apiUrl) {
+          textEl.textContent = 'Нажимая галочку согласия, вы подтверждаете передачу указанных имени, телефона, адреса и комментария для обработки вашей заявки. Данные используются только для связи и подтверждения заказа.';
+        } else if (safeTg) {
+          textEl.textContent = 'Нажимая галочку согласия, вы подтверждаете готовность передать указанные имя, телефон, адрес и комментарий напрямую в Telegram владельцу бизнеса (@' + safeTg + '). Сайт работает без сервера: данные никуда не сохраняются и не отправляются, пока вы сами не нажмёте «Отправить» в чате Telegram.';
         } else if (state.clientMode) {
-          textEl.textContent = 'Сейчас витрина открыта в тестовом режиме: введённые здесь имя, телефон и комментарии никуда не отправляются и не сохраняются на сервере.';
+          textEl.textContent = 'Сейчас витрина открыта в демо-режиме: Telegram-ник владельца не задан, поэтому введённые имя, телефон и комментарии никуда не отправляются и не сохраняются на сервере.';
         } else {
           textEl.textContent = 'Это демонстрационный макет: введённые здесь имя, телефон и комментарии никуда не отправляются и не сохраняются на сервере. В рабочей версии сюда подключается ваша политика конфиденциальности и согласие на обработку персональных данных (152-ФЗ) под ваши реквизиты (ИП, ООО или самозанятость).';
         }
@@ -3554,6 +3916,8 @@
         const taglineVal = typeof ov.tagline === 'string' ? ov.tagline : base.tagline;
         const addrVal = typeof ov.address === 'string' ? ov.address : base.info.address;
         const phoneVal = typeof ov.phone === 'string' ? ov.phone : base.info.phone;
+        const defaultOwnerTg = sanitizeOwnerTg(base.ownerTg || DEFAULT_OWNER_TG);
+        const ownerTgVal = typeof ov.ownerTg === 'string' ? sanitizeOwnerTg(ov.ownerTg) : defaultOwnerTg;
         const isLocal = !isHttpProtocol();
         const useLargeCatalog = Boolean(ov.useLargeCatalog);
         const directNoteHtml = getDirectOrderOwnerNote(base);
@@ -3611,7 +3975,7 @@
         }).join('');
 
         container.innerHTML =
-          '<p class="tryon-intro">Локальная сборка персонального демо: выберите нишу, подставьте название, контакты и цвет — и скопируйте чистую ссылку с <strong>?client=1</strong> (без продажной обвязки).</p>' +
+          '<p class="tryon-intro">Локальная сборка персонального демо: выберите нишу, подставьте название, контакты, TG-ник для заявок и цвет — и скопируйте чистую ссылку с <strong>?client=1</strong>.</p>' +
           '<p class="tryon-direct-note" id="tryOnDirectOrderNote"' + (directNoteHtml ? '' : ' hidden') + '>' + directNoteHtml + '</p>' +
           '<p class="tryon-status-note" id="tryOnStatusNote"' + (hasActiveTryOnChanges(state.nicheKey) ? '' : ' hidden') + '>Для этой ниши применены локальные правки</p>' +
 
@@ -3621,6 +3985,12 @@
               '<div>' +
                 '<label class="field-label-plain" for="tryOnNicheSelect">Ниша бизнеса</label>' +
                 '<select id="tryOnNicheSelect" class="control-select">' + buildTryOnNicheOptionsHtml() + '</select>' +
+              '</div>' +
+              '<div>' +
+                '<label class="field-label-plain" for="tryOnOwnerTgInput">TG-ник владельца для заявок (без @)</label>' +
+                '<input type="text" id="tryOnOwnerTgInput" class="control-input" maxlength="64" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Например: my_business (пусто — демо)" value="' + escapeHtml(ownerTgVal) + '">' +
+                '<p class="tryon-field-hint">Заявка откроет чат https://t.me/ник с готовым текстом. Можно также передать через URL: ?ownerTg=ник.</p>' +
+                '<p class="tryon-url-status" id="tryOnTgUrlStatus" role="status" aria-live="polite" hidden></p>' +
               '</div>' +
               '<div>' +
                 '<label class="field-label-plain" for="tryOnNameInput">Название бизнеса</label>' +
@@ -3667,11 +4037,12 @@
             '<div class="tryon-share-box">' +
               '<label class="field-label-plain" for="tryOnShareUrlPreview">Готовая чистая ссылка (?client=1)</label>' +
               '<input type="text" id="tryOnShareUrlPreview" class="control-input tryon-share-url" readonly value="' + escapeHtml(sharePayload.text) + '" aria-label="Готовая ссылка для клиента с параметром client=1">' +
+              '<p class="tryon-url-status" id="tryOnUrlStatus" role="status" aria-live="polite"></p>' +
             '</div>' +
             '<button type="button" class="btn-primary" id="tryOnCopyLinkBtn">Скопировать ссылку для клиента</button>' +
             '<a class="btn-secondary" id="tryOnOpenClientBtn" href="' + escapeHtml(getClientOpenHref()) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Открыть как клиент</a>' +
             '<p class="tryon-proto-note" id="tryOnProtoNote"' + (isLocal ? '' : ' hidden') + '>Файл открыт локально (file://). Такая относительная ссылка не откроется у клиента в мессенджере — сначала загрузите файл на HTTPS-хостинг (например, GitHub Pages или Vercel).</p>' +
-            '<p class="tryon-hint">Ниша, бренд, контакты, цвет и правки позиций (параметр items) передаются прямо в ссылке. Загруженные фото в ссылку не попадают и живут только в текущей сессии браузера.</p>' +
+            '<p class="tryon-hint">Ниша, TG-ник (ownerTg), бренд, контакты, цвет и правки позиций (items) передаются прямо в ссылке. Загруженные фото в ссылку не попадают и живут только в текущей сессии браузера.</p>' +
             '<button type="button" class="btn-secondary" id="tryOnResetBtn">Сбросить примерку</button>' +
           '</div>';
 
@@ -3736,6 +4107,29 @@
           });
         }
 
+        const ownerTgInput = document.getElementById('tryOnOwnerTgInput');
+        if (ownerTgInput) {
+          const applyOwnerTg = function (fullNormalize) {
+            const raw = ownerTgInput.value;
+            let cleaned = '';
+            if (fullNormalize || /^(?:https?:\/\/|t\.me\/|telegram\.me\/|@)/i.test(raw.trim())) {
+              cleaned = sanitizeOwnerTg(raw);
+              if (raw !== cleaned) ownerTgInput.value = cleaned;
+            } else {
+              cleaned = cleanCharsKeepCursor(ownerTgInput, /[^a-zA-Z0-9_]/g, 32);
+            }
+            ensureNicheOverride(state.nicheKey).ownerTg = cleaned;
+            saveTryOnDraft();
+            updateTryOnStatusNote();
+            updatePrivacyModalCopy();
+            const hintEl = document.getElementById('formSubmitHint');
+            if (hintEl) hintEl.textContent = getFormSubmitHint(getCurrentNiche());
+            syncUrlWithCurrentNiche(false);
+          };
+          ownerTgInput.addEventListener('input', function () { applyOwnerTg(false); });
+          ownerTgInput.addEventListener('blur', function () { applyOwnerTg(true); });
+        }
+
         const sharePreviewInput = document.getElementById('tryOnShareUrlPreview');
         if (sharePreviewInput) {
           sharePreviewInput.addEventListener('click', function () {
@@ -3781,8 +4175,7 @@
         const phoneInput = document.getElementById('tryOnPhoneInput');
         if (phoneInput) {
           phoneInput.addEventListener('input', function () {
-            const cleaned = sanitizePhoneDraft(phoneInput.value, 32);
-            if (phoneInput.value !== cleaned) phoneInput.value = cleaned;
+            const cleaned = cleanCharsKeepCursor(phoneInput, /[^\d+\s()\-]/g, 32);
             ensureNicheOverride(state.nicheKey).phone = cleaned;
             saveTryOnDraft();
             updateTryOnStatusNote();
@@ -3843,9 +4236,7 @@
             const ov = ensureNicheOverride(state.nicheKey);
             if (!ov.items) ov.items = {};
             if (!ov.items[itemId]) ov.items[itemId] = {};
-            const cleaned = sanitizeText(input.value, 40);
-            if (cleaned) ov.items[itemId].category = cleaned;
-            else delete ov.items[itemId].category;
+            ov.items[itemId].category = sanitizeText(input.value, 40);
             saveTryOnDraft();
             if (state.activeTab === 'catalog' || state.activeTab === 'form') syncLivePreview();
             else updateTryOnStatusNote();
@@ -3853,25 +4244,33 @@
           });
         });
 
+        // Цена в примерке: очистка без скачка курсора на input, нормализация ведущих нулей — на blur/change
         container.querySelectorAll('[data-tryon-item-price]').forEach(function (input) {
           input.addEventListener('input', function () {
             const itemId = input.dataset.tryonItemPrice;
-            const rawDigits = input.value.replace(/\D/g, '').slice(0, 7);
+            const digits = cleanDigitsKeepCursor(input, 7);
             const ov = ensureNicheOverride(state.nicheKey);
             if (!ov.items) ov.items = {};
             if (!ov.items[itemId]) ov.items[itemId] = {};
-            if (rawDigits === '') {
-              input.value = '';
+            if (digits === '') {
               delete ov.items[itemId].price;
             } else {
-              const num = Math.min(9999999, parseInt(rawDigits, 10));
-              input.value = String(num);
-              ov.items[itemId].price = num;
+              const num = Math.min(9999999, parseInt(digits, 10));
+              if (isFinite(num)) ov.items[itemId].price = num;
             }
             saveTryOnDraft();
             if (state.activeTab === 'catalog' || state.activeTab === 'form') syncLivePreview();
             else updateTryOnStatusNote();
             syncUrlWithCurrentNiche(false);
+          });
+          input.addEventListener('blur', function () {
+            const digits = String(input.value || '').replace(/\D/g, '').slice(0, 7);
+            if (digits === '') {
+              input.value = '';
+              return;
+            }
+            const normalized = String(Math.min(9999999, parseInt(digits, 10)));
+            if (input.value !== normalized) input.value = normalized;
           });
         });
 
@@ -3984,9 +4383,15 @@
         if (copyLinkBtn) {
           copyLinkBtn.addEventListener('click', function () {
             const payload = buildClientSharePayload();
-            const msg = payload.isLocalFile
-              ? 'Скопирована относительная ссылка (file://). Для отправки клиенту загрузите файл на HTTPS-хостинг.'
-              : 'Чистая ссылка (?client=1) скопирована';
+            const len = payload.text.length;
+            let msg = 'Чистая ссылка (?client=1) скопирована';
+            if (len > URL_SAFE_LIMIT && payload.isLocalFile) {
+              msg = 'Скопирована длинная относительная ссылка (' + formatCount(len) + ' симв. > ' + formatCount(URL_SAFE_LIMIT) + '). Сократите текст и загрузите файл на HTTPS.';
+            } else if (len > URL_SAFE_LIMIT) {
+              msg = 'Скопирована длинная ссылка (' + formatCount(len) + ' симв. > ' + formatCount(URL_SAFE_LIMIT) + ') — мессенджеры могут её обрезать.';
+            } else if (payload.isLocalFile) {
+              msg = 'Скопирована относительная ссылка (file://). Для отправки клиенту загрузите файл на HTTPS-хостинг.';
+            }
             copyToClipboard(payload.text, msg, copyLinkBtn);
           });
         }
@@ -3995,6 +4400,10 @@
         if (openClientBtn) {
           openClientBtn.addEventListener('click', function () {
             updateTryOnSharePreview();
+            const len = buildClientSharePayload().text.length;
+            if (len > URL_SAFE_LIMIT) {
+              showToast('Внимание: длина URL (' + formatCount(len) + ' симв.) превышает безопасный лимит ' + formatCount(URL_SAFE_LIMIT));
+            }
           });
         }
 
@@ -4055,16 +4464,7 @@
           btn.addEventListener('click', function () {
             const nextKey = btn.dataset.pickNiche;
             const willPop = state.historyModalDepth > 0 && nextKey !== state.nicheKey;
-            if (willPop) {
-              state.pendingUrlSyncAfterPop = true;
-              if (state.pendingUrlSyncTimer) clearTimeout(state.pendingUrlSyncTimer);
-              state.pendingUrlSyncTimer = setTimeout(function () {
-                if (state.pendingUrlSyncAfterPop) {
-                  state.pendingUrlSyncAfterPop = false;
-                  syncUrlWithCurrentNiche(true);
-                }
-              }, 180);
-            }
+            if (willPop) scheduleUrlSyncAfterPop();
             closeActiveModal(false);
             switchNiche(nextKey, willPop);
           });
@@ -4308,23 +4708,76 @@
         return '<span>' + escapeHtml(niche.order.pickupLabel) + '</span><span>' + escapeHtml(niche.order.pickupSub || 'Бесплатно') + '</span>';
       }
 
-      function getFormFooterDisclaimer(niche) {
-        const hasApi = Boolean(String(ORDER_API_URL || '').trim());
-        const isBooking = niche.mode === 'booking';
-        if (state.clientMode) {
-          if (isBooking) {
-            return hasApi
-              ? 'Вы выбрали желаемое время — заявка уйдёт администратору, и он подтвердит запись.'
-              : 'Вы выбрали желаемое время — заявка уйдёт администратору, и он подтвердит запись. Тестовый режим: данные никуда не отправляются.';
+      // Короткая подсказка под кнопкой отправки заявки
+      function getFormSubmitHint(niche) {
+        if (sanitizeApiUrl(ORDER_API_URL)) {
+          return 'Заявка отправится напрямую владельцу бизнеса.';
+        }
+        const safeTg = sanitizeOwnerTg(niche && niche.ownerTg);
+        if (safeTg) {
+          return 'Откроется чат с готовой заявкой — нажмите отправить';
+        }
+        return 'Режим демо: Telegram-ник владельца не задан — покажем готовый текст заявки и кнопку «Скопировать».';
+      }
+
+      // Чистая проверка валидности формы (не мутирует ошибки и DOM)
+      function validateFormState(niche, now) {
+        const refNow = now || new Date();
+        const errors = {};
+        const nameClean = state.clientName.trim();
+        const addressClean = state.address.trim();
+
+        if (niche.mode === 'order' && state.receiveMethod === 'delivery') {
+          if (addressClean.length < 5 || !HAS_LETTER_RE.test(addressClean)) {
+            errors.address = 'Укажите корректный адрес (улица и дом).';
           }
-          return hasApi
-            ? 'Менеджер свяжется с вами для подтверждения заказа и деталей.'
-            : 'Тестовый режим: заявка формируется локально и никуда не отправляется.';
         }
-        if (isBooking) {
-          return 'Вы выбрали желаемое время — заявка уйдёт администратору, и он подтвердит запись. Демо-режим: данные никуда не отправляются; в рабочей версии подключается ваша политика конфиденциальности и канал приёма заявок (Telegram, VK или таблица).';
+        if (nameClean.length < 2 || !HAS_LETTER_RE.test(nameClean)) {
+          errors.name = nameClean ? 'Введите корректное имя (минимум 2 буквы).' : 'Введите ваше имя.';
         }
-        return 'Демо-режим: данные никуда не отправляются. В рабочей версии подключается ваша политика конфиденциальности, текст согласия и удобный канал приёма/хранения заявок (Telegram, VK или таблица).';
+        const phoneErr = validatePhone(state.clientPhone);
+        if (phoneErr) errors.phone = phoneErr;
+        if (!state.consentAccepted) {
+          errors.consent = 'Подтвердите согласие на обработку персональных данных (152-ФЗ).';
+        }
+
+        const chosenValid = getSlotStates(niche, state.dateIndex, refNow).some(function (s) {
+          return s.value === state.timeSlot && !s.disabled;
+        });
+
+        return {
+          errors: errors,
+          valid: Object.keys(errors).length === 0,
+          chosenValid: chosenValid
+        };
+      }
+
+      function updateCopyOrderButtonState(niche) {
+        const btn = document.getElementById('formCopyOrderBtn');
+        if (!btn) return;
+        const validation = validateFormState(niche, new Date());
+        const isReady = validation.valid && validation.chosenValid;
+        btn.classList.toggle('is-disabled', !isReady);
+        btn.setAttribute('aria-disabled', isReady ? 'false' : 'true');
+        if (isReady) btn.removeAttribute('title');
+        else btn.setAttribute('title', 'Заполните имя, телефон, адрес (для доставки) и подтвердите согласие (152-ФЗ)');
+      }
+
+      function applyFormValidation(niche, now) {
+        const validation = validateFormState(niche, now);
+        state.errors = validation.errors;
+        setFieldError('inputAddress', 'errorAddress', validation.errors.address || '');
+        setFieldError('inputName', 'errorName', validation.errors.name || '');
+        setFieldError('inputPhone', 'errorPhone', validation.errors.phone || '');
+        setFieldError('inputConsent', 'errorConsent', validation.errors.consent || '');
+        updateCopyOrderButtonState(niche);
+        return validation;
+      }
+
+      function getHoneypotValue() {
+        const el = document.getElementById('inputWebsite');
+        const domVal = el ? String(el.value || '').trim() : '';
+        return domVal || String(state.honeypot || '').trim();
       }
 
       function renderFormScreen(niche) {
@@ -4334,6 +4787,10 @@
         const selected = getSelectedItem(niche);
         const total = calculateTotal(niche, selected);
         const isOrder = niche.mode === 'order';
+        const initialReady = (function () {
+          const check = validateFormState(niche, now);
+          return check.valid && check.chosenValid;
+        })();
 
         let modeSpecificHtml = '';
         if (!isOrder) {
@@ -4393,7 +4850,6 @@
         const slotsColsClass = isOrder && state.receiveMethod === 'delivery' ? 'slots-grid cols-2' : 'slots-grid';
         const slotsHintText = getSlotsHintText(niche, availability);
         const deliverySummaryHtml = isOrder ? '<div class="summary-row" id="summaryDeliveryRow">' + getDeliverySummaryRowInner(niche) + '</div>' : '';
-        // Честное пояснение для всех ниш с записью (слоты не блокируются автоматически без бэкенда)
         const bookingWishNoteHtml = !isOrder
           ? '<p class="booking-wish-note" id="bookingSlotDisclaimer">Вы выбрали желаемое время — заявка уйдёт администратору, и он подтвердит запись.</p>'
           : '';
@@ -4402,8 +4858,8 @@
           '<div class="section-head"><h2 class="section-title">' + escapeHtml(niche.labels.formTitle) + '</h2></div>' +
           '<form id="orderForm" novalidate>' +
             '<div class="visually-hidden" aria-hidden="true">' +
-              '<label for="orderWebsiteTrap">Не заполняйте это поле</label>' +
-              '<input type="text" id="orderWebsiteTrap" name="website" tabindex="-1" autocomplete="off">' +
+              '<label for="inputWebsite">Оставьте это поле пустым</label>' +
+              '<input type="text" id="inputWebsite" name="website" tabindex="-1" autocomplete="off" value="' + escapeHtml(state.honeypot) + '">' +
             '</div>' +
             '<div class="form-surface">' +
               '<div class="form-group">' +
@@ -4461,8 +4917,14 @@
                 '</div>' +
                 '<p class="field-error' + (state.errors.consent ? ' is-visible' : '') + '" id="errorConsent">' + escapeHtml(state.errors.consent || '') + '</p>' +
               '</div>' +
-              '<button type="submit" class="btn-primary" id="submitBtn">' + escapeHtml(niche.labels.submitBtn) + '</button>' +
-              '<p class="demo-disclaimer">' + escapeHtml(getFormFooterDisclaimer(niche)) + '</p>' +
+              '<div class="submit-actions">' +
+                '<button type="submit" class="btn-primary" id="submitBtn"' + (state.isSubmitting ? ' disabled aria-busy="true"' : '') + '>' + escapeHtml(state.isSubmitting ? 'Отправка…' : niche.labels.submitBtn) + '</button>' +
+                '<button type="button" class="btn-secondary btn-copy-inline' + (initialReady ? '' : ' is-disabled') + '" id="formCopyOrderBtn" aria-disabled="' + (initialReady ? 'false' : 'true') + '"' + (initialReady ? '' : ' title="Заполните имя, телефон, адрес (для доставки) и подтвердите согласие (152-ФЗ)"') + '>' +
+                  '<span aria-hidden="true">' + ICONS.copy + '</span>' +
+                  '<span>Скопировать заявку</span>' +
+                '</button>' +
+              '</div>' +
+              '<p class="demo-disclaimer" id="formSubmitHint">' + escapeHtml(getFormSubmitHint(niche)) + '</p>' +
             '</div>' +
           '</form>'
         );
@@ -4512,8 +4974,8 @@
         );
       }
 
-      function renderOwnerScreen() {
-        const channelsHtml = OWNER_CONTACT.channels.map(function (ch) {
+      function renderChannelRowsHtml(channelsList) {
+        return (channelsList || []).map(function (ch) {
           const copyText = ch.copyValue || ch.handle;
           const copyLabel = ch.copyLabel || 'Копировать';
           const copyToast = ch.copyToast || 'Контакт скопирован';
@@ -4544,51 +5006,16 @@
             '</div>'
           );
         }).join('');
+      }
 
-        // Дополнительные контакты менеджера по вопросам цены, оформления и покупки
-        const managerChannels = [
-          {
-            key: 'telegram',
-            shortName: 'Telegram',
-            buttonLabel: 'Написать в Telegram',
-            handle: '@arkovbog',
-            url: 'https://t.me/arkovbog',
-            copyValue: '@arkovbog',
-            copyToast: 'Ник Telegram менеджера скопирован',
-            icon: 'channelTelegram'
-          },
-          {
-            key: 'vk',
-            shortName: 'VK',
-            buttonLabel: 'Написать во ВКонтакте',
-            handle: 'vk.com/arkovbog',
-            url: 'https://vk.com/arkovbog',
-            copyValue: 'https://vk.com/arkovbog',
-            copyToast: 'Ссылка ВКонтакте менеджера скопирована',
-            icon: 'channelVk'
-          }
-        ];
-
-        const managerChannelsHtml = managerChannels.map(function (ch) {
-          return (
-            '<div class="channel-row">' +
-              '<a class="channel-link" href="' + escapeHtml(ch.url) + '" target="_blank" rel="noopener noreferrer">' +
-                '<span class="channel-badge is-' + escapeHtml(ch.key) + '" aria-hidden="true">' + (ICONS[ch.icon] || '') + '</span>' +
-                '<span class="channel-meta">' +
-                  '<span class="channel-name">' + escapeHtml(ch.buttonLabel) + '</span>' +
-                  '<span class="channel-handle">' + escapeHtml(ch.handle) + '</span>' +
-                '</span>' +
-              '</a>' +
-              '<button type="button" class="info-action" data-copy-channel="' + escapeHtml(ch.copyValue) + '" data-copy-toast="' + escapeHtml(ch.copyToast) + '">Копировать</button>' +
-            '</div>'
-          );
-        }).join('');
-
-        const ctaActionsHtml = managerChannels.map(function (ch) {
+      function renderOwnerScreen() {
+        const channelsHtml = renderChannelRowsHtml(OWNER_CONTACT.channels);
+        const managerChannelsHtml = renderChannelRowsHtml(OWNER_CONTACT.managerChannels);
+        const ctaActionsHtml = (OWNER_CONTACT.managerChannels || []).map(function (ch) {
           return (
             '<a class="owner-cta-btn" href="' + escapeHtml(ch.url) + '" target="_blank" rel="noopener noreferrer">' +
               '<span aria-hidden="true">' + (ICONS[ch.icon] || '') + '</span>' +
-              '<span>' + escapeHtml(ch.shortName) + '</span>' +
+              '<span>' + escapeHtml(ch.shortName || ch.name || ch.key) + '</span>' +
             '</a>'
           );
         }).join('');
@@ -4598,13 +5025,13 @@
           '<div class="owner-hero">' +
             '<h3 class="owner-title">Запустите такую же витрину под свой бизнес</h3>' +
             '<p class="owner-text">Базовый запуск по готовому шаблону под ваш прайс и цвета (1–2 дня) — стоимость уточняйте у менеджера.</p>' +
-            '<p class="owner-note">Демо показывает интерфейс и механику заявки. Подключение уведомлений, формы согласия и выбор канала хранения заявок обсуждаются под задачу.</p>' +
+            '<p class="owner-note">Работает даже без сервера: заявка формируется в готовый текст и открывается в чате Telegram (или копируется в ВК и любой чат).</p>' +
             '<button type="button" class="btn-primary owner-tryon-btn" id="openTryOnBtn">Примерить под свой бизнес</button>' +
           '</div>' +
           '<div class="section-head"><h2 class="section-title">Связаться с разработчиком</h2></div>' +
           '<div class="owner-channels">' +
             channelsHtml +
-            '<a class="btn-secondary" href="https://utkinnkrut.github.io/demo-/portfolio" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Моё портфолио и другие проекты</a>' +
+            '<a class="btn-secondary" href="' + escapeHtml(OWNER_CONTACT.portfolioUrl) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Моё портфолио и другие проекты</a>' +
           '</div>' +
           '<div class="section-head"><h2 class="section-title">Расчёт точной стоимости и запуск — пишите менеджеру</h2></div>' +
           '<div class="owner-channels">' +
@@ -4692,7 +5119,7 @@
         }
       }
 
-      function bindSlotButtons() {
+      function bindSlotButtons(niche) {
         document.querySelectorAll('[data-slot]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             if (btn.disabled) return;
@@ -4700,6 +5127,7 @@
             document.querySelectorAll('[data-slot]').forEach(function (b) {
               b.setAttribute('aria-checked', b === btn ? 'true' : 'false');
             });
+            updateCopyOrderButtonState(niche);
           });
         });
       }
@@ -4732,13 +5160,14 @@
             ? 'slots-grid cols-2'
             : 'slots-grid';
           slotsGrid.innerHTML = buildSlotButtonsHtml(availability.slotStates);
-          bindSlotButtons();
+          bindSlotButtons(niche);
         }
         if (slotsHint) {
           const hintText = getSlotsHintText(niche, availability);
           slotsHint.textContent = hintText;
           slotsHint.hidden = !hintText;
         }
+        updateCopyOrderButtonState(niche);
         if (refocusSelector) {
           const target = document.querySelector('[' + refocusSelector + ']:not([disabled])');
           if (target && typeof target.focus === 'function') {
@@ -4773,6 +5202,80 @@
             pickItemAndOpenForm(btn.dataset.pickItem);
           });
         });
+      }
+
+      function buildSubmissionObject(niche, now) {
+        const refNow = now || new Date();
+        const dateOptions = getDateOptions(refNow);
+        const item = getSelectedItem(niche);
+        const dateObj = dateOptions[state.dateIndex] || dateOptions[0];
+        let receiveSummaryText = '';
+        let addressLabel = '';
+        if (niche.mode === 'order') {
+          const ord = niche.order;
+          const fee = Number(ord.deliveryFee) || 0;
+          receiveSummaryText = state.receiveMethod === 'delivery'
+            ? (fee > 0 ? ord.deliveryLabel + ' (+' + formatPrice(fee) + ')' : ord.deliveryLabel + ' (бесплатно)')
+            : ord.pickupLabel + ' (бесплатно)';
+          addressLabel = ord.addressLabel;
+        }
+
+        return {
+          nicheName: niche.name,
+          ownerTg: sanitizeOwnerTg(niche.ownerTg),
+          mode: niche.mode,
+          orderTypeTitle: niche.labels.orderTypeTitle,
+          itemSummaryLabel: niche.labels.itemSummaryLabel || 'Позиция',
+          itemName: item.name,
+          itemMeta: item.meta,
+          selectorLabel: niche.mode === 'booking' ? niche.booking.selectorPreviewLabel : '',
+          selectorValue: state.selectorValue,
+          receiveMethod: state.receiveMethod,
+          receiveSummaryText: receiveSummaryText,
+          addressLabel: addressLabel,
+          address: stripLoneSurrogates(state.address).trim(),
+          extraLabel: niche.extraField ? niche.extraField.previewLabel : '',
+          extraValue: stripLoneSurrogates(state.extraValue).replace(/\r\n?/g, '\n').trim(),
+          dateLabel: dateObj.fullLabel,
+          timeSlot: state.timeSlot,
+          name: stripLoneSurrogates(state.clientName).trim(),
+          phone: stripLoneSurrogates(state.clientPhone).trim(),
+          total: calculateTotal(niche, item),
+          timestamp: String(refNow.getHours()).padStart(2, '0') + ':' + String(refNow.getMinutes()).padStart(2, '0')
+        };
+      }
+
+      // Валидация перед копированием заявки прямо из формы
+      function handleCopyOrderFromForm(niche, triggerEl) {
+        if (getHoneypotValue()) {
+          showToast('Не удалось сформировать заявку. Обновите страницу.');
+          return;
+        }
+        const now = new Date();
+        const validation = applyFormValidation(niche, now);
+        if (!validation.valid) {
+          const firstInvalid = document.querySelector('#orderForm .is-invalid');
+          if (firstInvalid) {
+            firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (typeof firstInvalid.focus === 'function') {
+              try { firstInvalid.focus({ preventScroll: true }); } catch (err) { firstInvalid.focus(); }
+            }
+          }
+          showToast('Заполните обязательные поля и подтвердите согласие (152-ФЗ)');
+          return;
+        }
+        if (!validation.chosenValid) {
+          refreshDateAndSlotUI(niche);
+          showToast('Выбранный интервал недоступен, выберите актуальное время');
+          return;
+        }
+        const submission = buildSubmissionObject(niche, now);
+        const text = buildOrderShareText(submission);
+        if (!text.trim()) {
+          showToast('Не удалось сформировать текст заявки');
+          return;
+        }
+        copyToClipboard(text, COPY_ORDER_TOAST, triggerEl);
       }
 
       function bindScreenEvents(niche) {
@@ -4855,6 +5358,18 @@
         const form = document.getElementById('orderForm');
         if (!form) return;
 
+        const inputWebsite = document.getElementById('inputWebsite');
+        if (inputWebsite) {
+          inputWebsite.addEventListener('input', function () { state.honeypot = inputWebsite.value; });
+        }
+
+        const formCopyOrderBtn = document.getElementById('formCopyOrderBtn');
+        if (formCopyOrderBtn) {
+          formCopyOrderBtn.addEventListener('click', function () {
+            handleCopyOrderFromForm(niche, formCopyOrderBtn);
+          });
+        }
+
         const itemPickerTrigger = document.getElementById('itemPickerTrigger');
         if (itemPickerTrigger) {
           itemPickerTrigger.addEventListener('click', function () {
@@ -4870,6 +5385,7 @@
               delete state.errors.consent;
               setFieldError('inputConsent', 'errorConsent', '');
             }
+            updateCopyOrderButtonState(niche);
           });
         }
 
@@ -4910,7 +5426,7 @@
         });
 
         bindDateButtons(niche);
-        bindSlotButtons();
+        bindSlotButtons(niche);
 
         const inputExtra = document.getElementById('inputExtra');
         if (inputExtra) inputExtra.addEventListener('input', function () { state.extraValue = inputExtra.value; });
@@ -4920,6 +5436,7 @@
           inputAddress.addEventListener('input', function () {
             state.address = inputAddress.value;
             if (state.errors.address) { delete state.errors.address; setFieldError('inputAddress', 'errorAddress', ''); }
+            updateCopyOrderButtonState(niche);
           });
         }
 
@@ -4928,6 +5445,7 @@
           inputName.addEventListener('input', function () {
             state.clientName = inputName.value;
             if (state.errors.name) { delete state.errors.name; setFieldError('inputName', 'errorName', ''); }
+            updateCopyOrderButtonState(niche);
           });
         }
 
@@ -4947,6 +5465,7 @@
             const prefixErr = getPhonePrefixError(inputPhone.value);
             if (prefixErr) { state.errors.phone = prefixErr; setFieldError('inputPhone', 'errorPhone', prefixErr); }
             else if (state.errors.phone) { delete state.errors.phone; setFieldError('inputPhone', 'errorPhone', ''); }
+            updateCopyOrderButtonState(niche);
           };
 
           inputPhone.addEventListener('paste', function (event) {
@@ -4995,6 +5514,7 @@
                   inputPhone.value = '';
                   state.clientPhone = '';
                   if (state.errors.phone) { delete state.errors.phone; setFieldError('inputPhone', 'errorPhone', ''); }
+                  updateCopyOrderButtonState(niche);
                 }
                 return;
               }
@@ -5003,6 +5523,7 @@
               state.clientPhone = formatted.value;
               try { inputPhone.setSelectionRange(formatted.cursor, formatted.cursor); } catch (err) {}
               if (state.errors.phone) { delete state.errors.phone; setFieldError('inputPhone', 'errorPhone', ''); }
+              updateCopyOrderButtonState(niche);
             } else if (event.key === 'Delete' && start < val.length && /[\s()\-]/.test(val.charAt(start))) {
               event.preventDefault();
               const digitsBefore = val.slice(0, start).replace(/\D/g, '').length;
@@ -5012,6 +5533,7 @@
                 state.clientPhone = formatted.value;
                 try { inputPhone.setSelectionRange(formatted.cursor, formatted.cursor); } catch (err) {}
                 if (state.errors.phone) { delete state.errors.phone; setFieldError('inputPhone', 'errorPhone', ''); }
+                updateCopyOrderButtonState(niche);
               }
             }
           });
@@ -5022,47 +5544,82 @@
           });
         }
 
+        updateCopyOrderButtonState(niche);
+
         form.addEventListener('submit', function (event) {
           event.preventDefault();
           handleFormSubmit(niche);
         });
       }
 
-      function handleFormSubmit(niche) {
-        const submitBtn = document.getElementById('submitBtn');
-        if (state.isSubmitting || (submitBtn && submitBtn.disabled)) return;
+      // Финализация заявки в режиме «Вариант А» (t.me при наличии ownerTg или демо-режим) с проверкой длины итогового URL
+      function completeOrderFallback(niche, submission, orderText, submitBtn, fromApiError) {
+        const ownerTg = sanitizeOwnerTg(niche.ownerTg);
+        const tgInfo = inspectTelegramOrderUrl(ownerTg, orderText);
 
-        const now = new Date();
-        const errors = {};
-        const nameClean = state.clientName.trim();
-        const addressClean = state.address.trim();
+        state.lastSubmission = submission;
+        state.lastApiFallback = Boolean(fromApiError);
+        state.lastTelegramUrlLength = tgInfo.length;
+        state.lastTelegramUrlWarn = Boolean(tgInfo.isWarn);
+        state.previewChannel = 'text';
 
-        if (niche.mode === 'order' && state.receiveMethod === 'delivery') {
-          if (addressClean.length < 5 || !HAS_LETTER_RE.test(addressClean)) {
-            errors.address = 'Укажите корректный адрес (улица и дом).';
+        if (ownerTg && tgInfo.isTooLong) {
+          // Не открываем обрезанную или битую ссылку — предлагаем скопировать полный текст через copyFallbackModal
+          state.lastTelegramUrl = '';
+          state.lastDeliveryStatus = 'telegram-too-long';
+          openModal('confirmModal', submitBtn, 'modalCopyOrderBtn');
+          openCopyFallbackModal(orderText, document.getElementById('modalCopyOrderBtn'), {
+            title: 'Ссылка для Telegram слишком длинная',
+            subtitle: 'После кодирования кириллицы и спецсимволов адрес составил ' + formatCount(tgInfo.length) + ' симв. (безопасный лимит ' + formatCount(URL_SAFE_LIMIT) + '). Мы не стали обрезать текст — скопируйте готовую заявку ниже и вставьте в чат @' + ownerTg + ' или ВК.'
+          });
+          return;
+        }
+
+        if (ownerTg && tgInfo.error) {
+          state.lastTelegramUrl = '';
+          state.lastDeliveryStatus = 'telegram-too-long';
+          openModal('confirmModal', submitBtn, 'modalCopyOrderBtn');
+          openCopyFallbackModal(orderText, document.getElementById('modalCopyOrderBtn'), {
+            title: 'Не удалось сформировать ссылку Telegram',
+            subtitle: 'Скопируйте готовый текст заявки ниже и вставьте в чат @' + ownerTg + ' или ВК.'
+          });
+          return;
+        }
+
+        if (ownerTg && tgInfo.url) {
+          state.lastTelegramUrl = tgInfo.url;
+          state.lastDeliveryStatus = 'telegram';
+          try {
+            const opened = window.open(tgInfo.url, '_blank', 'noopener,noreferrer');
+            if (opened) opened.opener = null;
+          } catch (err) {
+            // Прямая кнопка перехода доступна внутри модального окна
           }
-        }
-        if (nameClean.length < 2 || !HAS_LETTER_RE.test(nameClean)) {
-          errors.name = nameClean ? 'Введите корректное имя (минимум 2 буквы).' : 'Введите ваше имя.';
-        }
-        const phoneErr = validatePhone(state.clientPhone);
-        if (phoneErr) errors.phone = phoneErr;
-        // Обязательный отдельный чекбокс согласия на обработку ПДн (152-ФЗ)
-        if (!state.consentAccepted) {
-          errors.consent = 'Подтвердите согласие на обработку персональных данных (152-ФЗ).';
+          openModal('confirmModal', submitBtn, 'modalOpenTgBtn');
+          return;
         }
 
-        const chosenValid = getSlotStates(niche, state.dateIndex, now).some(function (s) {
-          return s.value === state.timeSlot && !s.disabled;
-        });
+        // Демо-режим (ownerTg не задан): показываем готовый текст заявки и кнопку «Скопировать»
+        state.lastTelegramUrl = '';
+        state.lastDeliveryStatus = 'demo';
+        openModal('confirmModal', submitBtn, 'modalCopyOrderBtn');
+      }
 
-        state.errors = errors;
-        setFieldError('inputAddress', 'errorAddress', errors.address || '');
-        setFieldError('inputName', 'errorName', errors.name || '');
-        setFieldError('inputPhone', 'errorPhone', errors.phone || '');
-        setFieldError('inputConsent', 'errorConsent', errors.consent || '');
+      // Отправка формы: при заданном ORDER_API_URL — POST с AbortController и fallback в Вариант А; иначе сразу Вариант А
+      function handleFormSubmit(niche) {
+        if (state.isSubmitting) return;
 
-        if (Object.keys(errors).length > 0) {
+        // Тихая защита от автозаполнения ботами (honeypot)
+        if (getHoneypotValue()) {
+          showToast('Не удалось отправить заявку. Обновите страницу.');
+          return;
+        }
+
+        const submitBtn = document.getElementById('submitBtn');
+        const now = new Date();
+        const validation = applyFormValidation(niche, now);
+
+        if (!validation.valid) {
           const firstInvalid = document.querySelector('#orderForm .is-invalid');
           if (firstInvalid) {
             firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -5070,167 +5627,111 @@
           }
           return;
         }
-        if (!chosenValid) {
+        if (!validation.chosenValid) {
           refreshDateAndSlotUI(niche);
           showToast('Выбранный интервал недоступен, выберите актуальное время');
           return;
         }
 
-        const dateOptions = getDateOptions(now);
-        const item = getSelectedItem(niche);
-        const dateObj = dateOptions[state.dateIndex] || dateOptions[0];
-        let receiveSummaryText = '';
-        let addressLabel = '';
-        if (niche.mode === 'order') {
-          const ord = niche.order;
-          const fee = Number(ord.deliveryFee) || 0;
-          receiveSummaryText = state.receiveMethod === 'delivery'
-            ? (fee > 0 ? ord.deliveryLabel + ' (+' + formatPrice(fee) + ')' : ord.deliveryLabel + ' (бесплатно)')
-            : ord.pickupLabel + ' (бесплатно)';
-          addressLabel = ord.addressLabel;
-        }
+        const submission = buildSubmissionObject(niche, now);
+        const orderText = buildOrderShareText(submission);
+        const apiUrl = sanitizeApiUrl(ORDER_API_URL);
 
-        const submission = {
-          nicheName: niche.name,
-          mode: niche.mode,
-          orderTypeTitle: niche.labels.orderTypeTitle,
-          itemSummaryLabel: niche.labels.itemSummaryLabel || 'Позиция',
-          itemName: item.name,
-          itemMeta: item.meta,
-          selectorLabel: niche.mode === 'booking' ? niche.booking.selectorPreviewLabel : '',
-          selectorValue: state.selectorValue,
-          receiveMethod: state.receiveMethod,
-          receiveSummaryText: receiveSummaryText,
-          addressLabel: addressLabel,
-          address: addressClean,
-          extraLabel: niche.extraField ? niche.extraField.previewLabel : '',
-          extraValue: state.extraValue.trim(),
-          dateLabel: dateObj.fullLabel,
-          timeSlot: state.timeSlot,
-          name: nameClean,
-          phone: state.clientPhone.trim(),
-          total: calculateTotal(niche, item),
-          timestamp: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0')
-        };
-
-        state.lastSubmission = submission;
-
-        const apiUrl = String(ORDER_API_URL || '').trim();
         if (!apiUrl) {
-          state.lastDeliveryStatus = 'demo';
-          openModal('confirmModal', submitBtn, 'modalDoneBtn');
+          completeOrderFallback(niche, submission, orderText, submitBtn, false);
           return;
         }
 
-        const trapEl = document.getElementById('orderWebsiteTrap');
-        const honeypotVal = trapEl ? String(trapEl.value || '').trim().slice(0, 120) : '';
-
-        // Точный JSON-payload для POST-запроса на ORDER_API_URL (server.py)
-        const payload = {
-          business_name: submission.nicheName,
-          order_type: submission.orderTypeTitle,
-          item_name: submission.itemName,
-          item_meta: submission.itemMeta,
-          selector_or_method: submission.mode === 'booking'
-            ? (submission.selectorLabel ? submission.selectorLabel + ': ' + submission.selectorValue : submission.selectorValue)
-            : submission.receiveSummaryText,
-          address: submission.mode === 'order' && submission.receiveMethod === 'delivery' ? submission.address : '',
-          extra_comment: submission.extraValue,
-          date_label: submission.dateLabel,
-          time_slot: submission.timeSlot,
-          client_name: submission.name,
-          client_phone: submission.phone,
-          total_price: submission.total,
-          honeypot: honeypotVal
-        };
-
-        const prevBtnText = submitBtn ? submitBtn.textContent : '';
         state.isSubmitting = true;
         if (submitBtn) {
           submitBtn.disabled = true;
+          submitBtn.setAttribute('aria-busy', 'true');
           submitBtn.textContent = 'Отправка…';
         }
-        const restoreSubmitBtn = function () {
+
+        const hasAbort = typeof AbortController !== 'undefined';
+        const controller = hasAbort ? new AbortController() : null;
+        const timeoutId = setTimeout(function () {
+          if (controller) controller.abort();
+        }, ORDER_API_TIMEOUT_MS);
+
+        const finishSubmit = function () {
+          clearTimeout(timeoutId);
           state.isSubmitting = false;
-          if (submitBtn && document.body.contains(submitBtn)) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = prevBtnText;
-          }
-        };
-
-        let timeoutId = null;
-        const fetchOptions = {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        };
-        if (typeof AbortController === 'function') {
-          const controller = new AbortController();
-          fetchOptions.signal = controller.signal;
-          timeoutId = setTimeout(function () {
-            controller.abort();
-          }, ORDER_API_TIMEOUT_MS);
-        }
-
-        const clearRequestTimeout = function () {
-          if (timeoutId !== null) {
-            clearTimeout(timeoutId);
-            timeoutId = null;
+          const currentBtn = document.getElementById('submitBtn');
+          if (currentBtn) {
+            currentBtn.disabled = false;
+            currentBtn.removeAttribute('aria-busy');
+            currentBtn.textContent = getCurrentNiche().labels.submitBtn;
           }
         };
 
         try {
-          fetch(apiUrl, fetchOptions).then(function (response) {
-            clearRequestTimeout();
-            if (!response.ok) {
-              throw new Error('HTTP ' + response.status);
-            }
-            restoreSubmitBtn();
-            state.lastDeliveryStatus = 'sent';
-            showToast('Заявка успешно отправлена');
-            openModal('confirmModal', submitBtn, 'modalDoneBtn');
+          const payload = Object.assign({}, submission, {
+            nicheKey: niche.key,
+            text: orderText,
+            website: ''
+          });
+          fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
+          }).then(function (response) {
+            if (!response.ok) throw new Error('http-' + response.status);
+            finishSubmit();
+            state.lastSubmission = submission;
+            state.lastTelegramUrl = '';
+            state.lastTelegramUrlLength = 0;
+            state.lastTelegramUrlWarn = false;
+            state.lastApiFallback = false;
+            state.lastDeliveryStatus = 'api';
+            state.previewChannel = 'text';
+            openModal('confirmModal', document.getElementById('submitBtn'), 'modalDoneBtn');
           }).catch(function () {
-            clearRequestTimeout();
-            restoreSubmitBtn();
-            // Аккуратный fallback без падения и непонятных ошибок: показываем демо-экран с текстом заявки
-            state.lastDeliveryStatus = 'fallback';
-            openModal('confirmModal', submitBtn, 'modalDoneBtn');
+            finishSubmit();
+            completeOrderFallback(niche, submission, orderText, document.getElementById('submitBtn'), true);
           });
         } catch (err) {
-          clearRequestTimeout();
-          restoreSubmitBtn();
-          state.lastDeliveryStatus = 'fallback';
-          openModal('confirmModal', submitBtn, 'modalDoneBtn');
+          finishSubmit();
+          completeOrderFallback(niche, submission, orderText, document.getElementById('submitBtn'), true);
         }
       }
 
+      // Короткий читаемый текст заявки (услуга/товар, сумма, время или адрес, имя/телефон, комментарий)
       function buildOrderShareText(sub) {
         if (!sub) return '';
         const isBooking = sub.mode === 'booking';
         const lines = [
-          sub.orderTypeTitle || 'Новая заявка',
-          'Бизнес: ' + sub.nicheName,
-          (sub.itemSummaryLabel || 'Позиция') + ': ' + sub.itemName + ' (' + sub.itemMeta + ')'
+          (sub.orderTypeTitle || 'Новая заявка') + ' — ' + sub.nicheName,
+          (sub.itemSummaryLabel || 'Позиция') + ': ' + sub.itemName + (sub.itemMeta ? ' (' + sub.itemMeta + ')' : '')
         ];
-        if (isBooking) {
+        if (isBooking && sub.selectorValue) {
           lines.push((sub.selectorLabel || 'Выбор') + ': ' + sub.selectorValue);
-        } else {
-          lines.push('Получение: ' + sub.receiveSummaryText);
+        }
+        lines.push('Сумма: ' + formatPrice(sub.total));
+        if (!isBooking) {
+          if (sub.receiveSummaryText) lines.push('Получение: ' + sub.receiveSummaryText);
           if (sub.receiveMethod === 'delivery' && sub.address) {
             lines.push((sub.addressLabel || 'Адрес') + ': ' + sub.address);
           }
         }
-        if (sub.extraValue && sub.extraLabel) {
-          lines.push(sub.extraLabel + ': ' + sub.extraValue);
+        if (sub.dateLabel || sub.timeSlot) {
+          const dt = [sub.dateLabel, sub.timeSlot].filter(Boolean).join(', ');
+          lines.push((isBooking ? 'Желаемое время: ' : 'Когда: ') + dt);
         }
-        lines.push((isBooking ? 'Желаемое время: ' : 'Когда: ') + sub.dateLabel + ', ' + sub.timeSlot);
-        lines.push('Клиент: ' + sub.name);
-        lines.push('Телефон: ' + sub.phone);
-        lines.push('Итого: ' + formatPrice(sub.total));
-        if (isBooking) {
-          lines.push('Примечание: требуется подтверждение администратора.');
+        if (sub.name) lines.push('Имя: ' + sub.name);
+        if (sub.phone) lines.push('Телефон: ' + sub.phone);
+        if (sub.extraValue) {
+          lines.push((sub.extraLabel || 'Комментарий') + ': ' + sub.extraValue);
         }
-        return lines.join('\n');
+        return stripLoneSurrogates(lines.join('\n'));
+      }
+
+      function syncChannelTabsUI() {
+        document.querySelectorAll('#confirmChannelTabs [data-channel]').forEach(function (b) {
+          b.setAttribute('aria-selected', b.dataset.channel === state.previewChannel ? 'true' : 'false');
+        });
       }
 
       function updateConfirmModalCopy() {
@@ -5238,37 +5739,79 @@
         const titleEl = document.getElementById('confirmModalTitle');
         const bannerEl = document.getElementById('confirmStatusBanner');
         const subtitleEl = document.getElementById('confirmModalSubtitle');
+        const tabsEl = document.getElementById('confirmChannelTabs');
+        const openTgBtn = document.getElementById('modalOpenTgBtn');
+        const copyBtn = document.getElementById('modalCopyOrderBtn');
+        const doneBtn = document.getElementById('modalDoneBtn');
         if (!sub || !titleEl || !bannerEl || !subtitleEl) return;
 
-        const isBooking = sub.mode === 'booking';
-        const status = state.lastDeliveryStatus || 'demo';
+        const safeTg = sanitizeOwnerTg(sub.ownerTg);
+        const orderText = buildOrderShareText(sub);
+        const hasValidText = Boolean(orderText.trim());
+        const isApiSent = state.lastDeliveryStatus === 'api';
+        const isTgTooLong = state.lastDeliveryStatus === 'telegram-too-long';
+        const isTgMode = state.lastDeliveryStatus === 'telegram' && Boolean(safeTg) && Boolean(state.lastTelegramUrl);
 
-        bannerEl.classList.remove('is-sent', 'is-fallback');
-        if (status === 'sent') {
+        if (tabsEl) tabsEl.hidden = state.clientMode;
+        syncChannelTabsUI();
+
+        if (copyBtn) copyBtn.disabled = !hasValidText;
+        bannerEl.classList.remove('is-sent', 'is-warn', 'is-fallback');
+        if (doneBtn) doneBtn.className = 'btn-secondary';
+
+        if (isApiSent) {
           titleEl.textContent = 'Заявка отправлена';
           bannerEl.classList.add('is-sent');
-          bannerEl.textContent = isBooking
-            ? 'Заявка передана администратору.'
-            : 'Заявка передана менеджеру.';
+          bannerEl.textContent = 'Заявка успешно передана владельцу бизнеса. Скоро с вами свяжутся для подтверждения.';
           bannerEl.hidden = false;
-          subtitleEl.textContent = isBooking
-            ? 'Вы выбрали желаемое время — заявка ушла администратору, и он подтвердит запись. Ниже — копия заявки:'
-            : 'Мы получили заказ и скоро свяжемся с вами для подтверждения деталей. Ниже — копия заказа:';
-        } else if (status === 'fallback') {
-          titleEl.textContent = 'Демо-режим: заявка сформирована';
+          subtitleEl.textContent = 'Копия текста вашей заявки:';
+          if (openTgBtn) { openTgBtn.hidden = true; openTgBtn.removeAttribute('href'); }
+          if (copyBtn) copyBtn.className = 'btn-secondary';
+          if (doneBtn) doneBtn.className = 'btn-primary';
+        } else if (isTgTooLong) {
+          titleEl.textContent = 'Ссылка для Telegram слишком длинная';
           bannerEl.classList.add('is-fallback');
-          bannerEl.textContent = 'Сервер временно недоступен, поэтому заявка сформирована локально. Скопируйте текст ниже, чтобы ничего не потерялось.';
+          const lenText = state.lastTelegramUrlLength > 0
+            ? ' (' + formatCount(state.lastTelegramUrlLength) + ' симв. при безопасном лимите ' + formatCount(URL_SAFE_LIMIT) + ')'
+            : '';
+          bannerEl.textContent = (state.lastApiFallback ? 'Сервер недоступен, а итоговая ' : 'Итоговая ') +
+            'ссылка для Telegram' + lenText + ' превышает безопасный лимит из-за кириллицы/спецсимволов. Мы не открываем обрезанную ссылку — скопируйте текст заявки вручную' +
+            (safeTg ? ' для чата @' + safeTg : '') + '.';
           bannerEl.hidden = false;
-          subtitleEl.textContent = isBooking
-            ? 'Вы выбрали желаемое время — заявка уйдёт администратору, и он подтвердит запись. Ниже можно скопировать текст и посмотреть, что прилетит владельцу:'
-            : 'Ниже можно скопировать текст заказа и посмотреть, как заявка прилетит владельцу:';
+          subtitleEl.textContent = 'Полный текст заявки (можно вставить в Telegram, ВК или любой чат):';
+          if (openTgBtn) { openTgBtn.hidden = true; openTgBtn.removeAttribute('href'); }
+          if (copyBtn) copyBtn.className = 'btn-primary';
+        } else if (isTgMode) {
+          titleEl.textContent = 'Чат Telegram с заявкой';
+          if (state.lastApiFallback) {
+            bannerEl.classList.add('is-fallback');
+            bannerEl.textContent = 'Сервер временно недоступен — подготовили переход в чат с @' + safeTg + '. Если переход не выполнился автоматически, нажмите кнопку ниже.';
+          } else if (state.lastTelegramUrlWarn) {
+            bannerEl.classList.add('is-warn');
+            bannerEl.textContent = 'Открываем чат с @' + safeTg + '. Внимание: закодированная ссылка длинная (' + formatCount(state.lastTelegramUrlLength) + ' / ' + formatCount(URL_SAFE_LIMIT) + ' симв.) — если Telegram обрежет текст, скопируйте заявку ниже.';
+          } else {
+            bannerEl.classList.add('is-sent');
+            bannerEl.textContent = 'Открываем чат с @' + safeTg + '. Если переход не выполнился автоматически, нажмите «Открыть чат в Telegram» ниже.';
+          }
+          bannerEl.hidden = false;
+          subtitleEl.textContent = 'Готовый текст заявки — нажмите отправить в чате или скопируйте для ВК:';
+          if (openTgBtn) {
+            openTgBtn.setAttribute('href', state.lastTelegramUrl);
+            openTgBtn.hidden = false;
+          }
+          if (copyBtn) copyBtn.className = 'btn-secondary';
         } else {
-          titleEl.textContent = 'Демо-режим: заявка сформирована';
-          bannerEl.textContent = 'Данные никуда не отправлены — заявка собрана только в этом окне.';
+          titleEl.textContent = state.clientMode ? 'Готовая заявка' : 'Демо-режим: заявка сформирована';
+          if (state.lastApiFallback) {
+            bannerEl.classList.add('is-fallback');
+            bannerEl.textContent = 'Сервер временно недоступен — заявка не отправлена автоматически. Скопируйте готовый текст заявки ниже.';
+          } else {
+            bannerEl.textContent = 'Telegram-ник владельца не задан — данные никуда не отправляются. Скопируйте готовый текст заявки ниже.';
+          }
           bannerEl.hidden = false;
-          subtitleEl.textContent = isBooking
-            ? 'Вы выбрали желаемое время — заявка уйдёт администратору, и он подтвердит запись. Ниже — текст заявки и вид уведомления владельцу:'
-            : 'Ниже — текст заказа и вид уведомления, которое прилетит владельцу в Telegram или ВКонтакте:';
+          subtitleEl.textContent = 'Готовый текст заявки (можно вставить в ВК или любой чат):';
+          if (openTgBtn) { openTgBtn.hidden = true; openTgBtn.removeAttribute('href'); }
+          if (copyBtn) copyBtn.className = 'btn-primary';
         }
       }
 
@@ -5286,7 +5829,7 @@
             '<div class="msg-head">' +
               '<div class="msg-sender">' +
                 '<span class="msg-avatar is-text" aria-hidden="true">' + ICONS.channelText + '</span>' +
-                '<div><div class="msg-title">Текст заявки</div><div class="msg-sub">Готово для копирования</div></div>' +
+                '<div><div class="msg-title">Текст заявки</div><div class="msg-sub">Готово для отправки или копирования</div></div>' +
               '</div>' +
               '<span class="msg-time tabular">' + escapeHtml(sub.timestamp) + '</span>' +
             '</div>' +
@@ -5306,7 +5849,7 @@
           rows += '<div class="msg-line"><span class="msg-key">' + escapeHtml(sub.selectorLabel) + '</span><span class="msg-val">' + escapeHtml(sub.selectorValue) + '</span></div>';
         } else {
           rows += '<div class="msg-line"><span class="msg-key">Получение</span><span class="msg-val">' + escapeHtml(sub.receiveSummaryText) + '</span></div>';
-          if (sub.receiveMethod === 'delivery') {
+          if (sub.receiveMethod === 'delivery' && sub.address) {
             rows += '<div class="msg-line"><span class="msg-key">' + escapeHtml(sub.addressLabel) + '</span><span class="msg-val">' + escapeHtml(sub.address) + '</span></div>';
           }
         }
@@ -5316,8 +5859,8 @@
 
         rows +=
           '<div class="msg-line"><span class="msg-key">' + (isBooking ? 'Желаемое время' : 'Когда') + '</span><span class="msg-val tabular">' + escapeHtml(sub.dateLabel + ', ' + sub.timeSlot) + '</span></div>' +
-          '<div class="msg-line"><span class="msg-key">Клиент</span><span class="msg-val">' + escapeHtml(sub.name) + '</span></div>' +
-          '<div class="msg-line"><span class="msg-key">Телефон</span><span class="msg-val tabular">' + escapeHtml(sub.phone) + '</span></div>';
+          (sub.name ? '<div class="msg-line"><span class="msg-key">Имя</span><span class="msg-val">' + escapeHtml(sub.name) + '</span></div>' : '') +
+          (sub.phone ? '<div class="msg-line"><span class="msg-key">Телефон</span><span class="msg-val tabular">' + escapeHtml(sub.phone) + '</span></div>' : '');
 
         const confirmFoot = isBooking
           ? '<p class="msg-confirm-note">Требуется подтверждение времени администратором.</p>'
@@ -5333,7 +5876,7 @@
           '</div>' +
           '<div class="msg-order-type">' + escapeHtml(sub.orderTypeTitle) + '</div>' +
           rows +
-          '<div class="msg-total"><span>Итого</span><span class="tabular">' + formatPrice(sub.total) + '</span></div>' +
+          '<div class="msg-total"><span>Сумма</span><span class="tabular">' + formatPrice(sub.total) + '</span></div>' +
           confirmFoot;
       }
 
@@ -5344,6 +5887,7 @@
 
       function pushModalHistory(modalId) {
         try {
+          if (urlSyncTimer) syncUrlWithCurrentNiche(true);
           const nextDepth = state.historyModalDepth + 1;
           window.history.pushState(Object.assign({}, window.history.state || {}, { showcaseModalDepth: nextDepth, showcaseModalId: modalId }), '', window.location.href);
           state.historyModalDepth = nextDepth;
@@ -5353,6 +5897,7 @@
 
       function replaceModalHistory(modalId) {
         try {
+          if (urlSyncTimer) syncUrlWithCurrentNiche(true);
           window.history.replaceState(Object.assign({}, window.history.state || {}, { showcaseModalDepth: state.historyModalDepth, showcaseModalId: modalId }), '', window.location.href);
         } catch (err) {}
       }
@@ -5388,8 +5933,10 @@
         if (state.modalFocusTimer) { clearTimeout(state.modalFocusTimer); state.modalFocusTimer = null; }
 
         let replacingModal = false;
+        const canStackOverActive = modalId === 'copyFallbackModal' ||
+          (isDockedTryOn(state.activeModalId) && (modalId === 'nichePickerModal' || modalId === 'itemPickerModal'));
         if (state.activeModalId && state.activeModalId !== modalId) {
-          if (modalId === 'copyFallbackModal') {
+          if (canStackOverActive) {
             const parentModal = document.getElementById(state.activeModalId);
             if (parentModal) { parentModal.inert = true; parentModal.setAttribute('inert', ''); }
             state.modalStack.push({ id: state.activeModalId, returnFocusEl: state.modalReturnFocusEl });
@@ -5429,7 +5976,7 @@
           if (focused || state.activeModalId !== modalId) return;
           focused = true;
           const target = (initialFocusId && document.getElementById(initialFocusId)) || getFocusableIn(modal)[0];
-          if (target && typeof target.focus === 'function') {
+          if (target && !target.hidden && typeof target.focus === 'function') {
             try { target.focus({ preventScroll: true }); } catch (err) { target.focus(); }
             if (modalId === 'copyFallbackModal' && target.id === 'copyFallbackInput' && typeof target.select === 'function') {
               try { target.select(); } catch (err) {}
@@ -5471,21 +6018,53 @@
         }
         setTriggerExpanded(modalId, false);
 
-        if (!skipHistoryPop && state.historyModalDepth > 0 && !state.closingFromPopstate) {
+        const shouldSyncUrlOnClose = modalId === 'ownerTryOnModal';
+        const willPopHistory = !skipHistoryPop && state.historyModalDepth > 0 && !state.closingFromPopstate;
+
+        if (willPopHistory) {
+          if (shouldSyncUrlOnClose) scheduleUrlSyncAfterPop();
           state.historyModalDepth -= 1;
           state.pendingHistoryBackCount += 1;
-          try { window.history.back(); } catch (err) { state.pendingHistoryBackCount = Math.max(0, state.pendingHistoryBackCount - 1); }
+          try {
+            window.history.back();
+          } catch (err) {
+            state.pendingHistoryBackCount = Math.max(0, state.pendingHistoryBackCount - 1);
+            if (shouldSyncUrlOnClose) {
+              state.pendingUrlSyncAfterPop = false;
+              clearPendingUrlSyncTimer();
+              syncUrlWithCurrentNiche(true);
+            }
+          }
+        } else if (shouldSyncUrlOnClose && (state.closingFromPopstate || !skipHistoryPop)) {
+          state.pendingUrlSyncAfterPop = false;
+          clearPendingUrlSyncTimer();
+          syncUrlWithCurrentNiche(true);
         }
 
         if (state.modalStack.length > 0) {
           const parent = state.modalStack.pop();
           const parentModal = document.getElementById(parent.id);
-          if (parentModal) { parentModal.inert = false; parentModal.removeAttribute('inert'); }
+          const parentDocked = isDockedTryOn(parent.id);
+          if (parentModal) {
+            parentModal.inert = false;
+            parentModal.removeAttribute('inert');
+            parentModal.setAttribute('aria-modal', parentDocked ? 'false' : 'true');
+          }
           state.activeModalId = parent.id;
           state.modalReturnFocusEl = parent.returnFocusEl;
-          setBackgroundInert(!isDockedTryOn(parent.id));
-          if (restoreFocus !== false && returnFocusEl && document.body.contains(returnFocusEl) && typeof returnFocusEl.focus === 'function') {
+          setBackgroundInert(!parentDocked);
+          const canRestoreFocus = restoreFocus !== false &&
+            returnFocusEl &&
+            document.body.contains(returnFocusEl) &&
+            typeof returnFocusEl.focus === 'function' &&
+            (parentDocked || (parentModal && parentModal.contains(returnFocusEl)));
+          if (canRestoreFocus) {
             try { returnFocusEl.focus({ preventScroll: true }); } catch (err) { returnFocusEl.focus(); }
+          } else if (restoreFocus !== false && !parentDocked && parentModal) {
+            const fallbackTarget = getFocusableIn(parentModal)[0];
+            if (fallbackTarget && typeof fallbackTarget.focus === 'function') {
+              try { fallbackTarget.focus({ preventScroll: true }); } catch (err) { fallbackTarget.focus(); }
+            }
           }
           return;
         }
@@ -5581,12 +6160,10 @@
           btn.addEventListener('click', function () { switchTab(btn.dataset.tab); });
         });
 
-        document.querySelectorAll('#confirmModal [data-channel]').forEach(function (btn) {
+        document.querySelectorAll('#confirmChannelTabs [data-channel]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.previewChannel = btn.dataset.channel;
-            document.querySelectorAll('#confirmModal [data-channel]').forEach(function (b) {
-              b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
-            });
+            syncChannelTabsUI();
             renderMessagePreview();
           });
         });
@@ -5594,9 +6171,13 @@
         const modalCopyOrderBtn = document.getElementById('modalCopyOrderBtn');
         if (modalCopyOrderBtn) {
           modalCopyOrderBtn.addEventListener('click', function () {
-            const text = buildOrderShareText(state.lastSubmission);
-            if (!text) return;
-            copyToClipboard(text, 'Текст заявки скопирован', modalCopyOrderBtn);
+            const sub = state.lastSubmission;
+            const text = buildOrderShareText(sub);
+            if (!sub || !text.trim()) {
+              showToast('Нет корректной заявки для копирования');
+              return;
+            }
+            copyToClipboard(text, COPY_ORDER_TOAST, modalCopyOrderBtn);
           });
         }
 
@@ -5627,11 +6208,20 @@
         document.getElementById('appShell').addEventListener('keydown', handleGroupArrows);
 
         const syncTryOnLayout = function () {
-          if (state.activeModalId !== 'ownerTryOnModal') return;
           const modal = document.getElementById('ownerTryOnModal');
           const docked = isDockedTryOn('ownerTryOnModal');
-          if (modal) modal.setAttribute('aria-modal', docked ? 'false' : 'true');
-          setBackgroundInert(!docked);
+          if (state.activeModalId === 'ownerTryOnModal') {
+            if (modal) modal.setAttribute('aria-modal', docked ? 'false' : 'true');
+            setBackgroundInert(!docked);
+            if (!docked && modal && !modal.contains(document.activeElement)) {
+              const focusTarget = document.getElementById('tryOnCloseBtn') || getFocusableIn(modal)[0];
+              if (focusTarget && typeof focusTarget.focus === 'function') {
+                try { focusTarget.focus({ preventScroll: true }); } catch (err) { focusTarget.focus(); }
+              }
+            }
+          } else if (modal && state.modalStack.some(function (entry) { return entry.id === 'ownerTryOnModal'; })) {
+            modal.setAttribute('aria-modal', docked ? 'false' : 'true');
+          }
         };
         if (typeof TRYON_DESKTOP_MQ.addEventListener === 'function') TRYON_DESKTOP_MQ.addEventListener('change', syncTryOnLayout);
         else if (typeof TRYON_DESKTOP_MQ.addListener === 'function') TRYON_DESKTOP_MQ.addListener(syncTryOnLayout);
@@ -5640,24 +6230,32 @@
           if (state.pendingHistoryBackCount > 0) {
             state.pendingHistoryBackCount -= 1;
             if (state.pendingUrlSyncAfterPop) {
-              state.pendingUrlSyncAfterPop = false;
-              if (state.pendingUrlSyncTimer) { clearTimeout(state.pendingUrlSyncTimer); state.pendingUrlSyncTimer = null; }
               syncUrlWithCurrentNiche(true);
+              if (state.pendingHistoryBackCount === 0) {
+                state.pendingUrlSyncAfterPop = false;
+                clearPendingUrlSyncTimer();
+              }
             }
             return;
           }
-          state.historyModalDepth = (event.state && typeof event.state.showcaseModalDepth === 'number')
-            ? event.state.showcaseModalDepth
+          const targetDepth = (event.state && typeof event.state.showcaseModalDepth === 'number')
+            ? Math.max(0, event.state.showcaseModalDepth)
             : 0;
+          state.historyModalDepth = targetDepth;
           if (state.activeModalId) {
             state.closingFromPopstate = true;
-            closeActiveModal(true, true);
-            state.closingFromPopstate = false;
+            try {
+              while (state.activeModalId && (state.modalStack.length + 1) > targetDepth) {
+                closeActiveModal(state.modalStack.length <= targetDepth, true);
+              }
+            } finally {
+              state.closingFromPopstate = false;
+            }
           }
         });
 
         document.addEventListener('keydown', function (e) {
-          if (!state.activeModalId) return;
+          if (!state.activeModalId || e.isComposing || e.keyCode === 229) return;
           const modal = document.getElementById(state.activeModalId);
           if (!modal) return;
           if (e.key === 'Escape') { e.preventDefault(); closeActiveModal(true); return; }
@@ -5676,19 +6274,60 @@
           }
         });
 
-        setInterval(function () {
+        let availabilityTimer = null;
+        const refreshLiveAvailability = function () {
           const niche = getCurrentNiche();
           updateStatusHeader(niche);
-          if (state.activeTab === 'form' && !state.activeModalId) {
+          if (state.activeTab === 'form' && (!state.activeModalId || isDockedTryOn(state.activeModalId))) {
             if (computeAvailabilityState(niche, new Date()).signature !== state.lastAvailSig) {
               refreshDateAndSlotUI(niche);
             }
           }
-        }, 60000);
+        };
+        const startAvailabilityTimer = function () {
+          if (availabilityTimer !== null) return;
+          availabilityTimer = window.setInterval(refreshLiveAvailability, 60000);
+        };
+        const stopAvailabilityTimer = function () {
+          if (availabilityTimer !== null) {
+            clearInterval(availabilityTimer);
+            availabilityTimer = null;
+          }
+          if (urlSyncTimer) {
+            clearTimeout(urlSyncTimer);
+            urlSyncTimer = null;
+          }
+          if (state.modalFocusTimer) {
+            clearTimeout(state.modalFocusTimer);
+            state.modalFocusTimer = null;
+          }
+          if (toastTimer) {
+            clearTimeout(toastTimer);
+            toastTimer = null;
+          }
+          clearPendingUrlSyncTimer();
+        };
+        startAvailabilityTimer();
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) {
+            refreshLiveAvailability();
+            startAvailabilityTimer();
+          }
+        });
+        window.addEventListener('pagehide', stopAvailabilityTimer);
+        window.addEventListener('pageshow', function (event) {
+          if (state.pendingUrlSyncAfterPop) {
+            state.pendingUrlSyncAfterPop = false;
+            syncUrlWithCurrentNiche(true);
+          }
+          if (event.persisted) refreshLiveAvailability();
+          startAvailabilityTimer();
+        });
 
         render(false);
 
         if (state.openEditOnLoad && !state.clientMode) {
+          state.openEditOnLoad = false;
           openModal('ownerTryOnModal', null, 'tryOnCloseBtn');
         }
       }
