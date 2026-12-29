@@ -4343,6 +4343,41 @@
           );
         }).join('');
 
+        // Дополнительные контакты менеджера по вопросам цены, оформления и покупки
+        const managerChannelsHtml = [
+          {
+            key: 'telegram',
+            buttonLabel: 'Написать в Telegram',
+            handle: '@arkovbog',
+            url: 'https://t.me/arkovbog',
+            copyValue: '@arkovbog',
+            copyToast: 'Ник Telegram менеджера скопирован',
+            icon: 'channelTelegram'
+          },
+          {
+            key: 'vk',
+            buttonLabel: 'Написать во ВКонтакте',
+            handle: 'vk.com/arkovbog',
+            url: 'https://vk.com/arkovbog',
+            copyValue: 'https://vk.com/arkovbog',
+            copyToast: 'Ссылка ВКонтакте менеджера скопирована',
+            icon: 'channelVk'
+          }
+        ].map(function (ch) {
+          return (
+            '<div class="channel-row">' +
+              '<a class="channel-link" href="' + escapeHtml(ch.url) + '" target="_blank" rel="noopener noreferrer">' +
+                '<span class="channel-badge is-' + escapeHtml(ch.key) + '" aria-hidden="true">' + (ICONS[ch.icon] || '') + '</span>' +
+                '<span class="channel-meta">' +
+                  '<span class="channel-name">' + escapeHtml(ch.buttonLabel) + '</span>' +
+                  '<span class="channel-handle">' + escapeHtml(ch.handle) + '</span>' +
+                '</span>' +
+              '</a>' +
+              '<button type="button" class="info-action" data-copy-channel="' + escapeHtml(ch.copyValue) + '" data-copy-toast="' + escapeHtml(ch.copyToast) + '">Копировать</button>' +
+            '</div>'
+          );
+        }).join('');
+
         const ctaActionsHtml = OWNER_CONTACT.channels.map(function (ch) {
           const shortName = ch.key === 'vk' ? 'VK' : ch.name;
           const copyText = ch.copyValue || ch.handle;
@@ -4375,6 +4410,10 @@
           '<div class="owner-channels">' +
             channelsHtml +
             '<a class="btn-secondary" href="https://utkinnkrut.github.io/demo-/portfolio" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Моё портфолио и другие проекты</a>' +
+          '</div>' +
+          '<div class="section-head"><h2 class="section-title">По вопросам цены, оформления и покупки</h2></div>' +
+          '<div class="owner-channels">' +
+            managerChannelsHtml +
           '</div>' +
           '<div class="section-head"><h2 class="section-title">Что мы делаем</h2></div>' +
           '<div class="owner-points">' +
