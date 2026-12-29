@@ -1565,7 +1565,7 @@
               { q: 'Можно ли остаться рядом во время стрижки?', a: 'Привыкшие питомцы спокойнее без хозяина, но если малыш впервые — можно подождать в зоне отдыха.' },
               { q: 'Какой косметикой пользуетесь?', a: 'Гипоаллергенные профессиональные шампуни и бальзамы без резких отдушек.' },
               { q: 'С какого возраста можно привести щенка?', a: 'Через 2 недели после второй прививки, начинаем с короткого знакомства.' },
-              { q: 'Нужна ли доплата за колтуны?', a: 'Разбор небольших колтунов включён, при сложных случаях мастер предупредит до начала.' }
+              { q: 'Нужна ли доплата за колтуны?', a: 'Разбор небольших колтунов вклюён, при сложных случаях мастер предупредит до начала.' }
             ]
           }
         },
@@ -4344,9 +4344,10 @@
         }).join('');
 
         // Дополнительные контакты менеджера по вопросам цены, оформления и покупки
-        const managerChannelsHtml = [
+        const managerChannels = [
           {
             key: 'telegram',
+            shortName: 'Telegram',
             buttonLabel: 'Написать в Telegram',
             handle: '@arkovbog',
             url: 'https://t.me/arkovbog',
@@ -4356,6 +4357,7 @@
           },
           {
             key: 'vk',
+            shortName: 'VK',
             buttonLabel: 'Написать во ВКонтакте',
             handle: 'vk.com/arkovbog',
             url: 'https://vk.com/arkovbog',
@@ -4363,7 +4365,9 @@
             copyToast: 'Ссылка ВКонтакте менеджера скопирована',
             icon: 'channelVk'
           }
-        ].map(function (ch) {
+        ];
+
+        const managerChannelsHtml = managerChannels.map(function (ch) {
           return (
             '<div class="channel-row">' +
               '<a class="channel-link" href="' + escapeHtml(ch.url) + '" target="_blank" rel="noopener noreferrer">' +
@@ -4378,22 +4382,11 @@
           );
         }).join('');
 
-        const ctaActionsHtml = OWNER_CONTACT.channels.map(function (ch) {
-          const shortName = ch.key === 'vk' ? 'VK' : ch.name;
-          const copyText = ch.copyValue || ch.handle;
-          const copyToast = ch.copyToast || 'Контакт скопирован';
-          if (ch.copyOnly || !ch.url) {
-            return (
-              '<button type="button" class="owner-cta-btn" data-copy-channel="' + escapeHtml(copyText) + '" data-copy-toast="' + escapeHtml(copyToast) + '">' +
-                '<span aria-hidden="true">' + (ICONS[ch.icon] || '') + '</span>' +
-                '<span>' + escapeHtml(shortName) + '</span>' +
-              '</button>'
-            );
-          }
+        const ctaActionsHtml = managerChannels.map(function (ch) {
           return (
             '<a class="owner-cta-btn" href="' + escapeHtml(ch.url) + '" target="_blank" rel="noopener noreferrer">' +
               '<span aria-hidden="true">' + (ICONS[ch.icon] || '') + '</span>' +
-              '<span>' + escapeHtml(shortName) + '</span>' +
+              '<span>' + escapeHtml(ch.shortName) + '</span>' +
             '</a>'
           );
         }).join('');
@@ -4402,7 +4395,7 @@
           '<div class="section-head"><h2 class="section-title">Для владельцев бизнеса</h2></div>' +
           '<div class="owner-hero">' +
             '<h3 class="owner-title">Запустите такую же витрину под свой бизнес</h3>' +
-            '<p class="owner-text">Базовый запуск такого мини-приложения или веб-витрины — от 500 ₽ (базовая сборка по готовому шаблону без интеграций), срок 1–2 дня. Остальные форматы — по запросу.</p>' +
+            '<p class="owner-text">Базовый запуск по готовому шаблону под ваш прайс и цвета (1–2 дня) — стоимость уточняйте у менеджера.</p>' +
             '<p class="owner-note">Демо показывает интерфейс и механику заявки. Подключение уведомлений, формы согласия и выбор канала хранения заявок обсуждаются под задачу.</p>' +
             '<button type="button" class="btn-primary owner-tryon-btn" id="openTryOnBtn">Примерить под свой бизнес</button>' +
           '</div>' +
@@ -4411,20 +4404,26 @@
             channelsHtml +
             '<a class="btn-secondary" href="https://utkinnkrut.github.io/demo-/portfolio" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Моё портфолио и другие проекты</a>' +
           '</div>' +
-          '<div class="section-head"><h2 class="section-title">По вопросам цены, оформления и покупки</h2></div>' +
+          '<div class="section-head"><h2 class="section-title">Расчёт точной стоимости и запуск — пишите менеджеру</h2></div>' +
           '<div class="owner-channels">' +
             managerChannelsHtml +
           '</div>' +
           '<div class="section-head"><h2 class="section-title">Что мы делаем</h2></div>' +
-          '<div class="owner-points">' +
-            '<div class="owner-point"><div class="owner-point-title">Мини-приложения и веб-витрины</div><div class="owner-point-desc">Готовая витрина для записи или заказов прямо в телефоне и мессенджерах: каталог услуг/товаров с фото и ценами, корзина или запись на время, ваши цвета и контакты, уведомления о заявках. Базовый запуск — от 500 ₽ (базовая сборка по готовому шаблону без интеграций), срок 1–2 дня.</div></div>' +
+          '<div class="owner-points" style="margin-bottom: 20px;">' +
+            '<div class="owner-point"><div class="owner-point-title">Мини-приложения и веб-витрины</div><div class="owner-point-desc">Готовая витрина для записи или заказов прямо в телефоне и мессенджерах: каталог услуг/товаров с фото и ценами, корзина или запись на время, ваши цвета и контакты, уведомления о заявках. Базовый запуск по готовому шаблону — срок 1–2 дня, стоимость уточняйте у менеджера.</div></div>' +
             '<div class="owner-point"><div class="owner-point-title">Боты под конкретный сервис</div><div class="owner-point-desc">Telegram, VK, MAX — приём заявок 24/7, онлайн-запись, каталоги с кнопками, рассылки, напоминания клиентам и пересылка заказов вам или в таблицу. Можно связать с вашей мини-витриной.</div></div>' +
             '<div class="owner-point"><div class="owner-point-title">Боты с ИИ</div><div class="owner-point-desc">Умные консультанты под ваш бизнес: отвечают на частые вопросы по прайсу и графику, помогают выбрать услугу или товар, собирают контакты и передают горячие заявки менеджеру.</div></div>' +
             '<div class="owner-point"><div class="owner-point-title">Мобильные приложения под ключ</div><div class="owner-point-desc">Нативные приложения (например, на Android) под нестандартные задачи: личный кабинет, бонусы, заказы, интеграции и работа с оборудованием. Сроки и цена — по запросу.</div></div>' +
           '</div>' +
+          '<div class="section-head"><h2 class="section-title">Форматы запуска</h2></div>' +
+          '<div class="owner-points">' +
+            '<div class="owner-point"><div class="owner-point-title">Базовый запуск</div><div class="owner-point-desc">Базовый запуск по готовому шаблону под ваш прайс и цвета (1–2 дня) — стоимость уточняйте у менеджера.</div></div>' +
+            '<div class="owner-point"><div class="owner-point-title">Интеграция с мессенджерами</div><div class="owner-point-desc">Подключение автоматической пересылки заявок в Telegram, ВК или MAX — стоимость уточняйте у менеджера.</div></div>' +
+            '<div class="owner-point"><div class="owner-point-title">Индивидуальная доработка</div><div class="owner-point-desc">Индивидуальная доработка под задачи вашего бизнеса — рассчитывается индивидуально, стоимость уточняйте у менеджера.</div></div>' +
+          '</div>' +
           '<div class="owner-cta-card">' +
-            '<p class="owner-cta-text">Остальные подробности, живые примеры, варианты интеграций и точный расчёт под вашу задачу — пишите в личку. Обсудим, что лучше подойдёт именно вам.</p>' +
-            '<div class="owner-cta-actions">' + ctaActionsHtml + '</div>' +
+            '<p class="owner-cta-text">По расчёту точной стоимости, вариантам интеграций и запуску витрины под ваш бизнес — пишите менеджеру. Обсудим, что лучше подойдёт именно вам.</p>' +
+            '<div class="owner-cta-actions" style="grid-template-columns: repeat(2, 1fr);">' + ctaActionsHtml + '</div>' +
           '</div>'
         );
       }
