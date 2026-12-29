@@ -6,7 +6,7 @@
   <meta name="description" content="notgleck: мини-приложения, веб-витрины и боты для Telegram, ВКонтакте и MAX для малого бизнеса.">
   <meta name="color-scheme" content="dark light">
   <title>notgleck: мини-приложения, витрины и боты</title>
- 
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,38 +40,38 @@
       if (!reduceMotion && 'IntersectionObserver' in window) {
         document.documentElement.classList.add('js-reveal');
       }
-
-            try {
-        var c = document.createElement('canvas');
-        c.width = 64;
-        c.height = 64;
-        var ctx = c.getContext('2d');
-        if (ctx) {
-          ctx.fillStyle = '#0C110F';
-          ctx.beginPath();
-          ctx.roundRect(0, 0, 64, 64, 16);
-          ctx.fill();
-          ctx.strokeStyle = '#38C78A';
-          ctx.lineWidth = 5;
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          ctx.beginPath();
-          ctx.moveTo(23, 21);
-          ctx.lineTo(13, 32);
-          ctx.lineTo(23, 43);
-          ctx.moveTo(41, 21);
-          ctx.lineTo(51, 32);
-          ctx.lineTo(41, 43);
-          ctx.moveTo(35, 18);
-          ctx.lineTo(29, 46);
-          ctx.stroke();
-          var link = document.createElement('link');
-          link.rel = 'icon';
-          link.type = 'image/png';
-          link.href = c.toDataURL('image/png');
-          document.head.appendChild(link);
-        }
-      } catch (e) {}
+      
+    try {
+      var c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      var ctx = c.getContext('2d');
+      if (ctx) {
+        ctx.fillStyle = '#0C110F';
+        ctx.beginPath();
+        ctx.roundRect(0, 0, 64, 64, 16);
+        ctx.fill();
+        ctx.strokeStyle = '#38C78A';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(23, 21);
+        ctx.lineTo(13, 32);
+        ctx.lineTo(23, 43);
+        ctx.moveTo(41, 21);
+        ctx.lineTo(51, 32);
+        ctx.lineTo(41, 43);
+        ctx.moveTo(35, 18);
+        ctx.lineTo(29, 46);
+        ctx.stroke();
+        var link = document.createElement('link');
+        link.rel = 'icon';
+        link.type = 'image/png';
+        link.href = c.toDataURL('image/png');
+        document.head.appendChild(link);
+      }
+    } catch (e) {}
 
     })();
   </script>
@@ -539,7 +539,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       gap: clamp(2rem, 4.5vw, 3.5rem);
-      align-items: start;
+      align-items: center;
       padding: clamp(20px, 3.8vw, 40px);
       border-radius: var(--radius-lg);
       background-color: var(--surface);
@@ -1227,59 +1227,76 @@
       color: var(--text);
     }
 
-    .calc-check-price {
-      font-size: var(--text-body);
+    .calc-check-status {
+      display: none;
+      font-size: var(--text-sm);
       font-weight: 600;
-      color: var(--muted);
+      color: var(--accent-text);
       white-space: nowrap;
       flex-shrink: 0;
-      transition: color var(--dur) var(--ease-out);
     }
 
-    .calc-check-row:has(.calc-check-input:checked) .calc-check-price {
-      color: var(--accent-text);
+    .calc-check-row.is-checked .calc-check-status,
+    .calc-check-row:has(.calc-check-input:checked) .calc-check-status {
+      display: inline;
     }
 
-    /* Итоги расчёта и кнопка копирования */
+    /* Итоги конфигурации и переход к менеджеру */
     .calc-summary {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
-      justify-content: space-between;
       gap: 20px 28px;
-      flex-wrap: wrap;
       padding-top: 4px;
     }
 
     .calc-totals {
       display: flex;
-      align-items: baseline;
-      gap: 16px 36px;
-      flex-wrap: wrap;
-    }
-
-    .calc-metric {
-      display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 8px;
+      min-width: 0;
     }
 
-    .calc-metric-label {
+    .calc-selection-line {
       font-size: var(--text-sm);
-      color: var(--muted);
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--accent-text);
+      transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
     }
 
-    .calc-metric-value {
+    .calc-selection-line.is-updated {
+      opacity: 0.45;
+      transform: translateY(-2px);
+    }
+
+    .calc-special-title {
       font-size: var(--text-heading);
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text);
-      line-height: 1.2;
-      transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+      line-height: 1.25;
+      max-width: 40ch;
     }
 
-    .calc-metric-value.is-updated {
-      opacity: 0.45;
-      transform: translateY(-2px);
+    .calc-special-desc {
+      font-size: var(--text-body);
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .calc-inline-link {
+      color: var(--accent-text);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: opacity var(--dur) var(--ease-out);
+    }
+
+    .calc-inline-link:hover {
+      opacity: 0.8;
     }
 
     .calc-copy-btn {
@@ -1293,11 +1310,9 @@
        10. Контакты (строго 3 канала)
        ========================================================================== */
     .contact-lead {
-      max-width: 60ch;
-      font-size: var(--text-body);
+      max-width: 65ch;
       color: var(--muted);
-      margin-top: -1rem;
-      margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
+      margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
     }
 
     .contact-list {
@@ -1308,99 +1323,97 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px 24px;
       flex-wrap: wrap;
-      padding-block: clamp(18px, 3vw, 24px);
+      gap: 12px 20px;
+      padding-block: clamp(16px, 2.6vw, 22px);
       border-bottom: 1px solid var(--line);
     }
 
     .contact-info {
       display: flex;
       align-items: baseline;
-      gap: 8px 20px;
       flex-wrap: wrap;
+      gap: 6px 24px;
       min-width: 0;
     }
 
     .contact-channel {
-      min-width: 108px;
-      font-size: var(--text-body);
-      font-weight: 600;
-      color: var(--text);
+      min-width: 112px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
     }
 
     .contact-value {
       font-size: var(--text-body);
-      color: var(--muted);
-      word-break: break-word;
+      font-weight: 600;
+      color: var(--text);
+      overflow-wrap: anywhere;
     }
 
     .contact-actions {
       display: flex;
       align-items: center;
-      gap: 16px;
       flex-wrap: wrap;
+      gap: 10px 16px;
     }
 
     .contact-group {
-      margin-top: clamp(2rem, 4.5vw, 2.75rem);
+      margin-top: clamp(2.25rem, 4.5vw, 3rem);
     }
 
     .contact-subtitle {
       font-size: var(--text-body);
       font-weight: 600;
-      line-height: 1.35;
       color: var(--text);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     /* ==========================================================================
-       11. Подвал
+       11. Подвал, тост и диалог ручного копирования
        ========================================================================== */
     .site-footer {
       position: relative;
       z-index: 2;
       background-color: var(--bg);
-      padding-block: 28px 36px;
       border-top: 1px solid var(--line);
+      padding-block: 28px;
+      color: var(--muted);
+      font-size: var(--text-sm);
     }
 
     .footer-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px 24px;
       flex-wrap: wrap;
-      font-size: var(--text-sm);
-      color: var(--muted);
+      gap: 8px 20px;
     }
 
     .footer-brand {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
+      letter-spacing: -0.02em;
     }
 
-    /* ==========================================================================
-       12. Уведомление (тост) и нативный диалог ручного копирования
-       ========================================================================== */
     .toast {
       position: fixed;
       left: 50%;
       bottom: 24px;
       z-index: 90;
+      max-width: min(92vw, 420px);
       padding: 12px 18px;
       border-radius: var(--radius-sm);
-      background-color: var(--surface-alt);
-      border: 1px solid var(--line);
-      color: var(--text);
+      background-color: var(--text);
+      color: var(--bg);
       font-size: var(--text-sm);
-      font-weight: 500;
-      transform: translate(-50%, 16px);
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: center;
       opacity: 0;
       pointer-events: none;
-      max-width: calc(100vw - 32px);
-      text-align: center;
-      transition: transform var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out);
+      transform: translate(-50%, 10px);
+      transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
     }
 
     .toast.is-visible {
@@ -1409,42 +1422,49 @@
     }
 
     .copy-dialog {
-      width: min(440px, calc(100vw - 32px));
+      width: min(92vw, 440px);
       padding: 24px;
+      margin: auto;
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-lg);
       background-color: var(--surface);
       color: var(--text);
+      box-shadow: var(--device-shadow);
     }
 
     .copy-dialog::backdrop {
-      background-color: rgba(6, 9, 8, 0.72);
+      background-color: rgba(6, 9, 8, 0.68);
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
 
     .dialog-title {
       font-size: var(--text-heading);
       font-weight: 600;
-      margin-bottom: 8px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
 
     .dialog-text {
+      margin-top: 10px;
       font-size: var(--text-sm);
+      line-height: 1.5;
       color: var(--muted);
-      margin-bottom: 14px;
     }
 
     .dialog-textarea {
       width: 100%;
       min-height: 112px;
-      padding: 10px 12px;
+      margin-top: 16px;
+      padding: 12px;
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
       background-color: var(--bg);
       color: var(--text);
-      font-family: inherit;
+      font-family: var(--font-sans);
       font-size: var(--text-sm);
-      line-height: 1.5;
+      line-height: 1.45;
       resize: vertical;
     }
 
@@ -1455,7 +1475,7 @@
     }
 
     /* ==========================================================================
-       13. Адаптация (планшеты и узкие экраны 360px)
+       12. Адаптивные перестроения
        ========================================================================== */
     @media (max-width: 900px) {
       .flagship {
@@ -1476,17 +1496,21 @@
         gap: 8px 16px;
       }
 
-      .pricing-name,
       .pricing-desc {
         grid-column: 1 / -1;
+        order: 3;
       }
 
       .pricing-price {
-        text-align: left;
+        grid-column: 2;
+        grid-row: 1;
+        text-align: right;
       }
 
       .pricing-time {
-        text-align: right;
+        grid-column: 1 / -1;
+        order: 4;
+        text-align: left;
       }
     }
 
@@ -1500,6 +1524,15 @@
         align-items: center;
         min-height: 52px;
         gap: 12px;
+      }
+
+      .calc-summary {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+      }
+
+      .calc-copy-btn {
+        width: 100%;
       }
     }
 
@@ -1811,19 +1844,19 @@
           <li class="pricing-row">
             <div class="pricing-name">Мини-приложение или веб-витрина</div>
             <div class="pricing-desc">Базовая сборка по готовому шаблону без интеграций: ваш прайс, цвета, контакты и форма заявки</div>
-            <div class="pricing-price tabular">от 500 ₽</div>
+            <div class="pricing-price tabular">по запросу</div>
             <div class="pricing-time tabular">1–2 дня</div>
           </li>
           <li class="pricing-row">
             <div class="pricing-name">Бот для приёма заявок и записи</div>
             <div class="pricing-desc">Telegram, ВКонтакте или MAX: каталог с кнопками, запись на время и пересылка заказов вам</div>
-            <div class="pricing-price tabular">от 1 500 ₽</div>
+            <div class="pricing-price tabular">по запросу</div>
             <div class="pricing-time tabular">2–4 дня</div>
           </li>
           <li class="pricing-row">
             <div class="pricing-name">Бот с ИИ-консультантом</div>
             <div class="pricing-desc">Отвечает клиентам 24/7 по вашему прайсу и графику, помогает выбрать услугу и собирает контакты</div>
-            <div class="pricing-price tabular">от 2 500 ₽</div>
+            <div class="pricing-price tabular">по запросу</div>
             <div class="pricing-time tabular">3–5 дней</div>
           </li>
           <li class="pricing-row">
@@ -1834,34 +1867,34 @@
           </li>
         </ul>
 
-        <!-- Интерактивный калькулятор стоимости и сроков -->
+        <!-- Интерактивный конфигуратор проекта (без привязки к жёсткому прайсу) -->
         <div class="calculator" id="calculator" aria-labelledby="calc-heading" data-reveal>
-          <h3 class="calc-heading" id="calc-heading">Рассчитать стоимость под вашу задачу</h3>
+          <h3 class="calc-heading" id="calc-heading">Собрать конфигурацию под вашу задачу</h3>
 
           <fieldset>
-            <legend class="calc-group-label">Выберите основу проекта</legend>
+            <legend class="calc-group-label">Выберите тип проекта</legend>
             <div class="calc-segmented">
               <label class="calc-base-option">
                 <input type="radio" class="calc-base-input" name="calcBase" value="showcase" checked>
                 <span class="calc-base-face">
-                  <span class="calc-base-name">Веб-витрина по шаблону</span>
-                  <span class="calc-base-meta tabular">500 ₽, 1 день</span>
+                  <span class="calc-base-name">Мини-приложение / витрина</span>
+                  <span class="calc-base-meta tabular">1–2 дня</span>
                 </span>
               </label>
 
               <label class="calc-base-option">
                 <input type="radio" class="calc-base-input" name="calcBase" value="bot">
                 <span class="calc-base-face">
-                  <span class="calc-base-name">Бот приёма заявок (ТГ / ВК / MAX)</span>
-                  <span class="calc-base-meta tabular">1 500 ₽, 2 дня</span>
+                  <span class="calc-base-name">Бот с приёмом заявок</span>
+                  <span class="calc-base-meta tabular">2–4 дня</span>
                 </span>
               </label>
 
               <label class="calc-base-option">
-                <input type="radio" class="calc-base-input" name="calcBase" value="aibot">
+                <input type="radio" class="calc-base-input" name="calcBase" value="turnkey">
                 <span class="calc-base-face">
-                  <span class="calc-base-name">Бот с ИИ-консультантом</span>
-                  <span class="calc-base-meta tabular">2 500 ₽, 3 дня</span>
+                  <span class="calc-base-name">Под ключ</span>
+                  <span class="calc-base-meta tabular">от 5 дней</span>
                 </span>
               </label>
             </div>
@@ -1882,7 +1915,7 @@
                     <span class="calc-check-name">Заполнение вашего прайса и фото</span>
                   </span>
                 </span>
-                <span class="calc-check-price tabular">+300 ₽</span>
+                <span class="calc-check-status">Выбрано</span>
               </label>
 
               <label class="calc-check-row">
@@ -1897,7 +1930,7 @@
                     <span class="calc-check-name">Подключение отправки заявок в Telegram / ВК / MAX</span>
                   </span>
                 </span>
-                <span class="calc-check-price tabular">+700 ₽</span>
+                <span class="calc-check-status">Выбрано</span>
               </label>
 
               <label class="calc-check-row">
@@ -1912,30 +1945,46 @@
                     <span class="calc-check-name">Админка смены цен через бота</span>
                   </span>
                 </span>
-                <span class="calc-check-price tabular">+1 000 ₽</span>
+                <span class="calc-check-status">Выбрано</span>
+              </label>
+
+              <label class="calc-check-row">
+                <span class="calc-check-left">
+                  <input type="checkbox" class="calc-check-input" data-option="ai">
+                  <span class="calc-checkbox-ui" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span class="calc-check-text">
+                    <span class="calc-check-name">Подключение ИИ-консультанта 24/7</span>
+                  </span>
+                </span>
+                <span class="calc-check-status">Выбрано</span>
               </label>
             </div>
           </div>
 
           <div class="calc-summary">
-            <div class="calc-totals" aria-live="polite" aria-atomic="true">
-              <div class="calc-metric">
-                <span class="calc-metric-label">Итоговая стоимость</span>
-                <span class="calc-metric-value tabular" id="calcTotalPrice">500 ₽</span>
-              </div>
-              <div class="calc-metric">
-                <span class="calc-metric-label">Ориентировочный срок</span>
-                <span class="calc-metric-value tabular" id="calcTotalDays">1 день</span>
-              </div>
+            <div class="calc-totals">
+              <p class="calc-selection-line tabular" id="calcSelectionLine" aria-live="polite" aria-atomic="true">Выбрано: Мини-приложение / витрина (1–2 дня), без доп. опций</p>
+              <p class="calc-special-title">Спец-условия: набиваем портфолио свежими кейсами</p>
+              <p class="calc-special-desc">Сейчас запускаем проекты на индивидуальных лояльных условиях за отзыв — напишите менеджеру <a href="https://t.me/arkovbog" class="calc-inline-link" target="_blank" rel="noopener noreferrer">@arkovbog</a>, чтобы узнать точную стоимость под вашу задачу.</p>
             </div>
 
-            <button type="button" class="btn btn-primary calc-copy-btn" id="calcCopyBtn">
+            <a
+              href="https://t.me/arkovbog"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary calc-copy-btn"
+              id="calcCopyBtn"
+            >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
                 <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
               </svg>
-              <span>Скопировать расчёт для отправки в личку</span>
-            </button>
+              <span>Обсудить с менеджером в Telegram</span>
+            </a>
           </div>
         </div>
       </div>
@@ -2137,110 +2186,30 @@
       'use strict';
 
       /* ======================================================================
-         1. Общие утилиты форматирования и контраста (WCAG AA)
+         1. Общие ссылки и медиа-запросы
          ====================================================================== */
       var root = document.documentElement;
-
-      function formatRubles(amount) {
-        return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
-      }
-
-      function pluralDays(count) {
-        var mod10 = count % 10;
-        var mod100 = count % 100;
-        if (mod10 === 1 && mod100 !== 11) {
-          return count + ' день';
-        }
-        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
-          return count + ' дня';
-        }
-        return count + ' дней';
-      }
-
-      function clearElement(el) {
-        while (el.firstChild) {
-          el.removeChild(el.firstChild);
-        }
-      }
-
-      function createEl(tag, className, text) {
-        var el = document.createElement(tag);
-        if (className) el.className = className;
-        if (typeof text === 'string') el.textContent = text;
-        return el;
-      }
-
-      function hexToRgb(hex) {
-        var clean = String(hex).replace('#', '');
-        var num = parseInt(clean, 16);
-        return {
-          r: (num >> 16) & 255,
-          g: (num >> 8) & 255,
-          b: num & 255
-        };
-      }
-
-      function relativeLuminance(hex) {
-        var rgb = hexToRgb(hex);
-        var channels = [rgb.r, rgb.g, rgb.b].map(function (c) {
-          var s = c / 255;
-          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-        });
-        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
-      }
-
-      function contrastRatio(hexA, hexB) {
-        var l1 = relativeLuminance(hexA);
-        var l2 = relativeLuminance(hexB);
-        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-      }
-
-      function getBestTextColor(bgHex) {
-        var darkInk = '#06140E';
-        var lightInk = '#FFFFFF';
-        var darkRatio = contrastRatio(bgHex, darkInk);
-        var lightRatio = contrastRatio(bgHex, lightInk);
-        return darkRatio >= lightRatio
-          ? { color: darkInk, ratio: darkRatio }
-          : { color: lightInk, ratio: lightRatio };
-      }
-
-      function getAccessibleTextOnSurface(accentHex, surfaceHex) {
-        if (contrastRatio(accentHex, surfaceHex) >= 4.5) {
-          return accentHex;
-        }
-        var rgb = hexToRgb(accentHex);
-        var isDarkSurface = relativeLuminance(surfaceHex) < 0.5;
-        var target = isDarkSurface ? 255 : 15;
-        for (var step = 1; step <= 10; step++) {
-          var factor = step * 0.09;
-          var r = Math.round(rgb.r + (target - rgb.r) * factor);
-          var g = Math.round(rgb.g + (target - rgb.g) * factor);
-          var b = Math.round(rgb.b + (target - rgb.b) * factor);
-          var candidate = '#' + [r, g, b].map(function (v) {
-            return Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0');
-          }).join('');
-          if (contrastRatio(candidate, surfaceHex) >= 4.6) {
-            return candidate;
-          }
-        }
-        return isDarkSurface ? '#EFF4F1' : '#111C17';
-      }
-
-      /* ======================================================================
-         2. Переключение темы и сохранение выбора
-         ====================================================================== */
+      var THEME_KEY = 'notgleck-theme';
       var themeToggle = document.getElementById('themeToggle');
       var themeMedia = null;
+      var tiltReducedMotion = null;
+      var finePointerMedia = null;
 
       try {
         if (window.matchMedia) {
           themeMedia = window.matchMedia('(prefers-color-scheme: light)');
+          tiltReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+          finePointerMedia = window.matchMedia('(hover: hover) and (pointer: fine)');
         }
       } catch (e) {
         themeMedia = null;
+        tiltReducedMotion = null;
+        finePointerMedia = null;
       }
 
+      /* ======================================================================
+         2. Переключение тёмной и светлой темы
+         ====================================================================== */
       function getCurrentTheme() {
         return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
       }
@@ -2252,23 +2221,23 @@
           : 'Включить светлую тему';
         themeToggle.setAttribute('aria-label', label);
         themeToggle.setAttribute('title', label);
+        themeToggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
       }
 
       function applyTheme(theme, persist) {
         var next = theme === 'light' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
         updateThemeButtonLabel(next);
+
         if (persist) {
           try {
-            window.localStorage.setItem('notgleck-theme', next);
+            window.localStorage.setItem(THEME_KEY, next);
           } catch (e) {
-            /* localStorage может быть недоступен в приватном режиме */
+            /* Хранилище может быть недоступно в приватном режиме */
           }
         }
-        if (typeof renderSwatches === 'function') {
-          renderSwatches();
-        }
-        if (typeof applyPhoneAccent === 'function') {
+
+        if (typeof applyPhoneAccent === 'function' && phoneScreen) {
           applyPhoneAccent();
         }
       }
@@ -2284,49 +2253,32 @@
 
       if (themeMedia && typeof themeMedia.addEventListener === 'function') {
         themeMedia.addEventListener('change', function (event) {
-          var hasManualChoice = false;
+          var saved = null;
           try {
-            var stored = window.localStorage.getItem('notgleck-theme');
-            hasManualChoice = stored === 'light' || stored === 'dark';
+            saved = window.localStorage.getItem(THEME_KEY);
           } catch (e) {
-            hasManualChoice = false;
+            saved = null;
           }
-          if (!hasManualChoice) {
+          if (saved !== 'light' && saved !== 'dark') {
             applyTheme(event.matches ? 'light' : 'dark', false);
           }
         });
       }
 
       /* ======================================================================
-         3. Отделение шапки и параллакс первого экрана при прокрутке
+         3. Липкая шапка и Sticky Hero Parallax (только GPU-свойства)
          ====================================================================== */
       var siteHeader = document.getElementById('siteHeader');
       var heroSticky = document.getElementById('heroSticky');
       var heroParallaxContent = document.getElementById('heroParallaxContent');
-      var brandLink = document.querySelector('.brand[href="#top"]');
-      var reducedMotionQuery = null;
-      var heroRange = 1;
-      var lastParallaxProgress = -1;
-      var scrollTicking = false;
-      var resizeTicking = false;
+      var brandLink = document.querySelector('.brand');
+      var parallaxTicking = false;
 
-      try {
-        if (window.matchMedia) {
-          reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-        }
-      } catch (e) {
-        reducedMotionQuery = null;
-      }
-
-      function measureHeroMetrics() {
-        if (siteHeader) {
-          var measuredHeader = Math.round(siteHeader.getBoundingClientRect().height);
-          if (measuredHeader > 0) {
-            root.style.setProperty('--header-height', measuredHeader + 'px');
-          }
-        }
-        if (heroSticky) {
-          heroRange = Math.max(heroSticky.offsetHeight, 1);
+      function updateHeaderHeight() {
+        if (!siteHeader) return;
+        var height = Math.ceil(siteHeader.getBoundingClientRect().height);
+        if (height > 0) {
+          root.style.setProperty('--header-height', height + 'px');
         }
       }
 
@@ -2336,511 +2288,544 @@
         heroParallaxContent.style.opacity = '';
         heroParallaxContent.style.visibility = '';
         heroParallaxContent.style.pointerEvents = '';
-        lastParallaxProgress = -1;
       }
 
-      function syncHeaderState(scrollY) {
-        if (!siteHeader) return;
-        if (scrollY > 12) {
-          siteHeader.classList.add('is-scrolled');
-        } else {
-          siteHeader.classList.remove('is-scrolled');
+      function updateScrollEffects() {
+        parallaxTicking = false;
+        var scrollY = window.scrollY || window.pageYOffset || 0;
+
+        if (siteHeader) {
+          siteHeader.classList.toggle('is-scrolled', scrollY > 8);
         }
-      }
 
-      function syncHeroParallax(scrollY) {
         if (!heroSticky || !heroParallaxContent) return;
-        if (reducedMotionQuery && reducedMotionQuery.matches) {
+
+        if (tiltReducedMotion && tiltReducedMotion.matches) {
           resetHeroParallax();
           return;
         }
 
-        var progress = Math.max(0, Math.min(1, scrollY / heroRange));
-        if (progress === lastParallaxProgress) return;
-        lastParallaxProgress = progress;
+        var heroHeight = Math.max(heroSticky.offsetHeight, 1);
+        var progress = Math.min(Math.max(scrollY / heroHeight, 0), 1);
+        var offsetY = (progress * Math.min(heroHeight * 0.24, 96)).toFixed(2);
+        var scale = (1 - progress * 0.06).toFixed(4);
+        var opacity = Math.max(0, 1 - progress * 1.15);
 
-        var maxOffset = Math.min(heroRange * 0.22, 88);
-        var offsetY = progress * maxOffset;
-        var scale = 1 - progress * 0.06;
-        var opacity = progress <= 0 ? 1 : Math.max(0, 1 - Math.pow(progress, 1.15) * 1.12);
-
-        heroParallaxContent.style.transform =
-          'translate3d(0, ' + offsetY.toFixed(2) + 'px, 0) scale(' + scale.toFixed(4) + ')';
+        heroParallaxContent.style.transform = 'translate3d(0, ' + offsetY + 'px, 0) scale(' + scale + ')';
         heroParallaxContent.style.opacity = opacity.toFixed(3);
+        heroParallaxContent.style.visibility = progress >= 1 || opacity <= 0.01 ? 'hidden' : 'visible';
+        heroParallaxContent.style.pointerEvents = progress >= 0.85 ? 'none' : 'auto';
+      }
 
-        if (progress >= 0.995) {
-          heroParallaxContent.style.visibility = 'hidden';
-          heroParallaxContent.style.pointerEvents = 'none';
-        } else if (progress >= 0.85) {
-          heroParallaxContent.style.visibility = 'visible';
-          heroParallaxContent.style.pointerEvents = 'none';
+      function scheduleScrollUpdate() {
+        if (parallaxTicking) return;
+        parallaxTicking = true;
+        if (typeof window.requestAnimationFrame === 'function') {
+          window.requestAnimationFrame(updateScrollEffects);
         } else {
-          heroParallaxContent.style.visibility = 'visible';
-          heroParallaxContent.style.pointerEvents = 'auto';
+          updateScrollEffects();
         }
       }
 
-      function syncScrollEffects() {
-        scrollTicking = false;
-        var scrollY = window.scrollY || 0;
-        syncHeaderState(scrollY);
-        syncHeroParallax(scrollY);
-      }
+      updateHeaderHeight();
+      updateScrollEffects();
 
-      measureHeroMetrics();
-      syncScrollEffects();
-
-      window.addEventListener('scroll', function () {
-        if (!scrollTicking) {
-          scrollTicking = true;
-          window.requestAnimationFrame(syncScrollEffects);
-        }
-      }, { passive: true });
-
+      window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
       window.addEventListener('resize', function () {
-        if (!resizeTicking) {
-          resizeTicking = true;
-          window.requestAnimationFrame(function () {
-            resizeTicking = false;
-            measureHeroMetrics();
-            lastParallaxProgress = -1;
-            syncHeroParallax(window.scrollY || 0);
-          });
-        }
+        updateHeaderHeight();
+        scheduleScrollUpdate();
       }, { passive: true });
 
       if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
         document.fonts.ready.then(function () {
-          measureHeroMetrics();
-          lastParallaxProgress = -1;
-          syncHeroParallax(window.scrollY || 0);
+          updateHeaderHeight();
+          scheduleScrollUpdate();
         });
       }
 
-      if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === 'function') {
-        reducedMotionQuery.addEventListener('change', function (event) {
-          if (event.matches) {
-            resetHeroParallax();
-          } else {
-            measureHeroMetrics();
-            lastParallaxProgress = -1;
-            syncHeroParallax(window.scrollY || 0);
+      if (tiltReducedMotion && typeof tiltReducedMotion.addEventListener === 'function') {
+        tiltReducedMotion.addEventListener('change', scheduleScrollUpdate);
+      }
+
+      if (brandLink) {
+        brandLink.addEventListener('click', function (event) {
+          event.preventDefault();
+          var behavior = tiltReducedMotion && tiltReducedMotion.matches ? 'auto' : 'smooth';
+          try {
+            window.scrollTo({ top: 0, behavior: behavior });
+          } catch (e) {
+            window.scrollTo(0, 0);
           }
         });
       }
 
-      // Надёжный возврат к самому верху страницы с учётом липкого hero
-      if (brandLink) {
-        brandLink.addEventListener('click', function (event) {
-          event.preventDefault();
-          var noMotion = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
-          window.scrollTo({ top: 0, behavior: noMotion ? 'auto' : 'smooth' });
-        });
-      }
-
       /* ======================================================================
-         4. Живой интерактивный макет смартфона (3 ниши + 4 цвета + заявка ТГ)
+         4. Интерактивный макет смартфона (3 ниши, 4 цвета, автоконтраст)
          ====================================================================== */
-      var BRAND_SWATCHES = [
-        { name: 'Хвойный', dark: '#38C78A', light: '#157F54' },
-        { name: 'Синий', dark: '#6AA9FF', light: '#1E56A0' },
-        { name: 'Янтарный', dark: '#E8B14E', light: '#8E5B08' },
-        { name: 'Ягодный', dark: '#EE8BA1', light: '#A42E4C' }
+      var SWATCHES = [
+        { name: 'Хвойный', hex: '#38C78A' },
+        { name: 'Кобальт', hex: '#2F80ED' },
+        { name: 'Янтарь', hex: '#D97706' },
+        { name: 'Бордо', hex: '#C04A6E' }
       ];
 
       var NICHES = {
         barber: {
-          title: 'Северный срез',
-          meta: 'Барбершоп, 10:00–21:00',
-          ctaLabel: 'Выбрать другое время',
-          timeLabel: 'Запись',
-          slots: ['Сегодня, 14:30', 'Сегодня, 17:00', 'Завтра, 11:30'],
-          defaultSwatch: 0,
+          tabId: 'tab-barber',
+          brand: 'Север',
+          meta: 'Барбершоп · ул. Пушкина, 14',
+          tgHeader: 'Новая запись · Север',
+          clientNote: 'Клиент: Артём, +7 950 *** ** 12',
+          ctaLabel: 'Записаться на время',
           services: [
-            { name: 'Мужская стрижка', sub: '60 мин', price: 1400 },
-            { name: 'Стрижка и борода', sub: '90 мин', price: 2100 }
+            { name: 'Мужская стрижка', meta: '60 мин · мастер Илья', price: '1 200 ₽', slot: 'Сегодня, 16:00' },
+            { name: 'Стрижка и борода', meta: '90 мин · мастер Илья', price: '1 900 ₽', slot: 'Сегодня, 18:00' }
           ]
         },
         flowers: {
-          title: 'Мастерская Лён',
-          meta: 'Цветочный, доставка 09:00–22:00',
-          ctaLabel: 'Сменить интервал доставки',
-          timeLabel: 'Доставка',
-          slots: ['Сегодня, 16:00–18:00', 'Сегодня, 19:00–21:00', 'Завтра, 10:00–12:00'],
-          defaultSwatch: 3,
+          tabId: 'tab-flowers',
+          brand: 'Поле',
+          meta: 'Цветочный · доставка от 45 мин',
+          tgHeader: 'Новый заказ · Поле',
+          clientNote: 'Адрес: пр-т Мира, 28 · +7 912 *** ** 40',
+          ctaLabel: 'Оформить доставку',
           services: [
-            { name: 'Монобукет из роз', sub: '15 стеблей', price: 3200 },
-            { name: 'Сезонная сборка', sub: 'с открыткой', price: 2600 }
+            { name: 'Сезонный букет', meta: 'Сборка 20 мин · открытка', price: '2 900 ₽', slot: 'Доставка к 18:30' },
+            { name: 'Монобукет из роз', meta: 'Сборка 25 мин · лента', price: '3 800 ₽', slot: 'Доставка к 20:00' }
           ]
         },
         detailing: {
-          title: 'Гараж 42',
-          meta: 'Детейлинг, боксы 09:00–20:00',
-          ctaLabel: 'Сменить время заезда',
-          timeLabel: 'Заезд',
-          slots: ['Сегодня, 13:00', 'Завтра, 10:00', 'Завтра, 14:00'],
-          defaultSwatch: 2,
+          tabId: 'tab-detailing',
+          brand: 'Грань',
+          meta: 'Детейлинг · пр-т Ленина, 82',
+          tgHeader: 'Новая заявка · Грань',
+          clientNote: 'Авто: седан · +7 922 *** ** 78',
+          ctaLabel: 'Забронировать бокс',
           services: [
-            { name: 'Химчистка салона', sub: '180 мин', price: 6500 },
-            { name: 'Полировка кузова', sub: '240 мин', price: 11000 }
+            { name: 'Химчистка салона', meta: '4 часа · сушка и защита', price: '7 500 ₽', slot: 'Завтра, 11:00' },
+            { name: 'Полировка кузова', meta: '1 день · осмотр при сдаче', price: '14 000 ₽', slot: 'Пятница, 10:00' }
           ]
         }
       };
 
-      var phoneScreen = document.getElementById('phoneScreen');
-      var swatchGroup = document.getElementById('swatchGroup');
-      var contrastNote = document.getElementById('contrastNote');
-      var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.seg-btn[data-niche]'));
+      var activeNiche = 'barber';
+      var activeSwatchIndex = 0;
+      var selectedServiceIndex = 0;
 
-      var phoneState = {
-        nicheKey: 'barber',
-        swatchIndex: 0,
-        serviceIndex: 0,
-        slotIndex: 0
-      };
+      var swatchGroup = document.getElementById('swatchGroup');
+      var phoneScreen = document.getElementById('phoneScreen');
+      var contrastNote = document.getElementById('contrastNote');
+      var nicheTabs = Array.prototype.slice.call(document.querySelectorAll('.seg-btn[data-niche]'));
+
+      function parseHex(hex) {
+        var match = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+        if (!match) return { r: 56, g: 199, b: 138 };
+        return {
+          r: parseInt(match[1], 16),
+          g: parseInt(match[2], 16),
+          b: parseInt(match[3], 16)
+        };
+      }
+
+      function rgbToHex(rgb) {
+        function toPair(val) {
+          var clamped = Math.max(0, Math.min(255, Math.round(val)));
+          var s = clamped.toString(16);
+          return s.length === 1 ? '0' + s : s;
+        }
+        return '#' + toPair(rgb.r) + toPair(rgb.g) + toPair(rgb.b);
+      }
+
+      function toLinear(channel) {
+        var v = channel / 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      }
+
+      function relativeLuminance(rgb) {
+        return 0.2126 * toLinear(rgb.r) + 0.7152 * toLinear(rgb.g) + 0.0722 * toLinear(rgb.b);
+      }
+
+      function contrastRatio(rgbA, rgbB) {
+        var l1 = relativeLuminance(rgbA);
+        var l2 = relativeLuminance(rgbB);
+        var lighter = Math.max(l1, l2);
+        var darker = Math.min(l1, l2);
+        return (lighter + 0.05) / (darker + 0.05);
+      }
+
+      function mixRgb(rgbA, rgbB, ratio) {
+        return {
+          r: rgbA.r + (rgbB.r - rgbA.r) * ratio,
+          g: rgbA.g + (rgbB.g - rgbA.g) * ratio,
+          b: rgbA.b + (rgbB.b - rgbA.b) * ratio
+        };
+      }
+
+      function ensureButtonContrast(baseHex) {
+        var baseRgb = parseHex(baseHex);
+        var darkText = parseHex('#06140E');
+        var lightText = parseHex('#FFFFFF');
+        var darkRatio = contrastRatio(baseRgb, darkText);
+        var lightRatio = contrastRatio(baseRgb, lightText);
+        var useDark = darkRatio >= lightRatio;
+        var textRgb = useDark ? darkText : lightText;
+        var currentRgb = baseRgb;
+        var step = 0;
+
+        while (contrastRatio(currentRgb, textRgb) < 4.6 && step < 18) {
+          step += 1;
+          currentRgb = mixRgb(baseRgb, useDark ? lightText : darkText, step * 0.05);
+        }
+
+        return {
+          bgHex: rgbToHex(currentRgb),
+          bgRgb: currentRgb,
+          textHex: useDark ? '#06140E' : '#FFFFFF',
+          ratio: contrastRatio(currentRgb, textRgb)
+        };
+      }
+
+      function ensureTextContrast(baseHex, surfaceHex) {
+        var baseRgb = parseHex(baseHex);
+        var surfaceRgb = parseHex(surfaceHex);
+        var isDarkSurface = relativeLuminance(surfaceRgb) < 0.2;
+        var targetRgb = parseHex(isDarkSurface ? '#EFF4F1' : '#111C17');
+        var currentRgb = baseRgb;
+        var step = 0;
+
+        while (contrastRatio(currentRgb, surfaceRgb) < 4.7 && step < 18) {
+          step += 1;
+          currentRgb = mixRgb(baseRgb, targetRgb, step * 0.06);
+        }
+
+        return {
+          hex: rgbToHex(currentRgb),
+          ratio: contrastRatio(currentRgb, surfaceRgb)
+        };
+      }
 
       function applyPhoneAccent() {
-        var swatch = BRAND_SWATCHES[phoneState.swatchIndex] || BRAND_SWATCHES[0];
+        if (!phoneScreen) return;
+        var swatch = SWATCHES[activeSwatchIndex] || SWATCHES[0];
         var isLight = getCurrentTheme() === 'light';
-        var accentHex = isLight ? swatch.light : swatch.dark;
-        var surfaceHex = isLight ? '#F6F9F7' : '#0C110F';
-        var ink = getBestTextColor(accentHex);
-        var textAccent = getAccessibleTextOnSurface(accentHex, surfaceHex);
-        var rgb = hexToRgb(accentHex);
-        var softBg = 'rgba(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ', ' + (isLight ? '0.11' : '0.15') + ')';
-        var glowBg = 'rgba(' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + ', ' + (isLight ? '0.14' : '0.19') + ')';
+        var surfaceHex = isLight ? '#FFFFFF' : '#131B18';
+        var buttonContrast = ensureButtonContrast(swatch.hex);
+        var textContrast = ensureTextContrast(swatch.hex, surfaceHex);
+        var softAlpha = isLight ? 0.12 : 0.15;
+        var glowAlpha = isLight ? 0.14 : 0.18;
+        var rgb = buttonContrast.bgRgb;
 
-        root.style.setProperty('--pv-accent', accentHex);
-        root.style.setProperty('--pv-accent-text', textAccent);
-        root.style.setProperty('--pv-accent-contrast', ink.color);
-        root.style.setProperty('--pv-accent-soft', softBg);
-        root.style.setProperty('--pv-glow', glowBg);
+        phoneScreen.style.setProperty('--pv-accent', buttonContrast.bgHex);
+        phoneScreen.style.setProperty('--pv-accent-text', textContrast.hex);
+        phoneScreen.style.setProperty('--pv-accent-contrast', buttonContrast.textHex);
+        phoneScreen.style.setProperty('--pv-accent-soft', 'rgba(' + Math.round(rgb.r) + ', ' + Math.round(rgb.g) + ', ' + Math.round(rgb.b) + ', ' + softAlpha + ')');
+        phoneScreen.style.setProperty('--pv-glow', 'rgba(' + Math.round(rgb.r) + ', ' + Math.round(rgb.g) + ', ' + Math.round(rgb.b) + ', ' + glowAlpha + ')');
 
         if (contrastNote) {
-          contrastNote.textContent = 'Автоконтраст кнопки (' + swatch.name.toLowerCase() + '): ' + ink.ratio.toFixed(1) + ':1';
+          contrastNote.textContent = swatch.name + ': кнопка ' + buttonContrast.ratio.toFixed(1) + ':1, текст ' + textContrast.ratio.toFixed(1) + ':1 (WCAG AA)';
         }
       }
 
       function renderSwatches() {
         if (!swatchGroup) return;
-        var isLight = getCurrentTheme() === 'light';
-        clearElement(swatchGroup);
+        swatchGroup.innerHTML = '';
 
-        BRAND_SWATCHES.forEach(function (swatch, idx) {
-          var btn = createEl('button', 'swatch-btn');
+        SWATCHES.forEach(function (swatch, index) {
+          var btn = document.createElement('button');
           btn.type = 'button';
-          btn.style.setProperty('--swatch-color', isLight ? swatch.light : swatch.dark);
-          btn.setAttribute('aria-pressed', idx === phoneState.swatchIndex ? 'true' : 'false');
-          btn.setAttribute('aria-label', 'Фирменный цвет: ' + swatch.name);
-          btn.title = swatch.name;
+          btn.className = 'swatch-btn';
+          btn.style.setProperty('--swatch-color', swatch.hex);
+          btn.setAttribute('aria-label', 'Цвет бренда: ' + swatch.name);
+          btn.setAttribute('title', swatch.name);
+          btn.setAttribute('aria-pressed', index === activeSwatchIndex ? 'true' : 'false');
+
           btn.addEventListener('click', function () {
-            phoneState.swatchIndex = idx;
-            renderSwatches();
+            activeSwatchIndex = index;
+            Array.prototype.slice.call(swatchGroup.querySelectorAll('.swatch-btn')).forEach(function (el, i) {
+              el.setAttribute('aria-pressed', i === activeSwatchIndex ? 'true' : 'false');
+            });
             applyPhoneAccent();
-            pulseTelegramCard();
           });
+
           swatchGroup.appendChild(btn);
         });
       }
 
-      function pulseTelegramCard() {
-        var tgCard = document.getElementById('pvTgMessage');
-        if (!tgCard) return;
-        tgCard.classList.add('is-pulse');
+      function makeEl(tag, className, text) {
+        var el = document.createElement(tag);
+        if (className) el.className = className;
+        if (typeof text === 'string') el.textContent = text;
+        return el;
+      }
+
+      function pulseTelegramCard(tgMsgEl) {
+        if (!tgMsgEl) return;
+        tgMsgEl.classList.add('is-pulse');
         window.setTimeout(function () {
-          tgCard.classList.remove('is-pulse');
+          tgMsgEl.classList.remove('is-pulse');
         }, 120);
       }
 
-      function renderPhoneScreen(shouldPulseTg) {
+      function renderPhone(nicheKey, animate) {
         if (!phoneScreen) return;
-        var niche = NICHES[phoneState.nicheKey] || NICHES.barber;
-        var selectedService = niche.services[phoneState.serviceIndex] || niche.services[0];
-        var selectedSlot = niche.slots[phoneState.slotIndex] || niche.slots[0];
+        var data = NICHES[nicheKey] || NICHES.barber;
+        phoneScreen.setAttribute('aria-labelledby', data.tabId);
 
-        phoneScreen.setAttribute('aria-labelledby', 'tab-' + phoneState.nicheKey);
-        applyPhoneAccent();
-        clearElement(phoneScreen);
+        function buildContent() {
+          phoneScreen.innerHTML = '';
 
-        /* Полоска динамика */
-        var speakerWrap = createEl('div', 'phone-speaker-wrap');
-        speakerWrap.setAttribute('aria-hidden', 'true');
-        speakerWrap.appendChild(createEl('div', 'phone-speaker'));
-        phoneScreen.appendChild(speakerWrap);
+          var speakerWrap = makeEl('div', 'phone-speaker-wrap');
+          speakerWrap.setAttribute('aria-hidden', 'true');
+          speakerWrap.appendChild(makeEl('div', 'phone-speaker'));
+          phoneScreen.appendChild(speakerWrap);
 
-        /* Название бизнеса */
-        var header = createEl('div', 'pv-header');
-        header.appendChild(createEl('div', 'pv-brand-name', niche.title));
-        header.appendChild(createEl('div', 'pv-brand-meta tabular', niche.meta));
-        phoneScreen.appendChild(header);
+          var header = makeEl('div', 'pv-header');
+          header.appendChild(makeEl('div', 'pv-brand-name', data.brand));
+          header.appendChild(makeEl('div', 'pv-brand-meta', data.meta));
+          phoneScreen.appendChild(header);
 
-        /* Ровно 2 услуги с ценами */
-        var servicesWrap = createEl('div', 'pv-services');
-        niche.services.forEach(function (service, idx) {
-          var rowBtn = createEl('button', 'pv-service-row');
-          rowBtn.type = 'button';
-          rowBtn.setAttribute('aria-pressed', idx === phoneState.serviceIndex ? 'true' : 'false');
+          var servicesList = makeEl('div', 'pv-services');
+          var tgSection = makeEl('div', 'pv-tg-section');
+          tgSection.appendChild(makeEl('div', 'pv-tg-heading', 'Пример заявки в Telegram'));
+          var tgCard = makeEl('div', 'pv-tg-message');
+          var tgTitle = makeEl('div', 'pv-tg-title', data.tgHeader);
+          var tgService = makeEl('div', 'pv-tg-line tabular');
+          var tgSlot = makeEl('div', 'pv-tg-line tabular');
+          var tgNote = makeEl('div', 'pv-tg-line tabular', data.clientNote);
+          tgCard.appendChild(tgTitle);
+          tgCard.appendChild(tgService);
+          tgCard.appendChild(tgSlot);
+          tgCard.appendChild(tgNote);
+          tgSection.appendChild(tgCard);
 
-          var info = createEl('div', 'pv-service-info');
-          info.appendChild(createEl('div', 'pv-service-name', service.name));
-          info.appendChild(createEl('div', 'pv-service-sub tabular', service.sub));
-          rowBtn.appendChild(info);
-          rowBtn.appendChild(createEl('span', 'pv-service-price tabular', formatRubles(service.price)));
+          function syncSelectedService(shouldPulse) {
+            var selected = data.services[selectedServiceIndex] || data.services[0];
+            Array.prototype.slice.call(servicesList.querySelectorAll('.pv-service-row')).forEach(function (row, idx) {
+              row.setAttribute('aria-pressed', idx === selectedServiceIndex ? 'true' : 'false');
+            });
+            tgService.textContent = selected.name + ' · ' + selected.price;
+            tgSlot.textContent = selected.slot;
+            if (shouldPulse) {
+              pulseTelegramCard(tgCard);
+            }
+          }
 
-          rowBtn.addEventListener('click', function () {
-            phoneState.serviceIndex = idx;
-            renderPhoneScreen(true);
+          data.services.forEach(function (service, idx) {
+            var row = makeEl('button', 'pv-service-row');
+            row.type = 'button';
+            row.setAttribute('aria-pressed', idx === selectedServiceIndex ? 'true' : 'false');
+
+            var info = makeEl('span', 'pv-service-info');
+            info.appendChild(makeEl('span', 'pv-service-name', service.name));
+            info.appendChild(document.createElement('br'));
+            info.appendChild(makeEl('span', 'pv-service-sub', service.meta));
+
+            row.appendChild(info);
+            row.appendChild(makeEl('span', 'pv-service-price tabular', service.price));
+
+            row.addEventListener('click', function () {
+              selectedServiceIndex = idx;
+              syncSelectedService(true);
+            });
+
+            servicesList.appendChild(row);
           });
-          servicesWrap.appendChild(rowBtn);
-        });
-        phoneScreen.appendChild(servicesWrap);
 
-        /* Интерактивная кнопка смены слота */
-        var actionBtn = createEl('button', 'pv-cta', niche.ctaLabel);
-        actionBtn.type = 'button';
-        actionBtn.addEventListener('click', function () {
-          phoneState.slotIndex = (phoneState.slotIndex + 1) % niche.slots.length;
-          renderPhoneScreen(true);
-        });
-        phoneScreen.appendChild(actionBtn);
+          phoneScreen.appendChild(servicesList);
 
-        /* Блок «Пример заявки в Telegram» для владельца бизнеса */
-        var tgSection = createEl('div', 'pv-tg-section');
-        tgSection.appendChild(createEl('div', 'pv-tg-heading', 'Пример заявки в Telegram'));
+          var ctaBtn = makeEl('button', 'pv-cta', data.ctaLabel);
+          ctaBtn.type = 'button';
+          ctaBtn.addEventListener('click', function () {
+            pulseTelegramCard(tgCard);
+            if (typeof showToast === 'function') {
+              showToast('Пример заявки обновлён в Telegram');
+            }
+          });
+          phoneScreen.appendChild(ctaBtn);
 
-        var tgCard = createEl('div', 'pv-tg-message');
-        tgCard.id = 'pvTgMessage';
-        tgCard.appendChild(createEl('div', 'pv-tg-title', 'Новая заявка: ' + niche.title));
-        tgCard.appendChild(createEl('div', 'pv-tg-line tabular', 'Услуга: ' + selectedService.name + ' (' + formatRubles(selectedService.price) + ')'));
-        tgCard.appendChild(createEl('div', 'pv-tg-line tabular', niche.timeLabel + ': ' + selectedSlot));
-        tgCard.appendChild(createEl('div', 'pv-tg-line tabular', 'Телефон: +7 (912) 000-45-18'));
-        tgSection.appendChild(tgCard);
-        phoneScreen.appendChild(tgSection);
-
-        if (shouldPulseTg) {
-          pulseTelegramCard();
-        }
-      }
-
-      function selectNiche(nicheKey, moveFocus) {
-        if (!NICHES[nicheKey]) return;
-        if (nicheKey === phoneState.nicheKey) {
-          if (moveFocus) {
-            var existingTab = document.getElementById('tab-' + nicheKey);
-            if (existingTab) existingTab.focus();
-          }
-          return;
+          phoneScreen.appendChild(tgSection);
+          syncSelectedService(false);
+          applyPhoneAccent();
         }
 
-        phoneState.nicheKey = nicheKey;
-        phoneState.swatchIndex = NICHES[nicheKey].defaultSwatch;
-        phoneState.serviceIndex = 0;
-        phoneState.slotIndex = 0;
-
-        tabButtons.forEach(function (btn) {
-          var active = btn.getAttribute('data-niche') === nicheKey;
-          btn.setAttribute('aria-selected', active ? 'true' : 'false');
-          btn.setAttribute('tabindex', active ? '0' : '-1');
-          if (active && moveFocus) {
-            btn.focus();
-          }
-        });
-
-        renderSwatches();
-        applyPhoneAccent();
-
-        if (phoneScreen) {
+        if (animate && !(tiltReducedMotion && tiltReducedMotion.matches)) {
           phoneScreen.classList.add('is-switching');
           window.setTimeout(function () {
-            renderPhoneScreen(false);
+            buildContent();
             phoneScreen.classList.remove('is-switching');
           }, 90);
         } else {
-          renderPhoneScreen(false);
+          buildContent();
         }
       }
 
-      tabButtons.forEach(function (btn, idx) {
-        btn.addEventListener('click', function () {
-          selectNiche(btn.getAttribute('data-niche'), false);
+      function setActiveNiche(nicheKey, animate, focusTab) {
+        if (!NICHES[nicheKey]) return;
+        activeNiche = nicheKey;
+        selectedServiceIndex = 0;
+
+        nicheTabs.forEach(function (tab) {
+          var isSelected = tab.getAttribute('data-niche') === nicheKey;
+          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+          if (isSelected && focusTab) {
+            tab.focus();
+          }
         });
 
-        btn.addEventListener('keydown', function (event) {
-          var targetIdx = -1;
-          if (event.key === 'ArrowRight') {
-            targetIdx = (idx + 1) % tabButtons.length;
-          } else if (event.key === 'ArrowLeft') {
-            targetIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
-          } else if (event.key === 'Home') {
-            targetIdx = 0;
-          } else if (event.key === 'End') {
-            targetIdx = tabButtons.length - 1;
+        renderPhone(nicheKey, animate);
+      }
+
+      nicheTabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-niche');
+          if (key && key !== activeNiche) {
+            setActiveNiche(key, true, false);
           }
-          if (targetIdx !== -1) {
+        });
+
+        tab.addEventListener('keydown', function (event) {
+          var nextIndex = null;
+          if (event.key === 'ArrowRight') {
+            nextIndex = (index + 1) % nicheTabs.length;
+          } else if (event.key === 'ArrowLeft') {
+            nextIndex = (index - 1 + nicheTabs.length) % nicheTabs.length;
+          } else if (event.key === 'Home') {
+            nextIndex = 0;
+          } else if (event.key === 'End') {
+            nextIndex = nicheTabs.length - 1;
+          }
+
+          if (nextIndex !== null) {
             event.preventDefault();
-            selectNiche(tabButtons[targetIdx].getAttribute('data-niche'), true);
+            setActiveNiche(nicheTabs[nextIndex].getAttribute('data-niche'), true, true);
           }
         });
       });
 
       renderSwatches();
-      renderPhoneScreen(false);
+      renderPhone(activeNiche, false);
 
       /* ======================================================================
-         5. Лёгкий 3D-наклон смартфона за курсором (только на ПК, без motion)
+         5. Лёгкий 3D-tilt макета смартфона за курсором на ПК
          ====================================================================== */
       var phoneStage = document.getElementById('phoneStage');
       var phoneDevice = document.getElementById('phoneDevice');
       var phoneSheenLayer = document.getElementById('phoneSheenLayer');
+      var tiltRaf = null;
+      var tiltTargetX = 0;
+      var tiltTargetY = 0;
+      var tiltSheenX = 0;
+      var tiltSheenY = 0;
+      var tiltHovering = false;
 
-      var tiltFinePointer = null;
-      var tiltReducedMotion = null;
-
-      try {
-        if (window.matchMedia) {
-          tiltFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-          tiltReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        }
-      } catch (e) {
-        tiltFinePointer = null;
-        tiltReducedMotion = null;
+      function isTiltEnabled() {
+        return Boolean(
+          phoneStage &&
+          phoneDevice &&
+          finePointerMedia &&
+          finePointerMedia.matches &&
+          !(tiltReducedMotion && tiltReducedMotion.matches)
+        );
       }
 
-      function isTiltAllowed() {
-        if (!phoneStage || !phoneDevice) return false;
-        if (!tiltFinePointer || !tiltFinePointer.matches) return false;
-        if (tiltReducedMotion && tiltReducedMotion.matches) return false;
-        return true;
-      }
+      function renderTiltFrame() {
+        tiltRaf = null;
+        if (!phoneDevice) return;
 
-      var tiltState = {
-        currentX: 0,
-        currentY: 0,
-        targetX: 0,
-        targetY: 0,
-        sheenX: 0,
-        sheenY: 0,
-        active: false,
-        rafId: 0
-      };
-
-      function resetTiltImmediate() {
-        tiltState.currentX = 0;
-        tiltState.currentY = 0;
-        tiltState.targetX = 0;
-        tiltState.targetY = 0;
-        tiltState.active = false;
-        if (tiltState.rafId) {
-          window.cancelAnimationFrame(tiltState.rafId);
-          tiltState.rafId = 0;
-        }
-        if (phoneDevice) {
+        if (!isTiltEnabled() || !tiltHovering) {
           phoneDevice.style.transform = '';
-        }
-        if (phoneSheenLayer) {
-          phoneSheenLayer.style.opacity = '0';
-        }
-      }
-
-      function animateTilt() {
-        var ease = 0.14;
-        tiltState.currentX += (tiltState.targetX - tiltState.currentX) * ease;
-        tiltState.currentY += (tiltState.targetY - tiltState.currentY) * ease;
-
-        var rx = tiltState.currentX;
-        var ry = tiltState.currentY;
-        var scale = tiltState.active ? 1.012 : 1;
-
-        if (phoneDevice) {
-          phoneDevice.style.transform =
-            'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
-        }
-
-        if (phoneSheenLayer) {
-          phoneSheenLayer.style.transform =
-            'translate3d(' + (ry * 4.5).toFixed(1) + 'px, ' + (-rx * 4.5).toFixed(1) + 'px, 0)';
-          phoneSheenLayer.style.opacity = tiltState.active ? '1' : '0';
-        }
-
-        var done =
-          !tiltState.active &&
-          Math.abs(tiltState.currentX) < 0.04 &&
-          Math.abs(tiltState.currentY) < 0.04;
-
-        if (done) {
-          tiltState.currentX = 0;
-          tiltState.currentY = 0;
-          tiltState.rafId = 0;
-          if (phoneDevice) {
-            phoneDevice.style.transform = '';
+          if (phoneSheenLayer) {
+            phoneSheenLayer.style.opacity = '0';
+            phoneSheenLayer.style.transform = 'translate3d(0, 0, 0)';
           }
           return;
         }
 
-        tiltState.rafId = window.requestAnimationFrame(animateTilt);
+        phoneDevice.style.transform = 'rotateX(' + tiltTargetX.toFixed(2) + 'deg) rotateY(' + tiltTargetY.toFixed(2) + 'deg)';
+        if (phoneSheenLayer) {
+          phoneSheenLayer.style.opacity = '1';
+          phoneSheenLayer.style.transform = 'translate3d(' + tiltSheenX.toFixed(1) + '%, ' + tiltSheenY.toFixed(1) + '%, 0)';
+        }
       }
 
-      function scheduleTilt() {
-        if (!tiltState.rafId) {
-          tiltState.rafId = window.requestAnimationFrame(animateTilt);
+      function scheduleTiltFrame() {
+        if (tiltRaf !== null) return;
+        if (typeof window.requestAnimationFrame === 'function') {
+          tiltRaf = window.requestAnimationFrame(renderTiltFrame);
+        } else {
+          renderTiltFrame();
         }
+      }
+
+      function resetTilt() {
+        tiltHovering = false;
+        tiltTargetX = 0;
+        tiltTargetY = 0;
+        scheduleTiltFrame();
       }
 
       if (phoneStage && phoneDevice) {
         phoneStage.addEventListener('pointermove', function (event) {
-          if (event.pointerType !== 'mouse' || !isTiltAllowed()) return;
+          if (!isTiltEnabled() || event.pointerType === 'touch') return;
           var rect = phoneStage.getBoundingClientRect();
           if (rect.width <= 0 || rect.height <= 0) return;
 
           var normX = (event.clientX - rect.left) / rect.width - 0.5;
           var normY = (event.clientY - rect.top) / rect.height - 0.5;
-          var maxDeg = 6.5;
 
-          tiltState.targetY = Math.max(-0.5, Math.min(0.5, normX)) * (maxDeg * 2);
-          tiltState.targetX = -Math.max(-0.5, Math.min(0.5, normY)) * (maxDeg * 2);
-          tiltState.active = true;
-          scheduleTilt();
+          tiltHovering = true;
+          tiltTargetY = normX * 10;
+          tiltTargetX = -normY * 8;
+          tiltSheenX = normX * 28;
+          tiltSheenY = normY * 28;
+          scheduleTiltFrame();
         });
 
-        phoneStage.addEventListener('pointerleave', function () {
-          if (!isTiltAllowed()) return;
-          tiltState.targetX = 0;
-          tiltState.targetY = 0;
-          tiltState.active = false;
-          scheduleTilt();
-        });
-      }
+        phoneStage.addEventListener('pointerleave', resetTilt);
+        phoneStage.addEventListener('pointercancel', resetTilt);
 
-      if (tiltReducedMotion && typeof tiltReducedMotion.addEventListener === 'function') {
-        tiltReducedMotion.addEventListener('change', function (event) {
-          if (event.matches) {
-            resetTiltImmediate();
-          }
-        });
+        if (tiltReducedMotion && typeof tiltReducedMotion.addEventListener === 'function') {
+          tiltReducedMotion.addEventListener('change', function (event) {
+            if (event.matches) resetTilt();
+          });
+        }
       }
 
       /* ======================================================================
-         6. Калькулятор стоимости и сроков + копирование готового расчёта
+         6. Конфигуратор проекта (без привязки к жёсткому прайсу)
          ====================================================================== */
       var CALC_BASES = {
-        showcase: { name: 'Веб-витрина по шаблону', price: 500, days: 1 },
-        bot: { name: 'Бот приёма заявок (ТГ / ВК / MAX)', price: 1500, days: 2 },
-        aibot: { name: 'Бот с ИИ-консультантом', price: 2500, days: 3 }
+        showcase: { name: 'Мини-приложение / витрина', timeline: '1–2 дня' },
+        bot: { name: 'Бот с приёмом заявок', timeline: '2–4 дня' },
+        turnkey: { name: 'Под ключ', timeline: 'от 5 дней' }
       };
 
       var CALC_OPTIONS = {
-        content: { name: 'Заполнение вашего прайса и фото', price: 300, days: 0 },
-        leads: { name: 'Подключение отправки заявок в Telegram / ВК / MAX', price: 700, days: 1 },
-        admin: { name: 'Админка смены цен через бота', price: 1000, days: 1 }
+        content: { name: 'Заполнение вашего прайса и фото' },
+        leads: { name: 'Подключение отправки заявок в Telegram / ВК / MAX' },
+        admin: { name: 'Админка смены цен через бота' },
+        ai: { name: 'Подключение ИИ-консультанта 24/7' }
       };
 
       var baseInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="calcBase"]'));
       var optionInputs = Array.prototype.slice.call(document.querySelectorAll('.calc-check-input[data-option]'));
-      var calcTotalPriceEl = document.getElementById('calcTotalPrice');
-      var calcTotalDaysEl = document.getElementById('calcTotalDays');
+      var calcSelectionLineEl = document.getElementById('calcSelectionLine');
       var calcCopyBtn = document.getElementById('calcCopyBtn');
 
       var currentCalcSummaryText = '';
+
+      function pluralOptions(count) {
+        var mod10 = count % 10;
+        var mod100 = count % 100;
+        if (mod10 === 1 && mod100 !== 11) {
+          return count + ' доп. опция';
+        }
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+          return count + ' доп. опции';
+        }
+        return count + ' доп. опций';
+      }
 
       function computeCalculator(animate) {
         var selectedBaseKey = 'showcase';
@@ -2851,52 +2836,52 @@
         });
 
         var base = CALC_BASES[selectedBaseKey];
-        var totalPrice = base.price;
-        var totalDays = base.days;
         var pickedOptions = [];
 
         optionInputs.forEach(function (input) {
           var key = input.getAttribute('data-option');
+          var row = input.closest('.calc-check-row');
+          if (row) {
+            row.classList.toggle('is-checked', input.checked);
+          }
           if (input.checked && CALC_OPTIONS[key]) {
-            var opt = CALC_OPTIONS[key];
-            totalPrice += opt.price;
-            totalDays += opt.days;
-            pickedOptions.push(opt);
+            pickedOptions.push(CALC_OPTIONS[key]);
           }
         });
 
-        if (calcTotalPriceEl && calcTotalDaysEl) {
+        var optionsNote = pickedOptions.length > 0
+          ? pluralOptions(pickedOptions.length)
+          : 'без доп. опций';
+        var selectionText = 'Выбрано: ' + base.name + ' (' + base.timeline + '), ' + optionsNote;
+
+        if (calcSelectionLineEl) {
           if (animate) {
-            calcTotalPriceEl.classList.add('is-updated');
-            calcTotalDaysEl.classList.add('is-updated');
+            calcSelectionLineEl.classList.add('is-updated');
             window.setTimeout(function () {
-              calcTotalPriceEl.textContent = formatRubles(totalPrice);
-              calcTotalDaysEl.textContent = pluralDays(totalDays);
-              calcTotalPriceEl.classList.remove('is-updated');
-              calcTotalDaysEl.classList.remove('is-updated');
+              calcSelectionLineEl.textContent = selectionText;
+              calcSelectionLineEl.classList.remove('is-updated');
             }, 90);
           } else {
-            calcTotalPriceEl.textContent = formatRubles(totalPrice);
-            calcTotalDaysEl.textContent = pluralDays(totalDays);
+            calcSelectionLineEl.textContent = selectionText;
           }
         }
 
         var lines = [
-          'Расчёт проекта для notgleck:',
-          'Основа: ' + base.name + ' (' + formatRubles(base.price) + ')'
+          'Конфигурация проекта для notgleck:',
+          'Тип проекта: ' + base.name,
+          'Ориентировочный срок: ' + base.timeline
         ];
 
         if (pickedOptions.length > 0) {
-          lines.push('Дополнительно:');
+          lines.push('Дополнительные опции:');
           pickedOptions.forEach(function (opt) {
-            lines.push('- ' + opt.name + ' (+' + formatRubles(opt.price) + ')');
+            lines.push('- ' + opt.name);
           });
         } else {
-          lines.push('Дополнительно: без дополнительных опций');
+          lines.push('Дополнительные опции: не выбраны');
         }
 
-        lines.push('Итого: ' + formatRubles(totalPrice));
-        lines.push('Ориентировочный срок: ' + pluralDays(totalDays));
+        lines.push('Хочу обсудить спец-условия за отзыв и точную стоимость под задачу.');
         currentCalcSummaryText = lines.join('\n');
       }
 
@@ -3070,7 +3055,12 @@
 
       if (calcCopyBtn) {
         calcCopyBtn.addEventListener('click', function () {
-          copyText(currentCalcSummaryText, 'Расчёт скопирован. Можно отправить его в личку.');
+          var toastMsg = 'Конфигурация скопирована — отправьте её менеджеру';
+          if (legacyExecCopy(currentCalcSummaryText)) {
+            showToast(toastMsg);
+            return;
+          }
+          copyText(currentCalcSummaryText, toastMsg);
         });
       }
     })();
