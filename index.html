@@ -1355,7 +1355,7 @@
         managerChannels: [
           {
             key: 'telegram', shortName: 'Telegram', buttonLabel: 'Написать в Telegram',
-            handle: '@itmanager09', url: 'https://t.me/itmanager09',
+            handle: '@arkovbog', url: 'https://t.me/arkovbog',
             copyValue: '@arkovbog', copyLabel: 'Копировать', copyToast: 'Ник Telegram менеджера скопирован',
             icon: 'channelTelegram'
           },
@@ -3975,7 +3975,7 @@
         }).join('');
 
         container.innerHTML =
-          '<p class="tryon-intro">Локальная сборка персонального демо: выберите нишу, подставьте название, контакты, TG-ник для заявок и цвет — и скопируйте чистую ссылку с <strong>?client=1</strong>.</p>' +
+          '<p class="tryon-intro">Локальная сборка персонального демо: выберите нишу, подставьте название, контакты, TG-ник для заявок и цвет — и получите готовую ссылку для клиента без панели демо.</p>' +
           '<p class="tryon-direct-note" id="tryOnDirectOrderNote"' + (directNoteHtml ? '' : ' hidden') + '>' + directNoteHtml + '</p>' +
           '<p class="tryon-status-note" id="tryOnStatusNote"' + (hasActiveTryOnChanges(state.nicheKey) ? '' : ' hidden') + '>Для этой ниши применены локальные правки</p>' +
 
@@ -4035,8 +4035,8 @@
 
           '<div class="tryon-actions">' +
             '<div class="tryon-share-box">' +
-              '<label class="field-label-plain" for="tryOnShareUrlPreview">Готовая чистая ссылка (?client=1)</label>' +
-              '<input type="text" id="tryOnShareUrlPreview" class="control-input tryon-share-url" readonly value="' + escapeHtml(sharePayload.text) + '" aria-label="Готовая ссылка для клиента с параметром client=1">' +
+              '<label class="field-label-plain" for="tryOnShareUrlPreview">Готовая ссылка для клиента</label>' +
+              '<input type="text" id="tryOnShareUrlPreview" class="control-input tryon-share-url" readonly value="' + escapeHtml(sharePayload.text) + '" aria-label="Готовая ссылка для клиента без панели демо">' +
               '<p class="tryon-url-status" id="tryOnUrlStatus" role="status" aria-live="polite"></p>' +
             '</div>' +
             '<button type="button" class="btn-primary" id="tryOnCopyLinkBtn">Скопировать ссылку для клиента</button>' +
@@ -4384,7 +4384,7 @@
           copyLinkBtn.addEventListener('click', function () {
             const payload = buildClientSharePayload();
             const len = payload.text.length;
-            let msg = 'Чистая ссылка (?client=1) скопирована';
+            let msg = 'Готовая ссылка для клиента скопирована';
             if (len > URL_SAFE_LIMIT && payload.isLocalFile) {
               msg = 'Скопирована длинная относительная ссылка (' + formatCount(len) + ' симв. > ' + formatCount(URL_SAFE_LIMIT) + '). Сократите текст и загрузите файл на HTTPS.';
             } else if (len > URL_SAFE_LIMIT) {
