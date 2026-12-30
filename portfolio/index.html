@@ -5,72 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="notgleck: мобильные онлайн-витрины с кнопкой на 2ГИС и Яндекс Карты и приёмом заявок в Telegram, ВКонтакте или MAX. Работает и по прямой ссылке без мессенджеров.">
   <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" id="metaThemeColor" content="#0C110F">
+
+  <!-- Open Graph и карточки превью для Telegram, ВКонтакте и других мессенджеров -->
+  <!-- При желании добавьте сюда <meta property="og:image" content="https://ваш-домен/og-cover.png"> (1200×630) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="notgleck">
+  <meta property="og:title" content="notgleck: мобильные онлайн-витрины с заявками для бизнеса">
+  <meta property="og:description" content="Онлайн-витрина с кнопкой на 2ГИС и Яндекс Карты и приёмом заявок в Telegram, ВКонтакте или MAX. Работает и по прямой ссылке без мессенджеров.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="notgleck: мобильные онлайн-витрины с заявками">
+  <meta name="twitter:description" content="Онлайн-витрины с картой и заявками в Telegram, ВКонтакте, MAX или по прямой ссылке.">
+
   <title>notgleck: мобильные онлайн-витрины с заявками для бизнеса</title>
+
+  <!-- Лёгкая векторная фавиконка без JS и Canvas roundRect -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%230C110F%27%2F%3E%3Cpath%20d%3D%27M23%2021L13%2032l10%2011M41%2021l10%2011-10%2011M35%2018l-6%2028%27%20fill%3D%27none%27%20stroke%3D%27%2338C78A%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Устанавливаем тему и флаг анимаций появления до первой отрисовки -->
+  <!-- Устанавливаем тему, цвет адресной строки и флаг анимаций появления до первой отрисовки -->
   <script>
-    (function () {
+    (() => {
       'use strict';
-      var theme = 'dark';
+      let theme = 'dark';
       try {
-        var saved = window.localStorage.getItem('notgleck-theme');
+        const saved = window.localStorage.getItem('notgleck-theme');
         if (saved === 'light' || saved === 'dark') {
           theme = saved;
         } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
           theme = 'light';
         }
-      } catch (e) {
+      } catch (err) {
         theme = 'dark';
       }
+
       document.documentElement.setAttribute('data-theme', theme);
 
-      var reduceMotion = false;
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', theme === 'light' ? '#F6F9F7' : '#0C110F');
+      }
+
+      let reduceMotion = false;
       try {
         reduceMotion = Boolean(
           window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
         );
-      } catch (e) {
+      } catch (err) {
         reduceMotion = false;
       }
 
       if (!reduceMotion && 'IntersectionObserver' in window) {
         document.documentElement.classList.add('js-reveal');
       }
-              try {
-          var c = document.createElement('canvas');
-          c.width = 64;
-          c.height = 64;
-          var ctx = c.getContext('2d');
-          if (ctx) {
-            ctx.fillStyle = '#0C110F';
-            ctx.beginPath();
-            ctx.roundRect(0, 0, 64, 64, 16);
-            ctx.fill();
-            ctx.strokeStyle = '#38C78A';
-            ctx.lineWidth = 5;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.beginPath();
-            ctx.moveTo(23, 21);
-            ctx.lineTo(13, 32);
-            ctx.lineTo(23, 43);
-            ctx.moveTo(41, 21);
-            ctx.lineTo(51, 32);
-            ctx.lineTo(41, 43);
-            ctx.moveTo(35, 18);
-            ctx.lineTo(29, 46);
-            ctx.stroke();
-            var link = document.createElement('link');
-            link.rel = 'icon';
-            link.type = 'image/png';
-            link.href = c.toDataURL('image/png');
-            document.head.appendChild(link);
-          }
-        } catch (e) {}
     })();
   </script>
 
@@ -172,7 +163,8 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 84px;
+      /* Привязываем отступ якорей к актуальной высоте липкой шапки */
+      scroll-padding-top: calc(var(--header-height) + 16px);
       background-color: var(--backdrop);
     }
 
@@ -236,9 +228,22 @@
       outline-offset: 3px;
     }
 
-    /* Табличные цифры вместо третьего моноширинного шрифта */
+    /* Табличные цифры для ровных цен, сроков и таймера */
     .tabular {
       font-variant-numeric: tabular-nums;
+    }
+
+    /* Текст только для программ чтения с экрана */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     .skip-link {
@@ -484,6 +489,7 @@
       letter-spacing: -0.035em;
       color: var(--text);
       overflow-wrap: break-word;
+      text-wrap: balance;
     }
 
     .hero-lead {
@@ -492,6 +498,7 @@
       font-size: var(--text-body);
       line-height: 1.6;
       color: var(--muted);
+      text-wrap: pretty;
     }
 
     .hero-cta-wrap {
@@ -517,6 +524,7 @@
       letter-spacing: -0.025em;
       color: var(--text);
       margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+      text-wrap: balance;
     }
 
     .section-lead {
@@ -526,6 +534,7 @@
       color: var(--muted);
       margin-top: -1rem;
       margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
+      text-wrap: pretty;
     }
 
     /* ==========================================================================
@@ -555,6 +564,7 @@
       line-height: 1.25;
       letter-spacing: -0.02em;
       color: var(--text);
+      text-wrap: balance;
     }
 
     .project-desc {
@@ -562,6 +572,7 @@
       font-size: var(--text-body);
       line-height: 1.6;
       color: var(--muted);
+      text-wrap: pretty;
     }
 
     .scope-note {
@@ -955,7 +966,7 @@
     }
 
     /* ==========================================================================
-       8. Остальные проекты (асимметричная сетка без вложенных рамок)
+       8. Остальные проекты и живое мини-превью трекера
        ========================================================================== */
     .projects-grid {
       display: grid;
@@ -984,7 +995,7 @@
     .project-item-full {
       grid-column: span 12;
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       gap: clamp(1.5rem, 4vw, 3rem);
       align-items: center;
     }
@@ -1002,49 +1013,193 @@
       border-top: 0;
     }
 
-    /* Лаконичная визуальная схема трекера */
-    .tracker-visual {
+    /* Живой интерактивный мини-виджет трекера вместо статичной заглушки */
+    .mini-tracker {
       display: flex;
       flex-direction: column;
       gap: 14px;
-      padding: 22px;
+      padding: 20px;
       border-radius: var(--radius-md);
       background-color: var(--surface);
     }
 
-    .tv-row {
-      display: grid;
-      grid-template-columns: 78px minmax(0, 1fr);
+    .mt-top {
+      display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .tv-label {
+    .mt-timer-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mt-caption {
       font-size: var(--text-sm);
       color: var(--muted);
-      white-space: nowrap;
     }
 
-    .tv-track {
-      height: 10px;
+    .mt-clock {
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .mt-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mt-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: var(--text-sm);
+    }
+
+    .mt-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mt-task {
+      /* Якорь для скрытого .mt-task-input, чтобы при клике и Tab не дёргало скролл */
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: var(--text-sm);
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .mt-task-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .mt-task-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      border-radius: 5px;
+      border: 1.5px solid var(--muted);
+      color: var(--accent-contrast);
+      transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+    }
+
+    .mt-task-check svg {
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+    }
+
+    .mt-task-input:checked + .mt-task-check {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .mt-task-input:checked + .mt-task-check svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .mt-task-input:focus-visible + .mt-task-check {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 2px;
+    }
+
+    .mt-task-input:checked ~ .mt-task-text {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .mt-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 4px;
+    }
+
+    .mt-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .mt-track {
+      height: 8px;
       border-radius: 99px;
       background-color: var(--surface-alt);
       overflow: hidden;
     }
 
-    .tv-fill {
+    .mt-fill {
       height: 100%;
+      width: 100%;
       border-radius: 99px;
       background-color: var(--accent);
-    }
-
-    .tv-fill-muted {
-      background-color: var(--muted);
-      opacity: 0.45;
+      transform-origin: left center;
+      transform: scaleX(0.5);
+      transition: transform var(--dur) var(--ease-out);
+      will-change: transform;
     }
 
     /* ==========================================================================
-       9. Форматы и стоимость + интерактивный калькулятор-конфигуратор
+       9. Как проходит работа (4 шага)
+       ========================================================================== */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 2.25rem);
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .process-step {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .process-num {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+
+    .process-title {
+      font-size: var(--text-body);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .process-desc {
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       10. Форматы и стоимость + интерактивный калькулятор-конфигуратор
        ========================================================================== */
     .pricing-list {
       border-top: 1px solid var(--line);
@@ -1113,6 +1268,7 @@
       line-height: 1.25;
       letter-spacing: -0.02em;
       color: var(--text);
+      text-wrap: balance;
     }
 
     .calc-group-label {
@@ -1370,7 +1526,7 @@
     }
 
     /* ==========================================================================
-       10. Контакты
+       11. Контакты
        ========================================================================== */
     .contact-lead {
       max-width: 65ch;
@@ -1433,7 +1589,7 @@
     }
 
     /* ==========================================================================
-       11. Подвал, тост и диалог ручного копирования
+       12. Подвал, тост и диалог ручного копирования
        ========================================================================== */
     .site-footer {
       position: relative;
@@ -1450,13 +1606,37 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px 20px;
+      gap: 12px 24px;
+    }
+
+    .footer-brand-wrap {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 16px;
     }
 
     .footer-brand {
       font-weight: 700;
       color: var(--text);
       letter-spacing: -0.02em;
+    }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
+    .footer-link {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color var(--dur) var(--ease-out);
+    }
+
+    .footer-link:hover {
+      color: var(--text);
     }
 
     .toast {
@@ -1538,7 +1718,7 @@
     }
 
     /* ==========================================================================
-       12. Адаптивные перестроения
+       13. Адаптивные перестроения
        ========================================================================== */
     @media (max-width: 900px) {
       .flagship {
@@ -1552,6 +1732,10 @@
 
       .project-item-full {
         grid-template-columns: minmax(0, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .pricing-row {
@@ -1612,6 +1796,11 @@
         padding: 16px;
       }
 
+      .process-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+      }
+
       .calculator {
         padding: 18px 16px;
       }
@@ -1639,11 +1828,6 @@
       .contact-actions {
         width: 100%;
         justify-content: flex-start;
-      }
-
-      .tv-row {
-        grid-template-columns: 70px minmax(0, 1fr);
-        gap: 10px;
       }
     }
 
@@ -1771,10 +1955,16 @@
       <section class="hero" id="top">
         <div class="container hero-parallax-content" id="heroParallaxContent">
           <h1 class="hero-title">Мобильные онлайн-витрины с заявками для малого бизнеса</h1>
-          <p class="hero-lead">Онлайн-витрина с кнопкой на карты (2ГИС и Яндекс Карты) и заявками в Telegram, ВКонтакте или MAX. Работает и по прямой ссылке без мессенджеров.</p>
+          <p class="hero-lead">Онлайн-витрина с кнопкой на 2ГИС и Яндекс Карты и заявками в Telegram, ВКонтакте или MAX. Работает и по прямой ссылке без мессенджеров.</p>
           <div class="hero-cta-wrap">
-            <a href="https://utkinnkrut.github.io/demo-/" class="btn btn-primary">
+            <a
+              href="https://utkinnkrut.github.io/demo-/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
               <span>Открыть живое демо (13 ниш)</span>
+              <span class="sr-only"> (откроется в новой вкладке)</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M7 17 17 7"></path>
                 <path d="M7 7h10v10"></path>
@@ -1785,7 +1975,7 @@
       </section>
     </div>
 
-    <!-- Перекрывающий слой с проектами, тарифами и контактами -->
+    <!-- Перекрывающий слой с проектами, процессом, тарифами и контактами -->
     <div class="content-layer">
       <!-- Реализованные проекты -->
       <section class="section" id="projects" aria-labelledby="projects-heading">
@@ -1794,13 +1984,19 @@
 
           <article class="flagship" aria-labelledby="flagship-title" data-reveal>
             <div class="flagship-content">
-              <h3 class="project-title" id="flagship-title">Мобильная онлайн-витрина с заявками для 13 ниш бизнеса</h3>
-              <p class="project-desc">Готовая мобильная онлайн-витрина без скачивания для записи (8 ниш) и локальной доставки (5 ниш: цветы, кондитерская, подарки, ремонт, клининг). Для цветочных магазинов и доставки это прямые заказы от постоянных клиентов с комиссией 0%, без потери около 30% на маркетплейсах. Внутри: кнопка на 2ГИС и Яндекс Карты, отправка заявок в Telegram, ВКонтакте или MAX (работает и по прямой ссылке), живая примерка цветов с автокоррекцией контраста и проверка телефона РФ.</p>
-              <p class="scope-note">В базовой версии для записи клиент выбирает желаемое время, заявка падает администратору в чат, и он подтверждает запись одним сообщением. Сложный автокалендарь и онлайн-эквайринг в базу не входят и подключаются опционально.</p>
+              <h3 class="project-title" id="flagship-title">Онлайн-витрина для 13 ниш бизнеса</h3>
+              <p class="project-desc">Шаблонная мобильная витрина для записи (8 ниш) и локальной доставки (5 ниш: цветы, кондитерская, подарки, ремонт, клининг). Для цветочных и доставки это прямые заказы от постоянных клиентов с комиссией 0% вместо ~30% на маркетплейсах. Внутри: живая примерка фирменных цветов с автокоррекцией контраста и проверка телефона РФ.</p>
+              <p class="scope-note">В базе запись работает просто: клиент выбирает удобное время, администратор подтверждает его одним сообщением в чате. Автокалендарь и эквайринг подключаются отдельно.</p>
               <p class="project-stack">HTML5, CSS3, Vanilla JS, Canvas API</p>
               <div class="flagship-action">
-                <a href="https://utkinnkrut.github.io/demo-/" class="text-link">
+                <a
+                  href="https://utkinnkrut.github.io/demo-/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                >
                   <span>Открыть полное демо</span>
+                  <span class="sr-only"> (откроется в новой вкладке)</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14"></path>
                     <path d="m12 5 7 7-7 7"></path>
@@ -1871,7 +2067,7 @@
           <div class="projects-grid">
             <article class="project-item project-item-wide" data-reveal>
               <h3 class="project-title">ИИ-наставник в Telegram</h3>
-              <p class="project-desc">Умный бот для подготовки к экзаменам с проверкой рукописных и текстовых решений, пошаговыми подсказками и поддержкой формул без вылетов при сбоях сети.</p>
+              <p class="project-desc">Бот для подготовки к экзаменам с проверкой рукописных и текстовых решений, пошаговыми подсказками и поддержкой формул без вылетов при сбоях сети.</p>
               <p class="project-stack">Python, pyTelegramBotAPI, Google Gemini API</p>
             </article>
 
@@ -1884,22 +2080,53 @@
             <article class="project-item project-item-full" data-reveal>
               <div class="project-item-text">
                 <h3 class="project-title">Автономный трекер прогресса и таймер</h3>
-                <p class="project-desc">Однофайловое веб-приложение с локальной базой данных, фильтрацией задач и аналитикой в браузере.</p>
+                <p class="project-desc">Работает целиком в браузере с локальной базой данных, фильтрацией задач и таймером фокуса. Рядом кликабельное мини-превью логики.</p>
                 <p class="project-stack">HTML5, CSS3, JavaScript, LocalStorage</p>
               </div>
 
-              <div class="tracker-visual" aria-hidden="true">
-                <div class="tv-row">
-                  <span class="tv-label">Фокус</span>
-                  <div class="tv-track"><div class="tv-fill" style="width: 82%;"></div></div>
+              <!-- Интерактивное мини-превью таймера и чек-листа вместо статичных полосок -->
+              <div class="mini-tracker" aria-label="Интерактивное мини-превью трекера и таймера">
+                <div class="mt-top">
+                  <div class="mt-timer-group">
+                    <span class="mt-caption">Живое мини-превью</span>
+                    <span class="mt-clock tabular" id="mtClock" aria-live="off">25:00</span>
+                  </div>
+                  <div class="mt-controls">
+                    <button type="button" class="btn btn-quiet mt-btn" id="mtToggleBtn">Старт</button>
+                    <button type="button" class="btn btn-ghost mt-btn" id="mtResetBtn">Сброс</button>
+                  </div>
                 </div>
-                <div class="tv-row">
-                  <span class="tv-label">Задачи</span>
-                  <div class="tv-track"><div class="tv-fill" style="width: 64%;"></div></div>
+
+                <div class="mt-tasks" role="group" aria-label="Пример списка задач">
+                  <label class="mt-task">
+                    <input type="checkbox" class="mt-task-input" checked>
+                    <span class="mt-task-check" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                    <span class="mt-task-text">Собрать прайс услуг</span>
+                  </label>
+
+                  <label class="mt-task">
+                    <input type="checkbox" class="mt-task-input">
+                    <span class="mt-task-check" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                    <span class="mt-task-text">Добавить ссылки на карты</span>
+                  </label>
                 </div>
-                <div class="tv-row">
-                  <span class="tv-label">Паузы</span>
-                  <div class="tv-track"><div class="tv-fill tv-fill-muted" style="width: 32%;"></div></div>
+
+                <div class="mt-progress-wrap">
+                  <div class="mt-progress-head tabular">
+                    <span>Прогресс</span>
+                    <span id="mtProgressLabel">1 из 2</span>
+                  </div>
+                  <div class="mt-track" aria-hidden="true">
+                    <div class="mt-fill" id="mtProgressFill"></div>
+                  </div>
                 </div>
               </div>
             </article>
@@ -1907,18 +2134,48 @@
         </div>
       </section>
 
+      <!-- Как проходит работа -->
+      <section class="section" id="process" aria-labelledby="process-heading">
+        <div class="container">
+          <h2 class="section-title" id="process-heading" data-reveal>Как проходит работа</h2>
+
+          <ol class="process-grid" data-reveal>
+            <li class="process-step">
+              <span class="process-num tabular">01</span>
+              <h3 class="process-title">Заявка и задача</h3>
+              <p class="process-desc">Пишете в Telegram или ВК: называете нишу, формат витрины и куда удобно принимать заявки.</p>
+            </li>
+            <li class="process-step">
+              <span class="process-num tabular">02</span>
+              <h3 class="process-title">Сборка под вас</h3>
+              <p class="process-desc">Настраиваем цвета бренда, услуги, ссылки на карты и шаблон сообщения с заявкой в ваш чат.</p>
+            </li>
+            <li class="process-step">
+              <span class="process-num tabular">03</span>
+              <h3 class="process-title">Проверка с телефона</h3>
+              <p class="process-desc">Тестируете рабочую ссылку вживую на своём смартфоне и при необходимости согласуем правки.</p>
+            </li>
+            <li class="process-step">
+              <span class="process-num tabular">04</span>
+              <h3 class="process-title">Запуск и передача</h3>
+              <p class="process-desc">Публикуем витрину, отдаём готовые ссылки и при желании остаёмся на связи для поддержки и обновлений.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       <!-- Форматы и стоимость -->
       <section class="section" id="pricing" aria-labelledby="pricing-heading">
         <div class="container">
           <h2 class="section-title" id="pricing-heading" data-reveal>Форматы и стоимость</h2>
-          <p class="section-lead tabular" data-reveal>Стартовые цены действуют для первых 3–5 кейсов за отзыв. Для цветочных магазинов и доставки это прямые заказы без комиссии около 30% на маркетплейсах.</p>
+          <p class="section-lead tabular" data-reveal>Стартовые цены действуют для первых 3–5 кейсов за отзыв.</p>
 
           <ul class="pricing-list" data-reveal>
             <li class="pricing-row">
               <div class="pricing-name">Мобильная онлайн-витрина / мини-приложение с заявками</div>
               <div class="pricing-desc">
-                Витрина с прайсом, кнопкой на 2ГИС и Яндекс Карты и заявками в Telegram, ВКонтакте или MAX. Работает и без мессенджеров по прямой ссылке.
-                <span class="pricing-note tabular">Спеццена для первых 3–5 кейсов за отзыв (обычная цена: от 4 000–7 500 ₽).</span>
+                Витрина с прайсом, кнопкой на карты и приёмом заявок в Telegram, ВКонтакте, MAX или по прямой ссылке.
+                <span class="pricing-note tabular">Спеццена для первых 3–5 кейсов за отзыв (обычная цена: 4 000–7 500 ₽).</span>
               </div>
               <div class="pricing-price tabular">от 2 000 ₽</div>
               <div class="pricing-time tabular">2–4 дня</div>
@@ -1927,7 +2184,7 @@
               <div class="pricing-name">Связка «витрина + бот приёма заявок + простая смена прайса»</div>
               <div class="pricing-desc">
                 Онлайн-витрина, приём и пересылка заявок в удобный чат и простое обновление цен и позиций без обращения к разработчику.
-                <span class="pricing-note tabular">Спеццена для первых 3–5 кейсов за отзыв (обычная цена: от 7 500–15 000 ₽).</span>
+                <span class="pricing-note tabular">Спеццена для первых 3–5 кейсов за отзыв (обычная цена: 7 500–15 000 ₽).</span>
               </div>
               <div class="pricing-price tabular">от 4 000 ₽</div>
               <div class="pricing-time tabular">4–7 дней</div>
@@ -1936,7 +2193,7 @@
               <div class="pricing-name">Расширенный запуск под ключ</div>
               <div class="pricing-desc">
                 Автокалендарь свободных слотов, онлайн-оплата (эквайринг), связка с Google Таблицами или CRM, при необходимости ИИ-консультант.
-                <span class="pricing-note tabular">Точная вилка зависит от интеграций (обычная цена: от 12 500–22 500 ₽).</span>
+                <span class="pricing-note tabular">Точная вилка зависит от интеграций (обычная цена: 12 500–22 500 ₽).</span>
               </div>
               <div class="pricing-price tabular">от 7 000 ₽</div>
               <div class="pricing-time tabular">от 7 дней</div>
@@ -1949,7 +2206,7 @@
             </li>
           </ul>
 
-          <p class="scope-note scope-note-section" data-reveal>Честно о рамках базовой версии: клиент выбирает желаемое время, заявка падает администратору в чат, и он подтверждает запись одним сообщением. Сложный автокалендарь и онлайн-эквайринг в базу не входят и добавляются опционально за доплату.</p>
+          <p class="scope-note scope-note-section" data-reveal>В базовой версии подтверждение записи происходит вручную в чате; автокалендарь и онлайн-эквайринг добавляются опционально за доплату.</p>
 
           <!-- Интерактивный калькулятор-конфигуратор с понятной вилкой цен -->
           <div class="calculator" id="calculator" aria-labelledby="calc-heading" data-reveal>
@@ -1977,7 +2234,7 @@
                 <label class="calc-base-option">
                   <input type="radio" class="calc-base-input" name="calcBase" value="turnkey">
                   <span class="calc-base-face">
-                    <span class="calc-base-name">Под ключ с календарём и оплатой</span>
+                    <span class="calc-base-name">Под ключ: календарь, оплата, CRM</span>
                     <span class="calc-base-meta tabular">от 7 000 ₽ · от 7 дней</span>
                   </span>
                 </label>
@@ -2057,8 +2314,8 @@
             <div class="calc-summary">
               <div class="calc-totals">
                 <p class="calc-total-price tabular" id="calcTotalPrice" aria-live="polite" aria-atomic="true">от 2 000 ₽</p>
-                <p class="calc-regular-line tabular" id="calcRegularLine">Спеццена для первых 3–5 кейсов за отзыв (обычная цена: от 4 000–7 500 ₽). Срок: 2–4 дня.</p>
-                <p class="calc-scope-line" id="calcScopeLine">В базовой версии клиент выбирает желаемое время, администратор подтверждает запись одним сообщением в чате (без автокалендаря и онлайн-оплаты). Точный расчёт подскажет менеджер <a href="https://t.me/arkovbog" class="calc-inline-link" target="_blank" rel="noopener noreferrer">@arkovbog</a>.</p>
+                <p class="calc-regular-line tabular" id="calcRegularLine">Спеццена для первых 3–5 кейсов за отзыв (обычная: 4 000–7 500 ₽). Срок: 2–4 дня.</p>
+                <p class="calc-scope-line" id="calcScopeLine"><span id="calcScopeText">Базовая версия: ручное подтверждение времени в чате (без автокалендаря и оплаты). Точный расчёт подскажет менеджер </span><a href="https://t.me/itmanager09" id="calcManagerLink" class="calc-inline-link" target="_blank" rel="noopener noreferrer">@itmanager09</a>.</p>
               </div>
 
               <div class="calc-actions">
@@ -2247,8 +2504,17 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span class="footer-brand">notgleck</span>
-      <span>Мобильные онлайн-витрины с заявками для малого бизнеса</span>
+      <div class="footer-brand-wrap">
+        <span class="footer-brand">notgleck</span>
+        <span>Мобильные онлайн-витрины с заявками для малого бизнеса</span>
+      </div>
+
+      <nav class="footer-nav" aria-label="Навигация по разделам">
+        <a href="#projects" class="footer-link">Проекты</a>
+        <a href="#process" class="footer-link">Как работаем</a>
+        <a href="#pricing" class="footer-link">Цены</a>
+        <a href="#contact" class="footer-link">Контакты</a>
+      </nav>
     </div>
   </footer>
 
@@ -2266,18 +2532,20 @@
   </dialog>
 
   <script>
-    (function () {
+    (() => {
       'use strict';
 
       /* ======================================================================
-         1. Общие ссылки и медиа-запросы
+         1. Общие ссылки, медиа-запросы и безопасное хранилище
          ====================================================================== */
-      var root = document.documentElement;
-      var THEME_KEY = 'notgleck-theme';
-      var themeToggle = document.getElementById('themeToggle');
-      var themeMedia = null;
-      var tiltReducedMotion = null;
-      var finePointerMedia = null;
+      const root = document.documentElement;
+      const THEME_KEY = 'notgleck-theme';
+      const themeToggle = document.getElementById('themeToggle');
+      const metaThemeColor = document.getElementById('metaThemeColor');
+
+      let themeMedia = null;
+      let tiltReducedMotion = null;
+      let finePointerMedia = null;
 
       try {
         if (window.matchMedia) {
@@ -2285,38 +2553,42 @@
           tiltReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
           finePointerMedia = window.matchMedia('(hover: hover) and (pointer: fine)');
         }
-      } catch (e) {
+      } catch (err) {
         themeMedia = null;
         tiltReducedMotion = null;
         finePointerMedia = null;
       }
 
       /* ======================================================================
-         2. Переключение тёмной и светлой темы
+         2. Переключение тёмной и светлой темы (+ синхронизация theme-color)
          ====================================================================== */
-      function getCurrentTheme() {
-        return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      }
+      const phoneScreen = document.getElementById('phoneScreen');
 
-      function updateThemeButtonLabel(theme) {
+      const getCurrentTheme = () => (root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+      const updateThemeButtonLabel = (theme) => {
         if (!themeToggle) return;
-        var label = theme === 'light'
+        const label = theme === 'light'
           ? 'Включить тёмную тему'
           : 'Включить светлую тему';
         themeToggle.setAttribute('aria-label', label);
         themeToggle.setAttribute('title', label);
         themeToggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-      }
+      };
 
-      function applyTheme(theme, persist) {
-        var next = theme === 'light' ? 'light' : 'dark';
+      const applyTheme = (theme, persist) => {
+        const next = theme === 'light' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
         updateThemeButtonLabel(next);
+
+        if (metaThemeColor) {
+          metaThemeColor.setAttribute('content', next === 'light' ? '#F6F9F7' : '#0C110F');
+        }
 
         if (persist) {
           try {
             window.localStorage.setItem(THEME_KEY, next);
-          } catch (e) {
+          } catch (err) {
             /* Хранилище может быть недоступно в приватном режиме */
           }
         }
@@ -2324,23 +2596,23 @@
         if (typeof applyPhoneAccent === 'function' && phoneScreen) {
           applyPhoneAccent();
         }
-      }
+      };
 
       updateThemeButtonLabel(getCurrentTheme());
 
       if (themeToggle) {
-        themeToggle.addEventListener('click', function () {
-          var nextTheme = getCurrentTheme() === 'light' ? 'dark' : 'light';
+        themeToggle.addEventListener('click', () => {
+          const nextTheme = getCurrentTheme() === 'light' ? 'dark' : 'light';
           applyTheme(nextTheme, true);
         });
       }
 
       if (themeMedia && typeof themeMedia.addEventListener === 'function') {
-        themeMedia.addEventListener('change', function (event) {
-          var saved = null;
+        themeMedia.addEventListener('change', (event) => {
+          let saved = null;
           try {
             saved = window.localStorage.getItem(THEME_KEY);
-          } catch (e) {
+          } catch (err) {
             saved = null;
           }
           if (saved !== 'light' && saved !== 'dark') {
@@ -2352,31 +2624,33 @@
       /* ======================================================================
          3. Липкая шапка и Sticky Hero Parallax (только GPU-свойства)
          ====================================================================== */
-      var siteHeader = document.getElementById('siteHeader');
-      var heroSticky = document.getElementById('heroSticky');
-      var heroParallaxContent = document.getElementById('heroParallaxContent');
-      var brandLink = document.querySelector('.brand');
-      var parallaxTicking = false;
+      const siteHeader = document.getElementById('siteHeader');
+      const heroSticky = document.getElementById('heroSticky');
+      const heroParallaxContent = document.getElementById('heroParallaxContent');
+      const brandLink = document.querySelector('.brand');
+      let parallaxTicking = false;
 
-      function updateHeaderHeight() {
+      const isReducedMotion = () => Boolean(tiltReducedMotion && tiltReducedMotion.matches);
+
+      const updateHeaderHeight = () => {
         if (!siteHeader) return;
-        var height = Math.ceil(siteHeader.getBoundingClientRect().height);
+        const height = Math.ceil(siteHeader.getBoundingClientRect().height);
         if (height > 0) {
-          root.style.setProperty('--header-height', height + 'px');
+          root.style.setProperty('--header-height', `${height}px`);
         }
-      }
+      };
 
-      function resetHeroParallax() {
+      const resetHeroParallax = () => {
         if (!heroParallaxContent) return;
         heroParallaxContent.style.transform = '';
         heroParallaxContent.style.opacity = '';
         heroParallaxContent.style.visibility = '';
         heroParallaxContent.style.pointerEvents = '';
-      }
+      };
 
-      function updateScrollEffects() {
+      const updateScrollEffects = () => {
         parallaxTicking = false;
-        var scrollY = window.scrollY || window.pageYOffset || 0;
+        const scrollY = window.scrollY || window.pageYOffset || 0;
 
         if (siteHeader) {
           siteHeader.classList.toggle('is-scrolled', scrollY > 8);
@@ -2384,24 +2658,24 @@
 
         if (!heroSticky || !heroParallaxContent) return;
 
-        if (tiltReducedMotion && tiltReducedMotion.matches) {
+        if (isReducedMotion()) {
           resetHeroParallax();
           return;
         }
 
-        var heroHeight = Math.max(heroSticky.offsetHeight, 1);
-        var progress = Math.min(Math.max(scrollY / heroHeight, 0), 1);
-        var offsetY = (progress * Math.min(heroHeight * 0.24, 96)).toFixed(2);
-        var scale = (1 - progress * 0.06).toFixed(4);
-        var opacity = Math.max(0, 1 - progress * 1.15);
+        const heroHeight = Math.max(heroSticky.offsetHeight, 1);
+        const progress = Math.min(Math.max(scrollY / heroHeight, 0), 1);
+        const offsetY = (progress * Math.min(heroHeight * 0.24, 96)).toFixed(2);
+        const scale = (1 - progress * 0.06).toFixed(4);
+        const opacity = Math.max(0, 1 - progress * 1.15);
 
-        heroParallaxContent.style.transform = 'translate3d(0, ' + offsetY + 'px, 0) scale(' + scale + ')';
+        heroParallaxContent.style.transform = `translate3d(0, ${offsetY}px, 0) scale(${scale})`;
         heroParallaxContent.style.opacity = opacity.toFixed(3);
         heroParallaxContent.style.visibility = progress >= 1 || opacity <= 0.01 ? 'hidden' : 'visible';
         heroParallaxContent.style.pointerEvents = progress >= 0.85 ? 'none' : 'auto';
-      }
+      };
 
-      function scheduleScrollUpdate() {
+      const scheduleScrollUpdate = () => {
         if (parallaxTicking) return;
         parallaxTicking = true;
         if (typeof window.requestAnimationFrame === 'function') {
@@ -2409,19 +2683,19 @@
         } else {
           updateScrollEffects();
         }
-      }
+      };
 
       updateHeaderHeight();
       updateScrollEffects();
 
       window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
-      window.addEventListener('resize', function () {
+      window.addEventListener('resize', () => {
         updateHeaderHeight();
         scheduleScrollUpdate();
       }, { passive: true });
 
       if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
-        document.fonts.ready.then(function () {
+        document.fonts.ready.then(() => {
           updateHeaderHeight();
           scheduleScrollUpdate();
         });
@@ -2432,28 +2706,141 @@
       }
 
       if (brandLink) {
-        brandLink.addEventListener('click', function (event) {
+        brandLink.addEventListener('click', (event) => {
           event.preventDefault();
-          var behavior = tiltReducedMotion && tiltReducedMotion.matches ? 'auto' : 'smooth';
+          const behavior = isReducedMotion() ? 'auto' : 'smooth';
           try {
-            window.scrollTo({ top: 0, behavior: behavior });
-          } catch (e) {
+            window.scrollTo({ top: 0, behavior });
+          } catch (err) {
             window.scrollTo(0, 0);
           }
         });
       }
 
       /* ======================================================================
-         4. Интерактивный макет смартфона (3 ниши, 4 цвета, автоконтраст)
+         4. Тост и копирование в буфер обмена (объявлено выше для переиспользования)
          ====================================================================== */
-      var SWATCHES = [
+      const toastEl = document.getElementById('toast');
+      const copyDialog = document.getElementById('copyDialog');
+      const copyDialogInput = document.getElementById('copyDialogInput');
+      const copyDialogClose = document.getElementById('copyDialogClose');
+      let toastTimer = null;
+
+      const showToast = (message) => {
+        if (!toastEl) return;
+        if (toastTimer) {
+          window.clearTimeout(toastTimer);
+        }
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        toastTimer = window.setTimeout(() => {
+          toastEl.classList.remove('is-visible');
+        }, 3200);
+      };
+
+      const legacyExecCopy = (text) => {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-9999px';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+
+        let ok = false;
+        try {
+          area.select();
+          area.setSelectionRange(0, area.value.length);
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(area);
+        return ok;
+      };
+
+      const openManualCopyDialog = (text) => {
+        if (!copyDialog || !copyDialogInput) {
+          showToast('Не удалось скопировать автоматически');
+          return;
+        }
+        copyDialogInput.value = text;
+        try {
+          if (typeof copyDialog.showModal === 'function') {
+            copyDialog.showModal();
+          } else {
+            copyDialog.setAttribute('open', '');
+          }
+          copyDialogInput.focus();
+          copyDialogInput.select();
+        } catch (err) {
+          showToast('Не удалось скопировать автоматически');
+        }
+      };
+
+      if (copyDialogClose && copyDialog) {
+        copyDialogClose.addEventListener('click', () => {
+          if (typeof copyDialog.close === 'function') {
+            copyDialog.close();
+          } else {
+            copyDialog.removeAttribute('open');
+          }
+        });
+      }
+
+      if (copyDialog) {
+        copyDialog.addEventListener('click', (event) => {
+          if (event.target === copyDialog && typeof copyDialog.close === 'function') {
+            copyDialog.close();
+          }
+        });
+      }
+
+      const copyText = (text, successMessage) => {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(successMessage);
+          }).catch(() => {
+            if (legacyExecCopy(text)) {
+              showToast(successMessage);
+            } else {
+              openManualCopyDialog(text);
+            }
+          });
+          return;
+        }
+
+        if (legacyExecCopy(text)) {
+          showToast(successMessage);
+        } else {
+          openManualCopyDialog(text);
+        }
+      };
+
+      const copyTextNonBlocking = (text, copiedMessage, fallbackMessage) => {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(copiedMessage);
+          }).catch(() => {
+            showToast(legacyExecCopy(text) ? copiedMessage : fallbackMessage);
+          });
+          return;
+        }
+
+        showToast(legacyExecCopy(text) ? copiedMessage : fallbackMessage);
+      };
+
+      /* ======================================================================
+         5. Интерактивный макет смартфона (3 ниши, 4 цвета, автоконтраст)
+         ====================================================================== */
+      const SWATCHES = [
         { name: 'Хвойный', hex: '#38C78A' },
         { name: 'Кобальт', hex: '#2F80ED' },
         { name: 'Янтарь', hex: '#D97706' },
         { name: 'Бордо', hex: '#C04A6E' }
       ];
 
-      var NICHES = {
+      const NICHES = {
         barber: {
           tabId: 'tab-barber',
           brand: 'Север',
@@ -2498,74 +2885,70 @@
         }
       };
 
-      var activeNiche = 'barber';
-      var activeSwatchIndex = 0;
-      var selectedServiceIndex = 0;
-      var phoneSwitchTimer = null;
+      let activeNiche = 'barber';
+      let activeSwatchIndex = 0;
+      let selectedServiceIndex = 0;
+      let phoneSwitchTimer = null;
 
-      var swatchGroup = document.getElementById('swatchGroup');
-      var phoneScreen = document.getElementById('phoneScreen');
-      var contrastNote = document.getElementById('contrastNote');
-      var nicheTabs = Array.prototype.slice.call(document.querySelectorAll('.seg-btn[data-niche]'));
+      const swatchGroup = document.getElementById('swatchGroup');
+      const contrastNote = document.getElementById('contrastNote');
+      const nicheTabs = Array.from(document.querySelectorAll('.seg-btn[data-niche]'));
 
-      function parseHex(hex) {
-        var match = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      const parseHex = (hex) => {
+        const match = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
         if (!match) return { r: 56, g: 199, b: 138 };
         return {
           r: parseInt(match[1], 16),
           g: parseInt(match[2], 16),
           b: parseInt(match[3], 16)
         };
-      }
+      };
 
-      function rgbToHex(rgb) {
-        function toPair(val) {
-          var clamped = Math.max(0, Math.min(255, Math.round(val)));
-          var s = clamped.toString(16);
-          return s.length === 1 ? '0' + s : s;
-        }
-        return '#' + toPair(rgb.r) + toPair(rgb.g) + toPair(rgb.b);
-      }
-
-      function toLinear(channel) {
-        var v = channel / 255;
-        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-      }
-
-      function relativeLuminance(rgb) {
-        return 0.2126 * toLinear(rgb.r) + 0.7152 * toLinear(rgb.g) + 0.0722 * toLinear(rgb.b);
-      }
-
-      function contrastRatio(rgbA, rgbB) {
-        var l1 = relativeLuminance(rgbA);
-        var l2 = relativeLuminance(rgbB);
-        var lighter = Math.max(l1, l2);
-        var darker = Math.min(l1, l2);
-        return (lighter + 0.05) / (darker + 0.05);
-      }
-
-      function mixRgb(rgbA, rgbB, ratio) {
-        return {
-          r: rgbA.r + (rgbB.r - rgbA.r) * ratio,
-          g: rgbA.g + (rgbB.g - rgbA.g) * ratio,
-          b: rgbA.b + (rgbB.b - rgbA.b) * ratio
+      const rgbToHex = (rgb) => {
+        const toPair = (val) => {
+          const clamped = Math.max(0, Math.min(255, Math.round(val)));
+          return clamped.toString(16).padStart(2, '0');
         };
-      }
+        return `#${toPair(rgb.r)}${toPair(rgb.g)}${toPair(rgb.b)}`;
+      };
 
-      function ensureButtonContrast(baseHex) {
-        var baseRgb = parseHex(baseHex);
-        var darkText = parseHex('#06140E');
-        var lightText = parseHex('#FFFFFF');
-        var darkRatio = contrastRatio(baseRgb, darkText);
-        var lightRatio = contrastRatio(baseRgb, lightText);
-        var useDark = darkRatio >= lightRatio;
-        var textRgb = useDark ? darkText : lightText;
-        var currentRgb = baseRgb;
-        var step = 0;
+      const toLinear = (channel) => {
+        const v = channel / 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      };
 
-        while (contrastRatio(currentRgb, textRgb) < 4.7 && step < 18) {
+      const relativeLuminance = (rgb) => (
+        0.2126 * toLinear(rgb.r) + 0.7152 * toLinear(rgb.g) + 0.0722 * toLinear(rgb.b)
+      );
+
+      const contrastRatio = (rgbA, rgbB) => {
+        const l1 = relativeLuminance(rgbA);
+        const l2 = relativeLuminance(rgbB);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      };
+
+      /* Ограничиваем коэффициент смешивания диапазоном [0, 1] */
+      const mixRgb = (rgbA, rgbB, ratio) => {
+        const t = Math.max(0, Math.min(1, ratio));
+        return {
+          r: rgbA.r + (rgbB.r - rgbA.r) * t,
+          g: rgbA.g + (rgbB.g - rgbA.g) * t,
+          b: rgbA.b + (rgbB.b - rgbA.b) * t
+        };
+      };
+
+      const ensureButtonContrast = (baseHex) => {
+        const baseRgb = parseHex(baseHex);
+        const darkText = parseHex('#06140E');
+        const lightText = parseHex('#FFFFFF');
+        const useDark = contrastRatio(baseRgb, darkText) >= contrastRatio(baseRgb, lightText);
+        const textRgb = useDark ? darkText : lightText;
+        let currentRgb = baseRgb;
+        let step = 0;
+
+        while (contrastRatio(currentRgb, textRgb) < 4.7 && step < 20) {
           step += 1;
-          currentRgb = mixRgb(baseRgb, useDark ? lightText : darkText, step * 0.05);
+          currentRgb = mixRgb(baseRgb, useDark ? lightText : darkText, Math.min(1, step * 0.05));
         }
 
         return {
@@ -2574,66 +2957,66 @@
           textHex: useDark ? '#06140E' : '#FFFFFF',
           ratio: contrastRatio(currentRgb, textRgb)
         };
-      }
+      };
 
-      function ensureTextContrast(baseHex, surfaceHex) {
-        var baseRgb = parseHex(baseHex);
-        var surfaceRgb = parseHex(surfaceHex);
-        var isDarkSurface = relativeLuminance(surfaceRgb) < 0.2;
-        var targetRgb = parseHex(isDarkSurface ? '#EFF4F1' : '#111C17');
-        var currentRgb = baseRgb;
-        var step = 0;
+      const ensureTextContrast = (baseHex, surfaceHex) => {
+        const baseRgb = parseHex(baseHex);
+        const surfaceRgb = parseHex(surfaceHex);
+        const isDarkSurface = relativeLuminance(surfaceRgb) < 0.2;
+        const targetRgb = parseHex(isDarkSurface ? '#EFF4F1' : '#111C17');
+        let currentRgb = baseRgb;
+        let step = 0;
 
         while (contrastRatio(currentRgb, surfaceRgb) < 4.8 && step < 18) {
           step += 1;
-          currentRgb = mixRgb(baseRgb, targetRgb, step * 0.06);
+          currentRgb = mixRgb(baseRgb, targetRgb, Math.min(1, step * 0.06));
         }
 
         return {
           hex: rgbToHex(currentRgb),
           ratio: contrastRatio(currentRgb, surfaceRgb)
         };
-      }
+      };
 
       function applyPhoneAccent() {
         if (!phoneScreen) return;
-        var swatch = SWATCHES[activeSwatchIndex] || SWATCHES[0];
-        var isLight = getCurrentTheme() === 'light';
+        const swatch = SWATCHES[activeSwatchIndex] || SWATCHES[0];
+        const isLight = getCurrentTheme() === 'light';
         /* Проверяем контраст текста против более плотной подложки, чтобы держать запас выше WCAG AA */
-        var surfaceHex = isLight ? '#EAF1ED' : '#1B2622';
-        var buttonContrast = ensureButtonContrast(swatch.hex);
-        var textContrast = ensureTextContrast(swatch.hex, surfaceHex);
-        var softAlpha = isLight ? 0.12 : 0.15;
-        var glowAlpha = isLight ? 0.14 : 0.18;
-        var rgb = buttonContrast.bgRgb;
+        const surfaceHex = isLight ? '#EAF1ED' : '#1B2622';
+        const buttonContrast = ensureButtonContrast(swatch.hex);
+        const textContrast = ensureTextContrast(swatch.hex, surfaceHex);
+        const softAlpha = isLight ? 0.12 : 0.15;
+        const glowAlpha = isLight ? 0.14 : 0.18;
+        const { r, g, b } = buttonContrast.bgRgb;
 
         phoneScreen.style.setProperty('--pv-accent', buttonContrast.bgHex);
         phoneScreen.style.setProperty('--pv-accent-text', textContrast.hex);
         phoneScreen.style.setProperty('--pv-accent-contrast', buttonContrast.textHex);
-        phoneScreen.style.setProperty('--pv-accent-soft', 'rgba(' + Math.round(rgb.r) + ', ' + Math.round(rgb.g) + ', ' + Math.round(rgb.b) + ', ' + softAlpha + ')');
-        phoneScreen.style.setProperty('--pv-glow', 'rgba(' + Math.round(rgb.r) + ', ' + Math.round(rgb.g) + ', ' + Math.round(rgb.b) + ', ' + glowAlpha + ')');
+        phoneScreen.style.setProperty('--pv-accent-soft', `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, ${softAlpha})`);
+        phoneScreen.style.setProperty('--pv-glow', `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, ${glowAlpha})`);
 
         if (contrastNote) {
-          contrastNote.textContent = swatch.name + ': кнопка ' + buttonContrast.ratio.toFixed(1) + ':1, текст ' + textContrast.ratio.toFixed(1) + ':1 (WCAG AA)';
+          contrastNote.textContent = `${swatch.name}: кнопка ${buttonContrast.ratio.toFixed(1)}:1, текст ${textContrast.ratio.toFixed(1)}:1 (WCAG AA)`;
         }
       }
 
-      function renderSwatches() {
+      const renderSwatches = () => {
         if (!swatchGroup) return;
         swatchGroup.innerHTML = '';
 
-        SWATCHES.forEach(function (swatch, index) {
-          var btn = document.createElement('button');
+        SWATCHES.forEach((swatch, index) => {
+          const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'swatch-btn';
           btn.style.setProperty('--swatch-color', swatch.hex);
-          btn.setAttribute('aria-label', 'Цвет бренда: ' + swatch.name);
+          btn.setAttribute('aria-label', `Цвет бренда: ${swatch.name}`);
           btn.setAttribute('title', swatch.name);
           btn.setAttribute('aria-pressed', index === activeSwatchIndex ? 'true' : 'false');
 
-          btn.addEventListener('click', function () {
+          btn.addEventListener('click', () => {
             activeSwatchIndex = index;
-            Array.prototype.slice.call(swatchGroup.querySelectorAll('.swatch-btn')).forEach(function (el, i) {
+            Array.from(swatchGroup.querySelectorAll('.swatch-btn')).forEach((el, i) => {
               el.setAttribute('aria-pressed', i === activeSwatchIndex ? 'true' : 'false');
             });
             applyPhoneAccent();
@@ -2641,18 +3024,18 @@
 
           swatchGroup.appendChild(btn);
         });
-      }
+      };
 
-      function makeEl(tag, className, text) {
-        var el = document.createElement(tag);
+      const makeEl = (tag, className, text) => {
+        const el = document.createElement(tag);
         if (className) el.className = className;
         if (typeof text === 'string') el.textContent = text;
         return el;
-      }
+      };
 
-      function createPinIcon() {
-        var ns = 'http://www.w3.org/2000/svg';
-        var svg = document.createElementNS(ns, 'svg');
+      const createPinIcon = () => {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
         svg.setAttribute('width', '14');
         svg.setAttribute('height', '14');
         svg.setAttribute('viewBox', '0 0 24 24');
@@ -2663,9 +3046,9 @@
         svg.setAttribute('stroke-linejoin', 'round');
         svg.setAttribute('aria-hidden', 'true');
 
-        var path = document.createElementNS(ns, 'path');
+        const path = document.createElementNS(ns, 'path');
         path.setAttribute('d', 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z');
-        var circle = document.createElementNS(ns, 'circle');
+        const circle = document.createElementNS(ns, 'circle');
         circle.setAttribute('cx', '12');
         circle.setAttribute('cy', '10');
         circle.setAttribute('r', '3');
@@ -2673,19 +3056,19 @@
         svg.appendChild(path);
         svg.appendChild(circle);
         return svg;
-      }
+      };
 
-      function pulseTelegramCard(tgMsgEl) {
+      const pulseTelegramCard = (tgMsgEl) => {
         if (!tgMsgEl) return;
         tgMsgEl.classList.add('is-pulse');
-        window.setTimeout(function () {
+        window.setTimeout(() => {
           tgMsgEl.classList.remove('is-pulse');
         }, 120);
-      }
+      };
 
-      function renderPhone(nicheKey, animate) {
+      const renderPhone = (nicheKey, animate) => {
         if (!phoneScreen) return;
-        var data = NICHES[nicheKey] || NICHES.barber;
+        const data = NICHES[nicheKey] || NICHES.barber;
         phoneScreen.setAttribute('aria-labelledby', data.tabId);
 
         if (phoneSwitchTimer) {
@@ -2693,39 +3076,39 @@
           phoneSwitchTimer = null;
         }
 
-        function buildContent() {
+        const buildContent = () => {
           phoneScreen.innerHTML = '';
 
-          var speakerWrap = makeEl('div', 'phone-speaker-wrap');
+          const speakerWrap = makeEl('div', 'phone-speaker-wrap');
           speakerWrap.setAttribute('aria-hidden', 'true');
           speakerWrap.appendChild(makeEl('div', 'phone-speaker'));
           phoneScreen.appendChild(speakerWrap);
 
-          var header = makeEl('div', 'pv-header');
+          const header = makeEl('div', 'pv-header');
           header.appendChild(makeEl('div', 'pv-brand-name', data.brand));
           header.appendChild(makeEl('div', 'pv-brand-meta', data.meta));
 
-          var mapBtn = makeEl('button', 'pv-map-btn');
+          const mapBtn = makeEl('button', 'pv-map-btn');
           mapBtn.type = 'button';
           mapBtn.appendChild(createPinIcon());
           mapBtn.appendChild(makeEl('span', '', data.mapsLabel));
-          mapBtn.addEventListener('click', function () {
+          mapBtn.addEventListener('click', () => {
             showToast('В готовой витрине откроется точка в 2ГИС и Яндекс Картах');
           });
           header.appendChild(mapBtn);
 
           phoneScreen.appendChild(header);
 
-          var servicesList = makeEl('div', 'pv-services');
-          var tgSection = makeEl('div', 'pv-tg-section');
+          const servicesList = makeEl('div', 'pv-services');
+          const tgSection = makeEl('div', 'pv-tg-section');
           tgSection.appendChild(makeEl('div', 'pv-tg-heading', 'Пример заявки в чат (TG / ВК / MAX)'));
 
-          var tgCard = makeEl('div', 'pv-tg-message');
-          var tgTitle = makeEl('div', 'pv-tg-title', data.tgHeader);
-          var tgService = makeEl('div', 'pv-tg-line tabular');
-          var tgSlot = makeEl('div', 'pv-tg-line tabular');
-          var tgNote = makeEl('div', 'pv-tg-line tabular', data.clientNote);
-          var tgFlow = makeEl('div', 'pv-tg-flow', data.flowNote);
+          const tgCard = makeEl('div', 'pv-tg-message');
+          const tgTitle = makeEl('div', 'pv-tg-title', data.tgHeader);
+          const tgService = makeEl('div', 'pv-tg-line tabular');
+          const tgSlot = makeEl('div', 'pv-tg-line tabular');
+          const tgNote = makeEl('div', 'pv-tg-line tabular', data.clientNote);
+          const tgFlow = makeEl('div', 'pv-tg-flow', data.flowNote);
 
           tgCard.appendChild(tgTitle);
           tgCard.appendChild(tgService);
@@ -2734,31 +3117,31 @@
           tgCard.appendChild(tgFlow);
           tgSection.appendChild(tgCard);
 
-          function syncSelectedService(shouldPulse) {
-            var selected = data.services[selectedServiceIndex] || data.services[0];
-            Array.prototype.slice.call(servicesList.querySelectorAll('.pv-service-row')).forEach(function (row, idx) {
+          const syncSelectedService = (shouldPulse) => {
+            const selected = data.services[selectedServiceIndex] || data.services[0];
+            Array.from(servicesList.querySelectorAll('.pv-service-row')).forEach((row, idx) => {
               row.setAttribute('aria-pressed', idx === selectedServiceIndex ? 'true' : 'false');
             });
-            tgService.textContent = selected.name + ' · ' + selected.price;
+            tgService.textContent = `${selected.name} · ${selected.price}`;
             tgSlot.textContent = selected.slot;
             if (shouldPulse) {
               pulseTelegramCard(tgCard);
             }
-          }
+          };
 
-          data.services.forEach(function (service, idx) {
-            var row = makeEl('button', 'pv-service-row');
+          data.services.forEach((service, idx) => {
+            const row = makeEl('button', 'pv-service-row');
             row.type = 'button';
             row.setAttribute('aria-pressed', idx === selectedServiceIndex ? 'true' : 'false');
 
-            var info = makeEl('span', 'pv-service-info');
+            const info = makeEl('span', 'pv-service-info');
             info.appendChild(makeEl('span', 'pv-service-name', service.name));
             info.appendChild(makeEl('span', 'pv-service-sub', service.meta));
 
             row.appendChild(info);
             row.appendChild(makeEl('span', 'pv-service-price tabular', service.price));
 
-            row.addEventListener('click', function () {
+            row.addEventListener('click', () => {
               selectedServiceIndex = idx;
               syncSelectedService(true);
             });
@@ -2768,9 +3151,9 @@
 
           phoneScreen.appendChild(servicesList);
 
-          var ctaBtn = makeEl('button', 'pv-cta', data.ctaLabel);
+          const ctaBtn = makeEl('button', 'pv-cta', data.ctaLabel);
           ctaBtn.type = 'button';
-          ctaBtn.addEventListener('click', function () {
+          ctaBtn.addEventListener('click', () => {
             pulseTelegramCard(tgCard);
             showToast('Пример заявки обновлён для чата (TG / ВК / MAX)');
           });
@@ -2779,11 +3162,11 @@
           phoneScreen.appendChild(tgSection);
           syncSelectedService(false);
           applyPhoneAccent();
-        }
+        };
 
-        if (animate && !(tiltReducedMotion && tiltReducedMotion.matches)) {
+        if (animate && !isReducedMotion()) {
           phoneScreen.classList.add('is-switching');
-          phoneSwitchTimer = window.setTimeout(function () {
+          phoneSwitchTimer = window.setTimeout(() => {
             phoneSwitchTimer = null;
             buildContent();
             phoneScreen.classList.remove('is-switching');
@@ -2792,15 +3175,15 @@
           phoneScreen.classList.remove('is-switching');
           buildContent();
         }
-      }
+      };
 
-      function setActiveNiche(nicheKey, animate, focusTab) {
+      const setActiveNiche = (nicheKey, animate, focusTab) => {
         if (!NICHES[nicheKey]) return;
         activeNiche = nicheKey;
         selectedServiceIndex = 0;
 
-        nicheTabs.forEach(function (tab) {
-          var isSelected = tab.getAttribute('data-niche') === nicheKey;
+        nicheTabs.forEach((tab) => {
+          const isSelected = tab.getAttribute('data-niche') === nicheKey;
           tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
           tab.setAttribute('tabindex', isSelected ? '0' : '-1');
           if (isSelected && focusTab) {
@@ -2809,18 +3192,18 @@
         });
 
         renderPhone(nicheKey, animate);
-      }
+      };
 
-      nicheTabs.forEach(function (tab, index) {
-        tab.addEventListener('click', function () {
-          var key = tab.getAttribute('data-niche');
+      nicheTabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+          const key = tab.getAttribute('data-niche');
           if (key && key !== activeNiche) {
             setActiveNiche(key, true, false);
           }
         });
 
-        tab.addEventListener('keydown', function (event) {
-          var nextIndex = null;
+        tab.addEventListener('keydown', (event) => {
+          let nextIndex = null;
           if (event.key === 'ArrowRight') {
             nextIndex = (index + 1) % nicheTabs.length;
           } else if (event.key === 'ArrowLeft') {
@@ -2842,29 +3225,27 @@
       renderPhone(activeNiche, false);
 
       /* ======================================================================
-         5. Лёгкий 3D-tilt макета смартфона за курсором на ПК
+         6. Лёгкий 3D-tilt макета смартфона за курсором на ПК
          ====================================================================== */
-      var phoneStage = document.getElementById('phoneStage');
-      var phoneDevice = document.getElementById('phoneDevice');
-      var phoneSheenLayer = document.getElementById('phoneSheenLayer');
-      var tiltRaf = null;
-      var tiltTargetX = 0;
-      var tiltTargetY = 0;
-      var tiltSheenX = 0;
-      var tiltSheenY = 0;
-      var tiltHovering = false;
+      const phoneStage = document.getElementById('phoneStage');
+      const phoneDevice = document.getElementById('phoneDevice');
+      const phoneSheenLayer = document.getElementById('phoneSheenLayer');
+      let tiltRaf = null;
+      let tiltTargetX = 0;
+      let tiltTargetY = 0;
+      let tiltSheenX = 0;
+      let tiltSheenY = 0;
+      let tiltHovering = false;
 
-      function isTiltEnabled() {
-        return Boolean(
-          phoneStage &&
-          phoneDevice &&
-          finePointerMedia &&
-          finePointerMedia.matches &&
-          !(tiltReducedMotion && tiltReducedMotion.matches)
-        );
-      }
+      const isTiltEnabled = () => Boolean(
+        phoneStage &&
+        phoneDevice &&
+        finePointerMedia &&
+        finePointerMedia.matches &&
+        !isReducedMotion()
+      );
 
-      function renderTiltFrame() {
+      const renderTiltFrame = () => {
         tiltRaf = null;
         if (!phoneDevice) return;
 
@@ -2877,37 +3258,37 @@
           return;
         }
 
-        phoneDevice.style.transform = 'rotateX(' + tiltTargetX.toFixed(2) + 'deg) rotateY(' + tiltTargetY.toFixed(2) + 'deg)';
+        phoneDevice.style.transform = `rotateX(${tiltTargetX.toFixed(2)}deg) rotateY(${tiltTargetY.toFixed(2)}deg)`;
         if (phoneSheenLayer) {
           phoneSheenLayer.style.opacity = '1';
-          phoneSheenLayer.style.transform = 'translate3d(' + tiltSheenX.toFixed(1) + '%, ' + tiltSheenY.toFixed(1) + '%, 0)';
+          phoneSheenLayer.style.transform = `translate3d(${tiltSheenX.toFixed(1)}%, ${tiltSheenY.toFixed(1)}%, 0)`;
         }
-      }
+      };
 
-      function scheduleTiltFrame() {
+      const scheduleTiltFrame = () => {
         if (tiltRaf !== null) return;
         if (typeof window.requestAnimationFrame === 'function') {
           tiltRaf = window.requestAnimationFrame(renderTiltFrame);
         } else {
           renderTiltFrame();
         }
-      }
+      };
 
-      function resetTilt() {
+      const resetTilt = () => {
         tiltHovering = false;
         tiltTargetX = 0;
         tiltTargetY = 0;
         scheduleTiltFrame();
-      }
+      };
 
       if (phoneStage && phoneDevice) {
-        phoneStage.addEventListener('pointermove', function (event) {
+        phoneStage.addEventListener('pointermove', (event) => {
           if (!isTiltEnabled() || event.pointerType === 'touch') return;
-          var rect = phoneStage.getBoundingClientRect();
+          const rect = phoneStage.getBoundingClientRect();
           if (rect.width <= 0 || rect.height <= 0) return;
 
-          var normX = (event.clientX - rect.left) / rect.width - 0.5;
-          var normY = (event.clientY - rect.top) / rect.height - 0.5;
+          const normX = (event.clientX - rect.left) / rect.width - 0.5;
+          const normY = (event.clientY - rect.top) / rect.height - 0.5;
 
           tiltHovering = true;
           tiltTargetY = normX * 10;
@@ -2921,16 +3302,96 @@
         phoneStage.addEventListener('pointercancel', resetTilt);
 
         if (tiltReducedMotion && typeof tiltReducedMotion.addEventListener === 'function') {
-          tiltReducedMotion.addEventListener('change', function (event) {
+          tiltReducedMotion.addEventListener('change', (event) => {
             if (event.matches) resetTilt();
           });
         }
       }
 
       /* ======================================================================
-         6. Калькулятор-конфигуратор (вилка цен, честный скоуп, ссылка в TG)
+         7. Интерактивное мини-превью трекера прогресса и таймера
          ====================================================================== */
-      var CALC_BASES = {
+      const mtClock = document.getElementById('mtClock');
+      const mtToggleBtn = document.getElementById('mtToggleBtn');
+      const mtResetBtn = document.getElementById('mtResetBtn');
+      const mtTasks = Array.from(document.querySelectorAll('.mt-task-input'));
+      const mtProgressLabel = document.getElementById('mtProgressLabel');
+      const mtProgressFill = document.getElementById('mtProgressFill');
+
+      const DEFAULT_FOCUS_SECONDS = 25 * 60;
+      let focusSecondsLeft = DEFAULT_FOCUS_SECONDS;
+      let focusInterval = null;
+
+      const formatClock = (totalSeconds) => {
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      };
+
+      const stopFocusTimer = () => {
+        if (focusInterval !== null) {
+          window.clearInterval(focusInterval);
+          focusInterval = null;
+        }
+        if (mtToggleBtn) {
+          mtToggleBtn.textContent = 'Старт';
+        }
+      };
+
+      const syncMiniTrackerProgress = () => {
+        if (mtTasks.length === 0) return;
+        const done = mtTasks.filter((box) => box.checked).length;
+        const ratio = done / mtTasks.length;
+        if (mtProgressLabel) {
+          mtProgressLabel.textContent = `${done} из ${mtTasks.length}`;
+        }
+        if (mtProgressFill) {
+          mtProgressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+      };
+
+      if (mtToggleBtn && mtClock) {
+        mtToggleBtn.addEventListener('click', () => {
+          if (focusInterval !== null) {
+            stopFocusTimer();
+            return;
+          }
+          if (focusSecondsLeft <= 0) {
+            focusSecondsLeft = DEFAULT_FOCUS_SECONDS;
+            mtClock.textContent = formatClock(focusSecondsLeft);
+          }
+          mtToggleBtn.textContent = 'Пауза';
+          focusInterval = window.setInterval(() => {
+            focusSecondsLeft -= 1;
+            if (focusSecondsLeft <= 0) {
+              focusSecondsLeft = 0;
+              mtClock.textContent = formatClock(0);
+              stopFocusTimer();
+              showToast('Фокус-сессия завершена');
+              return;
+            }
+            mtClock.textContent = formatClock(focusSecondsLeft);
+          }, 1000);
+        });
+      }
+
+      if (mtResetBtn && mtClock) {
+        mtResetBtn.addEventListener('click', () => {
+          stopFocusTimer();
+          focusSecondsLeft = DEFAULT_FOCUS_SECONDS;
+          mtClock.textContent = formatClock(focusSecondsLeft);
+        });
+      }
+
+      mtTasks.forEach((box) => {
+        box.addEventListener('change', syncMiniTrackerProgress);
+      });
+      syncMiniTrackerProgress();
+
+      /* ======================================================================
+         8. Калькулятор-конфигуратор (вилка цен, честный скоуп, ссылка в TG)
+         ====================================================================== */
+      const CALC_BASES = {
         showcase: {
           name: 'Онлайн-витрина с заявками',
           shortName: 'онлайн-витрину с заявками',
@@ -2954,8 +3415,8 @@
           included: []
         },
         turnkey: {
-          name: 'Под ключ с календарём и оплатой',
-          shortName: 'запуск под ключ с календарём и оплатой',
+          name: 'Под ключ: календарь, оплата, CRM',
+          shortName: 'запуск под ключ (календарь, оплата, CRM)',
           price: 7000,
           regularMin: 12500,
           regularMax: 22500,
@@ -2966,7 +3427,7 @@
         }
       };
 
-      var CALC_OPTIONS = {
+      const CALC_OPTIONS = {
         content: {
           shortName: 'прайс и фото',
           price: 500,
@@ -3014,17 +3475,18 @@
         }
       };
 
-      var MANAGER_TG_BASE = 'https://t.me/itmanager09';
-      var baseInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="calcBase"]'));
-      var optionInputs = Array.prototype.slice.call(document.querySelectorAll('.calc-check-input[data-option]'));
-      var calcTotalPriceEl = document.getElementById('calcTotalPrice');
-      var calcRegularLineEl = document.getElementById('calcRegularLine');
-      var calcScopeLineEl = document.getElementById('calcScopeLine');
-      var calcTelegramBtn = document.getElementById('calcTelegramBtn');
-      var calcCopyBtn = document.getElementById('calcCopyBtn');
+      const MANAGER_TG_BASE = 'https://t.me/itmanager09';
+      const baseInputs = Array.from(document.querySelectorAll('input[name="calcBase"]'));
+      const optionInputs = Array.from(document.querySelectorAll('.calc-check-input[data-option]'));
+      const calcTotalPriceEl = document.getElementById('calcTotalPrice');
+      const calcRegularLineEl = document.getElementById('calcRegularLine');
+      const calcScopeTextEl = document.getElementById('calcScopeText');
+      const calcManagerLinkEl = document.getElementById('calcManagerLink');
+      const calcTelegramBtn = document.getElementById('calcTelegramBtn');
+      const calcCopyBtn = document.getElementById('calcCopyBtn');
 
       /* Сохраняем ручной выбор чекбоксов, чтобы при смене пакета он не терялся */
-      var userCheckedState = {
+      const userCheckedState = {
         content: false,
         calendar: false,
         payment: false,
@@ -3032,86 +3494,82 @@
         hosting: false
       };
 
-      var currentCalcShortText = '';
-      var calcUpdateTimer = null;
+      let currentCalcShortText = '';
+      let calcUpdateTimer = null;
 
-      function formatRub(amount) {
-        return String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
-      }
+      const formatNum = (amount) => String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+      const formatRub = (amount) => `${formatNum(amount)}\u00A0₽`;
 
-      function formatNum(amount) {
-        return String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
-      }
-
-      function pluralDays(count, isRange) {
-        var mod10 = count % 10;
-        var mod100 = count % 100;
+      const pluralDays = (count, isRange) => {
+        const mod10 = count % 10;
+        const mod100 = count % 100;
         if (isRange) {
           if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
             return 'дня';
           }
           return 'дней';
         }
-        if (mod10 === 1 && mod100 !== 11) return 'дня';
-        return 'дней';
-      }
+        return mod10 === 1 && mod100 !== 11 ? 'дня' : 'дней';
+      };
 
-      function formatTimeline(base, extraDays) {
+      const formatTimeline = (base, extraDays) => {
         if (base.openEnded) {
-          var start = base.minDays + extraDays;
-          return 'от ' + start + ' ' + pluralDays(start, false);
+          const start = base.minDays + extraDays;
+          return `от ${start} ${pluralDays(start, false)}`;
         }
-        var minD = base.minDays + extraDays;
-        var maxD = base.maxDays + extraDays;
-        return minD + '–' + maxD + ' ' + pluralDays(maxD, true);
-      }
+        const minD = base.minDays + extraDays;
+        const maxD = base.maxDays + extraDays;
+        return `${minD}–${maxD} ${pluralDays(maxD, true)}`;
+      };
 
-      function buildScopeSentence(hasCalendar, hasPayment) {
+      const buildScopeSentence = (hasCalendar, hasPayment, includeCrm) => {
+        if (includeCrm) {
+          return 'Включает автокалендарь занятых слотов, онлайн-оплату и связку с Google Таблицами или CRM.';
+        }
         if (hasCalendar && hasPayment) {
           return 'Включает автокалендарь занятых слотов и онлайн-оплату.';
         }
         if (hasCalendar) {
-          return 'Включает автокалендарь занятых слотов. Онлайн-эквайринг не подключён и добавляется отдельно.';
+          return 'Включает автокалендарь. Онлайн-эквайринг подключается отдельно.';
         }
         if (hasPayment) {
-          return 'Включает онлайн-оплату. Для записи действует подтверждение одним сообщением в чате.';
+          return 'Включает онлайн-оплату. Для записи действует подтверждение в чате.';
         }
-        return 'В базовой версии клиент выбирает желаемое время, администратор подтверждает запись одним сообщением в чате (без автокалендаря и онлайн-оплаты).';
-      }
+        return 'Базовая версия: ручное подтверждение времени в чате (без автокалендаря и оплаты).';
+      };
 
-      function computeCalculator(animate) {
-        var selectedBaseKey = 'showcase';
-        baseInputs.forEach(function (input) {
+      const computeCalculator = (animate) => {
+        let selectedBaseKey = 'showcase';
+        baseInputs.forEach((input) => {
           if (input.checked && CALC_BASES[input.value]) {
             selectedBaseKey = input.value;
           }
         });
 
-        var base = CALC_BASES[selectedBaseKey];
-        var totalMin = base.price;
-        var regMin = base.regularMin;
-        var regMax = base.regularMax;
-        var extraDays = 0;
-        var hasHosting = false;
-        var hasCalendar = base.included.indexOf('calendar') !== -1;
-        var hasPayment = base.included.indexOf('payment') !== -1;
-        var pickedNames = [];
+        const base = CALC_BASES[selectedBaseKey];
+        let totalMin = base.price;
+        let regMin = base.regularMin;
+        let regMax = base.regularMax;
+        let extraDays = 0;
+        let hasHosting = false;
+        let hasCalendar = base.included.includes('calendar');
+        let hasPayment = base.included.includes('payment');
+        const pickedNames = [];
 
-        optionInputs.forEach(function (input) {
-          var key = input.getAttribute('data-option');
-          var opt = CALC_OPTIONS[key];
+        optionInputs.forEach((input) => {
+          const key = input.getAttribute('data-option');
+          const opt = CALC_OPTIONS[key];
           if (!opt) return;
 
-          var row = input.closest('.calc-check-row');
-          var priceLabel = document.querySelector('[data-price-label="' + key + '"]');
-          var isIncluded = base.included.indexOf(key) !== -1;
+          const row = input.closest('.calc-check-row');
+          const priceLabel = document.querySelector(`[data-price-label="${key}"]`);
+          const isIncluded = base.included.includes(key);
 
           if (isIncluded) {
             input.checked = true;
             input.disabled = true;
             if (row) {
-              row.classList.add('is-included');
-              row.classList.add('is-checked');
+              row.classList.add('is-included', 'is-checked');
             }
             if (priceLabel) {
               priceLabel.textContent = 'Включено';
@@ -3144,18 +3602,18 @@
           }
         });
 
-        var totalDisplay = 'от ' + formatRub(totalMin) + (hasHosting ? ' + 250–500\u00A0₽/мес' : '');
-        var timelineText = formatTimeline(base, extraDays);
-        var regularText = 'Спеццена для первых 3–5 кейсов за отзыв (обычная цена: от ' + formatNum(regMin) + '–' + formatRub(regMax) + '). Срок: ' + timelineText + '.';
+        const totalDisplay = `от ${formatRub(totalMin)}${hasHosting ? ' + 250–500\u00A0₽/мес' : ''}`;
+        const timelineText = formatTimeline(base, extraDays);
+        const regularText = `Спеццена для первых 3–5 кейсов за отзыв (обычная: ${formatNum(regMin)}–${formatRub(regMax)}). Срок: ${timelineText}.`;
 
         if (calcTotalPriceEl) {
           if (calcUpdateTimer) {
             window.clearTimeout(calcUpdateTimer);
             calcUpdateTimer = null;
           }
-          if (animate && !(tiltReducedMotion && tiltReducedMotion.matches)) {
+          if (animate && !isReducedMotion()) {
             calcTotalPriceEl.classList.add('is-updated');
-            calcUpdateTimer = window.setTimeout(function () {
+            calcUpdateTimer = window.setTimeout(() => {
               calcUpdateTimer = null;
               calcTotalPriceEl.textContent = totalDisplay;
               calcTotalPriceEl.classList.remove('is-updated');
@@ -3171,44 +3629,36 @@
         }
 
         /* Короткое сообщение для URL Telegram (не обрезается на мобильных) и буфера обмена */
-        var msgParts = [
-          'Здравствуйте! Интересует ' + base.shortName + ' (' + totalDisplay.replace(/\u00A0/g, ' ') + ', ' + timelineText + ').'
+        const msgParts = [
+          `Здравствуйте! Интересует ${base.shortName} (${totalDisplay.replace(/\u00A0/g, ' ')}, ${timelineText}).`
         ];
         if (pickedNames.length > 0) {
-          msgParts.push('Опции: ' + pickedNames.join(', ') + '.');
+          msgParts.push(`Опции: ${pickedNames.join(', ')}.`);
         }
         msgParts.push('Ниша / задача:');
         currentCalcShortText = msgParts.join('\n');
 
-        var tgHref = MANAGER_TG_BASE + '?text=' + encodeURIComponent(currentCalcShortText);
+        const tgHref = `${MANAGER_TG_BASE}?text=${encodeURIComponent(currentCalcShortText)}`;
 
-        if (calcScopeLineEl) {
-          calcScopeLineEl.textContent = '';
-          calcScopeLineEl.appendChild(document.createTextNode(buildScopeSentence(hasCalendar, hasPayment) + ' Точный расчёт подскажет менеджер '));
-          var mgrLink = document.createElement('a');
-          mgrLink.href = tgHref;
-          mgrLink.className = 'calc-inline-link';
-          mgrLink.target = '_blank';
-          mgrLink.rel = 'noopener noreferrer';
-          mgrLink.textContent = '@itmanager09';
-          calcScopeLineEl.appendChild(mgrLink);
-          calcScopeLineEl.appendChild(document.createTextNode('.'));
+        /* Обновляем только текст и href существующих узлов без пересборки DOM */
+        if (calcScopeTextEl) {
+          calcScopeTextEl.textContent = `${buildScopeSentence(hasCalendar, hasPayment, selectedBaseKey === 'turnkey')} Точный расчёт подскажет менеджер `;
         }
-
+        if (calcManagerLinkEl) {
+          calcManagerLinkEl.setAttribute('href', tgHref);
+        }
         if (calcTelegramBtn) {
           calcTelegramBtn.setAttribute('href', tgHref);
         }
-      }
+      };
 
-      baseInputs.forEach(function (input) {
-        input.addEventListener('change', function () {
-          computeCalculator(true);
-        });
+      baseInputs.forEach((input) => {
+        input.addEventListener('change', () => computeCalculator(true));
       });
 
-      optionInputs.forEach(function (input) {
-        input.addEventListener('change', function () {
-          var key = input.getAttribute('data-option');
+      optionInputs.forEach((input) => {
+        input.addEventListener('change', () => {
+          const key = input.getAttribute('data-option');
           if (key && !input.disabled) {
             userCheckedState[key] = input.checked;
           }
@@ -3219,19 +3669,17 @@
       computeCalculator(false);
 
       /* ======================================================================
-         7. Плавное появление секций при прокрутке (IntersectionObserver)
+         9. Плавное появление секций при прокрутке (IntersectionObserver)
          ====================================================================== */
-      var revealItems = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+      const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
 
-      function revealAllNow() {
-        revealItems.forEach(function (el) {
-          el.classList.add('is-revealed');
-        });
-      }
+      const revealAllNow = () => {
+        revealItems.forEach((el) => el.classList.add('is-revealed'));
+      };
 
       if (root.classList.contains('js-reveal') && 'IntersectionObserver' in window) {
-        var revealObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
             if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
               entry.target.classList.add('is-revealed');
               revealObserver.unobserve(entry.target);
@@ -3242,8 +3690,8 @@
           rootMargin: '0px 0px -32px 0px'
         });
 
-        revealItems.forEach(function (el) {
-          var rect = el.getBoundingClientRect();
+        revealItems.forEach((el) => {
+          const rect = el.getBoundingClientRect();
           if (rect.top < window.innerHeight * 0.96) {
             el.classList.add('is-revealed');
           } else {
@@ -3252,7 +3700,7 @@
         });
 
         if (tiltReducedMotion && typeof tiltReducedMotion.addEventListener === 'function') {
-          tiltReducedMotion.addEventListener('change', function (event) {
+          tiltReducedMotion.addEventListener('change', (event) => {
             if (event.matches) {
               revealAllNow();
               revealObserver.disconnect();
@@ -3264,131 +3712,19 @@
       }
 
       /* ======================================================================
-         8. Копирование в буфер обмена, тост и запасной <dialog>
+         10. Обработчики копирования контактов и кнопок калькулятора
          ====================================================================== */
-      var toastEl = document.getElementById('toast');
-      var toastTimer = null;
-      var copyDialog = document.getElementById('copyDialog');
-      var copyDialogInput = document.getElementById('copyDialogInput');
-      var copyDialogClose = document.getElementById('copyDialogClose');
-
-      function showToast(message) {
-        if (!toastEl) return;
-        if (toastTimer) {
-          window.clearTimeout(toastTimer);
-        }
-        toastEl.textContent = message;
-        toastEl.classList.add('is-visible');
-        toastTimer = window.setTimeout(function () {
-          toastEl.classList.remove('is-visible');
-        }, 3200);
-      }
-
-      function legacyExecCopy(text) {
-        var area = document.createElement('textarea');
-        area.value = text;
-        area.setAttribute('readonly', '');
-        area.style.position = 'fixed';
-        area.style.top = '-9999px';
-        area.style.left = '-9999px';
-        document.body.appendChild(area);
-
-        var ok = false;
-        try {
-          area.select();
-          area.setSelectionRange(0, area.value.length);
-          ok = document.execCommand('copy');
-        } catch (e) {
-          ok = false;
-        }
-        document.body.removeChild(area);
-        return ok;
-      }
-
-      function openManualCopyDialog(text) {
-        if (!copyDialog || !copyDialogInput) {
-          showToast('Не удалось скопировать автоматически');
-          return;
-        }
-        copyDialogInput.value = text;
-        try {
-          if (typeof copyDialog.showModal === 'function') {
-            copyDialog.showModal();
-          } else {
-            copyDialog.setAttribute('open', '');
-          }
-          copyDialogInput.focus();
-          copyDialogInput.select();
-        } catch (e) {
-          showToast('Не удалось скопировать автоматически');
-        }
-      }
-
-      if (copyDialogClose && copyDialog) {
-        copyDialogClose.addEventListener('click', function () {
-          if (typeof copyDialog.close === 'function') {
-            copyDialog.close();
-          } else {
-            copyDialog.removeAttribute('open');
-          }
-        });
-      }
-
-      if (copyDialog) {
-        copyDialog.addEventListener('click', function (event) {
-          if (event.target === copyDialog && typeof copyDialog.close === 'function') {
-            copyDialog.close();
-          }
-        });
-      }
-
-      function copyText(text, successMessage) {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast(successMessage);
-          }).catch(function () {
-            if (legacyExecCopy(text)) {
-              showToast(successMessage);
-            } else {
-              openManualCopyDialog(text);
-            }
-          });
-          return;
-        }
-
-        if (legacyExecCopy(text)) {
-          showToast(successMessage);
-        } else {
-          openManualCopyDialog(text);
-        }
-      }
-
-      function copyTextNonBlocking(text, copiedMessage, fallbackMessage) {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast(copiedMessage);
-          }).catch(function () {
-            showToast(legacyExecCopy(text) ? copiedMessage : fallbackMessage);
-          });
-          return;
-        }
-
-        showToast(legacyExecCopy(text) ? copiedMessage : fallbackMessage);
-      }
-
-      var copyButtons = Array.prototype.slice.call(document.querySelectorAll('[data-copy]'));
-      copyButtons.forEach(function (button) {
-        button.addEventListener('click', function () {
-          var value = button.getAttribute('data-copy') || '';
-          var message = button.getAttribute('data-toast') || 'Скопировано';
+      Array.from(document.querySelectorAll('[data-copy]')).forEach((button) => {
+        button.addEventListener('click', () => {
+          const value = button.getAttribute('data-copy') || '';
+          const message = button.getAttribute('data-toast') || 'Скопировано';
           copyText(value, message);
         });
       });
 
+      /* Ссылки уже содержат актуальный href, поэтому просто кладём копию в буфер без лишней перерисовки */
       if (calcTelegramBtn) {
-        calcTelegramBtn.addEventListener('click', function () {
-          computeCalculator(false);
-          calcTelegramBtn.setAttribute('href', MANAGER_TG_BASE + '?text=' + encodeURIComponent(currentCalcShortText));
+        calcTelegramBtn.addEventListener('click', () => {
           copyTextNonBlocking(
             currentCalcShortText,
             'Открываю Telegram с готовой заявкой. Копия также сохранена в буфер.',
@@ -3398,8 +3734,7 @@
       }
 
       if (calcCopyBtn) {
-        calcCopyBtn.addEventListener('click', function () {
-          computeCalculator(false);
+        calcCopyBtn.addEventListener('click', () => {
           copyText(currentCalcShortText, 'Заявка скопирована. Вставьте её в ВК.');
         });
       }
