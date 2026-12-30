@@ -2557,9 +2557,9 @@
         return cleaned.replace(/\D/g, '').length >= 6 ? cleaned : '';
       }
 
-      // Безопасное UTF-8 кодирование массива позиций в URL-safe Base64 для параметра items
-      function encodeItemsToBase64Url(itemsArray) {
-        const json = stripLoneSurrogates(JSON.stringify(itemsArray));
+      // Безопасное UTF-8 кодирование произвольного JSON в URL-safe Base64
+      function encodeJsonToBase64Url(value) {
+        const json = stripLoneSurrogates(JSON.stringify(value));
         let binary = '';
         if (typeof TextEncoder !== 'undefined') {
           const bytes = new TextEncoder().encode(json);
@@ -2574,10 +2574,12 @@
         return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       }
 
-      // Безопасное декодирование UTF-8 Base64URL
-      function decodeItemsFromBase64Url(encoded) {
+      // Безопасное UTF-8 декодирование URL-safe Base64 в JSON
+      function decodeJsonFromBase64Url(encoded) {
         let b64 = String(encoded || '').trim().replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/');
-        if (!b64 || !/^[A-Za-z0-9+/=]+$/.test(b64)) return null;
+        if (!b64) return null;
+        b64 = b64.replace(/=+$/, '');
+        if (!b64 || !/^[A-Za-z0-9+/]+$/.test(b64)) return null;
         const mod = b64.length % 4;
         if (mod === 1) return null;
         if (mod > 0) b64 += '===='.slice(mod);
@@ -2596,7 +2598,17 @@
           }
           json = decodeURIComponent(pct);
         }
-        const parsed = JSON.parse(json);
+        return JSON.parse(json);
+      }
+
+      // Безопасное UTF-8 кодирование массива позиций в URL-safe Base64 для параметра items
+      function encodeItemsToBase64Url(itemsArray) {
+        return encodeJsonToBase64Url(itemsArray);
+      }
+
+      // Безопасное декодирование UTF-8 Base64URL массива позиций для параметра items
+      function decodeItemsFromBase64Url(encoded) {
+        const parsed = decodeJsonFromBase64Url(encoded);
         return Array.isArray(parsed) ? parsed : null;
       }
 
@@ -2733,6 +2745,91 @@
         }
       }
 
+      // Валидация массива имён мастеров (без «Любой» и дублей — «Любой» всегда подставляется первой кнопкой)
+      function sanitizeMastersArray(raw) {
+        if (!Array.isArray(raw)) return [];
+        const seen = Object.create(null);
+        const out = [];
+        raw.forEach(function (entry) {
+          if (typeof entry !== 'string') return;
+          const clean = sanitizeText(entry, 40);
+          if (!clean) return;
+          const lower = clean.toLowerCase();
+          if (lower === 'любой' || seen[lower]) return;
+          seen[lower] = true;
+          out.push(clean);
+        });
+        return out.slice(0, 20);
+      }
+
+      // Валидация массива слотов времени (без пустых строк и дублей)
+      function sanitizeSlotsArray(raw) {
+        if (!Array.isArray(raw)) return [];
+        const seen = Object.create(null);
+        const out = [];
+        raw.forEach(function (entry) {
+          if (typeof entry !== 'string') return;
+          const clean = sanitizeText(entry, 24);
+          if (!clean) return;
+          const lower = clean.toLowerCase();
+          if (seen[lower]) return;
+          seen[lower] = true;
+          out.push(clean);
+        });
+        return out.slice(0, 24);
+      }
+
+      // Валидация массива FAQ: только непустые пары { q, a }
+      function sanitizeFaqArray(raw) {
+        if (!Array.isArray(raw)) return [];
+        const out = [];
+        raw.forEach(function (entry) {
+          if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return;
+          const q = typeof entry.q === 'string' ? sanitizeText(entry.q, 200) : '';
+          const a = typeof entry.a === 'string' ? sanitizeText(entry.a, 600) : '';
+          if (!q || !a) return;
+          out.push({ q: q, a: a });
+        });
+        return out.slice(0, 20);
+      }
+
+      // Валидация объекта дополнительных настроек cfg (пустые поля отбрасываются)
+      function sanitizeCfgObject(raw) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+        const out = {};
+        if (typeof raw.address === 'string') {
+          const address = sanitizeText(raw.address, 160);
+          if (address) out.address = address;
+        }
+        if (typeof raw.hours === 'string') {
+          const hours = sanitizeText(raw.hours, 120);
+          if (hours) out.hours = hours;
+        }
+        if (typeof raw.terms === 'string') {
+          const terms = sanitizeText(raw.terms, 500);
+          if (terms) out.terms = terms;
+        }
+        const masters = sanitizeMastersArray(raw.masters);
+        if (masters.length > 0) out.masters = masters;
+        const slots = sanitizeSlotsArray(raw.slots);
+        if (slots.length > 0) out.slots = slots;
+        const faq = sanitizeFaqArray(raw.faq);
+        if (faq.length > 0) out.faq = faq;
+        return Object.keys(out).length > 0 ? out : null;
+      }
+
+      // Безопасный разбор и валидация URL-параметра cfg (UTF-8 Base64URL JSON)
+      function decodeCfgParam(rawEncoded) {
+        if (!rawEncoded) return null;
+        try {
+          if (String(rawEncoded).length > 32000) return null;
+          const parsed = decodeJsonFromBase64Url(rawEncoded);
+          return sanitizeCfgObject(parsed);
+        } catch (err) {
+          return null;
+        }
+      }
+
       function loadTryOnDraft() {
         const clean = {};
         try {
@@ -2751,6 +2848,14 @@
             if (typeof entry.phone === 'string') out.phone = sanitizePhoneDraft(entry.phone, 32);
             if (typeof entry.ownerTg === 'string') out.ownerTg = sanitizeOwnerTg(entry.ownerTg);
             if (entry.useLargeCatalog === true) out.useLargeCatalog = true;
+            const cfgFromDraft = sanitizeCfgObject(entry);
+            if (cfgFromDraft) {
+              if (cfgFromDraft.hours) out.hours = cfgFromDraft.hours;
+              if (cfgFromDraft.terms) out.terms = cfgFromDraft.terms;
+              if (cfgFromDraft.masters) out.masters = cfgFromDraft.masters;
+              if (cfgFromDraft.slots) out.slots = cfgFromDraft.slots;
+              if (cfgFromDraft.faq) out.faq = cfgFromDraft.faq;
+            }
             const normAccent = normalizeHexColor(entry.accent);
             if (normAccent) out.accent = normAccent;
             if (Array.isArray(entry.customItems)) {
@@ -2800,6 +2905,14 @@
             if (typeof ov.tagline === 'string' && ov.tagline.trim() !== '') out.tagline = sanitizeText(ov.tagline, 120);
             if (typeof ov.address === 'string' && ov.address.trim() !== '') out.address = sanitizeText(ov.address, 160);
             if (typeof ov.phone === 'string' && ov.phone.trim() !== '') out.phone = sanitizePhoneDraft(ov.phone, 32);
+            const cfgFromOv = sanitizeCfgObject(ov);
+            if (cfgFromOv) {
+              if (cfgFromOv.hours) out.hours = cfgFromOv.hours;
+              if (cfgFromOv.terms) out.terms = cfgFromOv.terms;
+              if (cfgFromOv.masters) out.masters = cfgFromOv.masters;
+              if (cfgFromOv.slots) out.slots = cfgFromOv.slots;
+              if (cfgFromOv.faq) out.faq = cfgFromOv.faq;
+            }
             if (typeof ov.ownerTg === 'string') {
               const safeTg = sanitizeOwnerTg(ov.ownerTg);
               if (safeTg || defaultOwnerTg) out.ownerTg = safeTg;
@@ -2990,6 +3103,20 @@
               if (decodedItems.needsLargeCatalog) result.overrides.useLargeCatalog = true;
             }
           }
+
+          // Опциональный структурированный конфиг cfg (UTF-8 Base64URL JSON)
+          const rawCfgParam = params.get('cfg');
+          if (rawCfgParam) {
+            const decodedCfg = decodeCfgParam(rawCfgParam);
+            if (decodedCfg) {
+              if (typeof decodedCfg.address === 'string') result.overrides.address = decodedCfg.address;
+              if (typeof decodedCfg.hours === 'string') result.overrides.hours = decodedCfg.hours;
+              if (typeof decodedCfg.terms === 'string') result.overrides.terms = decodedCfg.terms;
+              if (Array.isArray(decodedCfg.masters)) result.overrides.masters = decodedCfg.masters;
+              if (Array.isArray(decodedCfg.slots)) result.overrides.slots = decodedCfg.slots;
+              if (Array.isArray(decodedCfg.faq)) result.overrides.faq = decodedCfg.faq;
+            }
+          }
         } catch (err) {
           // Игнорируем ограничения окружения или повреждённые URL-параметры
         }
@@ -3006,7 +3133,11 @@
         const base = NICHES[state.nicheKey];
         if (!base) return;
         const urlOverrides = urlConfig.overrides || {};
-        const hasScalarOverrides = ['name', 'tagline', 'address', 'phone', 'ownerTg', 'accent', 'useLargeCatalog'].some(function (k) {
+        const hasScalarOverrides = [
+          'name', 'tagline', 'address', 'hours', 'terms',
+          'phone', 'ownerTg', 'accent', 'useLargeCatalog',
+          'masters', 'slots', 'faq'
+        ].some(function (k) {
           return Object.prototype.hasOwnProperty.call(urlOverrides, k);
         });
         const hasDecodedItems = Boolean(urlConfig.hasItemsParam && urlConfig.itemsDecoded);
@@ -3018,10 +3149,19 @@
         if (typeof urlOverrides.name === 'string') current.name = urlOverrides.name;
         if (typeof urlOverrides.tagline === 'string') current.tagline = urlOverrides.tagline;
         if (typeof urlOverrides.address === 'string') current.address = urlOverrides.address;
+        if (typeof urlOverrides.hours === 'string') current.hours = urlOverrides.hours;
+        if (typeof urlOverrides.terms === 'string') current.terms = urlOverrides.terms;
         if (typeof urlOverrides.phone === 'string') current.phone = urlOverrides.phone;
         if (typeof urlOverrides.ownerTg === 'string') current.ownerTg = urlOverrides.ownerTg;
         if (typeof urlOverrides.accent === 'string') current.accent = urlOverrides.accent;
         if (urlOverrides.useLargeCatalog === true) current.useLargeCatalog = true;
+        if (Array.isArray(urlOverrides.masters)) current.masters = urlOverrides.masters.slice();
+        if (Array.isArray(urlOverrides.slots)) current.slots = urlOverrides.slots.slice();
+        if (Array.isArray(urlOverrides.faq)) {
+          current.faq = urlOverrides.faq.map(function (entry) {
+            return { q: entry.q, a: entry.a };
+          });
+        }
 
         if (hasDecodedItems) {
           if (urlConfig.itemsDecoded.needsLargeCatalog) current.useLargeCatalog = true;
@@ -3458,17 +3598,37 @@
           ? sanitizeOwnerTg(ov.ownerTg)
           : baseDefaultOwnerTg;
 
-        return Object.assign({}, base, {
+        const customFaq = sanitizeFaqArray(ov.faq);
+        const effective = Object.assign({}, base, {
           name: sanitizeText(ov.name, 80) || base.name,
           tagline: sanitizeText(ov.tagline, 120) || base.tagline,
           ownerTg: effectiveOwnerTg,
           theme: theme,
           info: Object.assign({}, base.info, {
             address: sanitizeText(ov.address, 160) || base.info.address,
-            phone: sanitizeText(ov.phone, 32) || base.info.phone
+            hours: sanitizeText(ov.hours, 120) || base.info.hours,
+            phone: sanitizeText(ov.phone, 32) || base.info.phone,
+            terms: sanitizeText(ov.terms, 500) || base.info.terms,
+            faq: customFaq.length > 0 ? customFaq : base.info.faq
           }),
           items: items
         });
+
+        // Для ниш с записью: «Любой» всегда идёт первым перед переданными мастерами
+        if (base.mode === 'booking' && base.booking) {
+          const customMasters = sanitizeMastersArray(ov.masters);
+          const customSlots = sanitizeSlotsArray(ov.slots);
+          effective.booking = Object.assign({}, base.booking, {
+            selectorOptions: customMasters.length > 0
+              ? ['Любой'].concat(customMasters)
+              : base.booking.selectorOptions.slice(),
+            slots: customSlots.length > 0
+              ? customSlots
+              : base.booking.slots.slice()
+          });
+        }
+
+        return effective;
       }
 
       function getCurrentNiche() { return getEffectiveNiche(state.nicheKey); }
@@ -3492,7 +3652,12 @@
         if (hasDiffFromBase(ov.name, base.name)) return true;
         if (hasDiffFromBase(ov.tagline, base.tagline)) return true;
         if (hasDiffFromBase(ov.address, base.info.address)) return true;
+        if (hasDiffFromBase(ov.hours, base.info.hours)) return true;
+        if (hasDiffFromBase(ov.terms, base.info.terms)) return true;
         if (hasDiffFromBase(ov.phone, base.info.phone)) return true;
+        if (base.mode === 'booking' && sanitizeMastersArray(ov.masters).length > 0) return true;
+        if (base.mode === 'booking' && sanitizeSlotsArray(ov.slots).length > 0) return true;
+        if (sanitizeFaqArray(ov.faq).length > 0) return true;
         const baseOwnerTg = sanitizeOwnerTg(base.ownerTg || DEFAULT_OWNER_TG);
         if (typeof ov.ownerTg === 'string' && sanitizeOwnerTg(ov.ownerTg) !== baseOwnerTg) return true;
         const normAccent = normalizeHexColor(ov.accent);
@@ -3533,6 +3698,27 @@
           try {
             const encodedItems = encodeItemsToBase64Url(packedItems);
             if (encodedItems) params.set('items', encodedItems);
+          } catch (err) {
+            // При ошибке кодирования сохраняем рабочую ссылку с остальными параметрами
+          }
+        }
+
+        // Сохраняем дополнительные настройки (hours, terms, masters, slots, faq) в параметре cfg
+        const cfgPayload = {};
+        if (hasDiffFromBase(ov.hours, base.info.hours)) cfgPayload.hours = sanitizeText(ov.hours, 120);
+        if (hasDiffFromBase(ov.terms, base.info.terms)) cfgPayload.terms = sanitizeText(ov.terms, 500);
+        if (base.mode === 'booking') {
+          const masters = sanitizeMastersArray(ov.masters);
+          if (masters.length > 0) cfgPayload.masters = masters;
+          const slots = sanitizeSlotsArray(ov.slots);
+          if (slots.length > 0) cfgPayload.slots = slots;
+        }
+        const faq = sanitizeFaqArray(ov.faq);
+        if (faq.length > 0) cfgPayload.faq = faq;
+        if (Object.keys(cfgPayload).length > 0) {
+          try {
+            const encodedCfg = encodeJsonToBase64Url(cfgPayload);
+            if (encodedCfg) params.set('cfg', encodedCfg);
           } catch (err) {
             // При ошибке кодирования сохраняем рабочую ссылку с остальными параметрами
           }
